@@ -15,6 +15,15 @@ offline play.
   fall. Anything she misses goes into a "Tricky ones" mission and comes up more often until
   she gets it right twice in a row. The "For grown-ups" panel lists those facts.
 
+  **Mission to Mars** is the geometry mission, following the Shape and Space strand of the Irish
+  primary maths curriculum. Each question comes with its own picture.
+  - Stage 1, 5th class: kinds of angles and estimating angles, naming 2-D shapes, sides and
+    corners, lines of symmetry, 3-D shapes with their faces, edges and vertices, the angles in a
+    triangle, area and perimeter of rectangles, co-ordinates, and parallel and perpendicular lines.
+  - Stage 2, 6th class (unlocks after finishing Stage 1): angles on a straight line and round a
+    point, the angles in a quadrilateral, equilateral/isosceles/scalene triangles, radius,
+    diameter and circumference, nets of 3-D shapes, volume of a cuboid, and area of L-shapes.
+
 The welcome screen lets her pick either game.
 
 ## Put it online (once, about 5 minutes)

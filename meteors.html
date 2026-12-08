@@ -89,6 +89,8 @@ p{margin:0}
 .mission .best{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:800;color:var(--muted)}
 .mission .best .st{color:var(--star);letter-spacing:2px;font-size:1rem}
 .mission .best .st i{font-style:normal;color:var(--soft)}
+.mission .best.two{flex-direction:column;align-items:flex-start;gap:2px}
+.marsDot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB089,#E8603C 50%,#7A220C);box-shadow:0 0 14px rgba(232,96,60,.6)}
 .mission .newTag{position:absolute;top:14px;right:14px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--x);color:var(--on-accent)}
 
 .settings{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:28px}
@@ -131,6 +133,24 @@ p{margin:0}
 .q{font-family:var(--f-num);font-weight:600;font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.15;letter-spacing:.01em}
 .q.words{font-family:var(--f-display);font-weight:700;font-size:clamp(1.35rem,4.2vw,2.1rem)}
 .q .n{color:var(--bring);font-family:var(--f-num);font-weight:600}
+.q .fig{display:block;margin:2px auto 6px;height:clamp(84px,15vh,128px);width:auto;max-width:100%;overflow:visible}
+.q .fig.tall{height:clamp(104px,20vh,156px)}
+.q.geo .gq{font-family:var(--f-display);font-weight:700;font-size:clamp(1.1rem,3.3vw,1.6rem);line-height:1.2}
+.fig .sh{fill:rgba(168,139,255,.2);stroke:#CBB9FF;stroke-width:3;stroke-linejoin:round}
+.fig .sh.f1{fill:rgba(168,139,255,.36)}
+.fig .sh.f2{fill:rgba(168,139,255,.1)}
+.fig .ln{stroke:#F4F1FF;stroke-width:3;stroke-linecap:round;fill:none}
+.fig .ln.hid{stroke:#A9A3C9;stroke-width:2;stroke-dasharray:5 5}
+.fig .arc{stroke:#FFBE3D;stroke-width:2.5;fill:none}
+.fig .hl{stroke:#FF8A4C;stroke-width:6;stroke-linecap:round;fill:none}
+.fig .tick{stroke:#FFBE3D;stroke-width:3;stroke-linecap:round}
+.fig .gr{stroke:rgba(255,255,255,.16);stroke-width:1}
+.fig .ax{stroke:#A9A3C9;stroke-width:2}
+.fig .dot{fill:#FFC531}
+.fig .star{fill:#FFC531;stroke:#fff;stroke-width:1.5}
+.fig text{fill:#FFBE3D;font-family:var(--f-num);font-size:15px;font-weight:600}
+.fig text.qm{fill:#FF7590;font-size:19px}
+.fig text.sm{fill:#A9A3C9;font-size:11px;font-weight:500}
 .q small{display:block;font-family:var(--f-body);font-size:.42em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .fb{min-height:1.6em;margin-top:4px;font-weight:800;font-size:1rem;color:var(--muted)}
 .fb.good{color:var(--good)}
@@ -173,6 +193,17 @@ p{margin:0}
 .pts{position:absolute;z-index:5;pointer-events:none;font-family:var(--f-num);font-weight:600;font-size:1.6rem;color:var(--star);text-shadow:0 2px 6px rgba(0,0,0,.6);
   transform:translate(-50%,-50%);animation:pts .9s ease-out forwards}
 @keyframes pts{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-60px}}
+
+/* ---------- Mission to Mars ---------- */
+#game.mars .ground::before{background:radial-gradient(ellipse at 50% 4%,#FFB089 0%,#E8754A 6%,#B23A1E 18%,#4A1206 40%);box-shadow:0 0 0 2px rgba(255,176,137,.5),0 -8px 40px rgba(232,117,74,.55)}
+#game.mars .ground .crater{background:rgba(60,10,0,.35)}
+#game.mars .dome{border-top-color:rgba(255,190,61,.5);background:linear-gradient(rgba(255,138,76,.12),transparent 60%)}
+#game.mars .wbar i{background:#FF8A4C}
+.marsArt{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB089,#E8603C 45%,#7A220C);box-shadow:0 0 40px rgba(232,96,60,.6)}
+.big.stage{display:flex;flex-direction:column;align-items:center;gap:2px;background:#E8603C;box-shadow:0 4px 0 #9E3415,0 14px 30px -14px rgba(232,96,60,.9)}
+.big.stage.s6{background:#C2410C;box-shadow:0 4px 0 #7C2808}
+.big.stage small{font-weight:700;font-size:.82rem;opacity:.92}
+.big:disabled{opacity:.45;cursor:default;transform:none}
 
 /* ---------- Overlay (countdown, pause, results) ---------- */
 #over{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(8,6,20,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -239,6 +270,9 @@ const MISSIONS={
   div:{name:'Division facts',sym:'÷',col:'--div',desc:'56 ÷ 7 = ? Tables backwards, the secret to long division.'},
   fit:{name:'How many fit?',sym:'?',col:'--bring',desc:'How many 7s fit into 50? Just like the Divide step.'},
   frac:{name:'Fractions, decimals & %',sym:'%',col:'--sub',desc:'¾ = 0.75 = 75%, plus fractions and percentages of amounts.'},
+  mars:{name:'Mission to Mars',sym:'<span class="marsDot"></span>',col:'--bring',desc:'Geometry: angles, shapes, symmetry, 3-D shapes and more. Starts with 5th class, then 6th class.'},
+  mars5:{name:'Mission to Mars · 5th class'},
+  mars6:{name:'Mission to Mars · 6th class'},
   tricky:{name:'Tricky ones',sym:'!',col:'--star',desc:'Only the ones you missed. Get each right twice to clear it.'}
 };
 
@@ -267,6 +301,7 @@ const N=v=>`<span class="n">${v}</span>`;
 const FRACS=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[1,100]];
 const POF=[10,50,25,20,75,5];
 function randomSpec(k){
+  if(k==='mars5'||k==='mars6')return geoSpec(k==='mars6'?6:5);
   const T=store.tables;
   if(k==='mul'){const a=pick(T),b=rnd(2,12);return Math.random()<.5?{k,a,b}:{k,a:b,b:a};}
   if(k==='div')return {k,a:pick(T),b:rnd(2,12)};
@@ -279,12 +314,20 @@ function randomSpec(k){
 }
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function keyOf(sp){
+  if(sp.k==='geo')return 'geo:'+JSON.stringify(sp);
   if(sp.k==='mul')return `mul:${Math.min(sp.a,sp.b)}x${Math.max(sp.a,sp.b)}`;
   if(sp.k==='div')return `div:${sp.a*sp.b}/${sp.a}`;
   if(sp.k==='fit')return `fit:${sp.n}/${sp.d}`;
   return `frac:${sp.s}:${sp.n||''}/${sp.d||''}:${sp.p||''}:${sp.amt||''}`;
 }
 function make(sp,count){
+  if(sp.k==='geo'){
+    const g=makeGeo(sp),seen=new Set([g.ans]),opts=[];
+    for(const c of shuffle(g.cands.slice()))if(opts.length<count-1&&!seen.has(c)){seen.add(c);opts.push(c);}
+    for(let i=0;opts.length<count-1&&g.fill&&i<60;i++){const c=String(g.fill());if(!seen.has(c)){seen.add(c);opts.push(c);}}
+    opts.push(g.ans);shuffle(opts);
+    return {spec:sp,key:keyOf(sp),html:g.html,plain:g.plain,ans:g.ans,opts,why:g.why,words:true,geo:true};
+  }
   let html,plain,ans,cands,why,fill,words=false;
   if(sp.k==='mul'){
     const {a,b}=sp,v=a*b,rev=v>=10&&v%10?+String(v).split('').reverse().join(''):0;
@@ -327,6 +370,252 @@ function make(sp,count){
   return {spec:sp,key:keyOf(sp),html,plain,ans,opts,why,words};
 }
 
+/* ---------- geometry: Mission to Mars ----------
+   Shape and space from the Irish primary maths curriculum. Stage 1 is 5th class, Stage 2 is 6th class.
+   Every question draws its own picture (SVG) into the question card. */
+const D2R=Math.PI/180;
+const f1=v=>v.toFixed(1);
+const SV=(w,h,b,cls)=>`<svg class="fig${cls?' '+cls:''}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${b}</svg>`;
+const pts=a=>a.map(p=>f1(p[0])+','+f1(p[1])).join(' ');
+const PG=(a,c)=>`<polygon class="${c||'sh'}" points="${pts(a)}"/>`;
+const LN=(a,b,c)=>`<line class="${c||'ln'}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;
+const TX=(p,t,c,anchor)=>`<text class="${c||''}" x="${f1(p[0])}" y="${f1(p[1])}" text-anchor="${anchor||'middle'}" dominant-baseline="central">${t}</text>`;
+const DOT=c=>`<circle class="dot" cx="${f1(c[0])}" cy="${f1(c[1])}" r="4"/>`;
+const pol=(c,r,t)=>[c[0]+r*Math.cos(t*D2R),c[1]-r*Math.sin(t*D2R)];
+const ARC=(c,r,t1,t2)=>{const s=pol(c,r,t1),e=pol(c,r,t2);return `<path class="arc" d="M${f1(s[0])} ${f1(s[1])}A${r} ${r} 0 ${t2-t1>180?1:0} 0 ${f1(e[0])} ${f1(e[1])}"/>`;};
+const reg=(n,cx,cy,R,rot)=>Array.from({length:n},(_,i)=>{const a=((rot===undefined?-90:rot)+i*360/n)*D2R;return [cx+R*Math.cos(a),cy+R*Math.sin(a)];});
+function fit(P,W,H,pad){
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const s=Math.min((W-2*pad)/((x1-x0)||1),(H-2*pad)/((y1-y0)||1)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+  return P.map(p=>[ox+(p[0]-x0)*s,oy+(p[1]-y0)*s]);
+}
+// a point inside the angle at corner i of polygon P, along the angle's bisector
+function bis(P,i){
+  const v=P[i],n=P.length,u=q=>{const x=q[0]-v[0],y=q[1]-v[1],l=Math.hypot(x,y)||1;return [x/l,y/l];},p=u(P[(i+n-1)%n]),q=u(P[(i+1)%n]);
+  const x=p[0]+q[0],y=p[1]+q[1],l=Math.hypot(x,y)||1,ang=Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1]))),d=Math.min(50,15/Math.sin(ang/2)+4);
+  return [v[0]+x/l*d,v[1]+y/l*d];
+}
+const starPath=(c,R,r)=>'M'+Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return f1(c[0]+d*Math.cos(a))+' '+f1(c[1]+d*Math.sin(a));}).join('L')+'Z';
+
+const SHAPES={
+  triangle:[[[20,118],[180,118],[70,14]],'3 straight sides'],
+  square:[[[45,12],[155,12],[155,122],[45,122]],'4 equal sides and 4 right angles'],
+  rectangle:[[[15,30],[185,30],[185,108],[15,108]],'4 right angles, with opposite sides equal'],
+  rhombus:[[[100,6],[165,65],[100,124],[35,65]],'4 equal sides, but no right angles'],
+  parallelogram:[[[55,25],[190,25],[145,108],[10,108]],'2 pairs of parallel sides, and it leans over'],
+  trapezium:[[[65,25],[140,25],[188,108],[12,108]],'just 1 pair of parallel sides'],
+  pentagon:[reg(5,100,68,60),'5 sides'],
+  hexagon:[reg(6,100,65,60,0),'6 sides'],
+  octagon:[reg(8,100,65,60,-67.5),'8 sides']
+};
+const EXTRA={kite:[[100,6],[150,45],[100,124],[50,45]],isosceles:[[100,8],[150,122],[50,122]],equilateral:reg(3,100,80,64),scalene:[[15,118],[185,118],[60,20]]};
+const shapePts=n=>SHAPES[n]?SHAPES[n][0]:EXTRA[n];
+const QUADS=['square','rectangle','rhombus','parallelogram','trapezium'],POLYS=['triangle','pentagon','hexagon','octagon'];
+const SYM={square:[4,'across, down and along both diagonals'],rectangle:[2,'across and down. The diagonals don’t work!'],rhombus:[2,'along both diagonals'],
+  parallelogram:[0,'no fold makes the two halves match'],kite:[1,'straight down the middle'],isosceles:[1,'straight down the middle'],
+  equilateral:[3,'one through each corner'],scalene:[0,'all its sides are different'],pentagon:[5,'one through each corner'],
+  hexagon:[6,'through opposite corners and opposite sides'],octagon:[8,'through opposite corners and opposite sides']};
+const symName=n=>['isosceles','equilateral','scalene'].includes(n)?n+' triangle':n;
+const SIDES={quadrilateral:[4,'Quad means 4'],pentagon:[5,'Pent means 5'],hexagon:[6,'Hex means 6'],octagon:[8,'Oct means 8, like an octopus']};
+const S3={cube:{f:6,e:12,v:8,full:'cube',why:'6 square faces'},cuboid:{f:6,e:12,v:8,full:'cuboid',why:'6 rectangle faces'},
+  prism:{f:5,e:9,v:6,full:'triangular prism',why:'the same triangle at both ends'},pyramid:{f:5,e:8,v:5,full:'square-based pyramid',why:'a square base, with triangles meeting at a point'},
+  tetra:{f:4,e:6,v:4,full:'triangular pyramid',why:'4 triangle faces'},cylinder:{full:'cylinder',why:'2 circle faces and a curved side'},
+  cone:{full:'cone',why:'a circle base and a curved side going up to a point'},sphere:{full:'sphere',why:'one curved surface, like a ball'}};
+const ATYPES={acute:'Less than 90° is an acute angle.',right:'Exactly 90° is a right angle.',obtuse:'Between 90° and 180° is an obtuse angle.',straight:'Exactly 180° is a straight angle.',reflex:'More than 180° is a reflex angle.'};
+const atypeOf=a=>a<90?'acute':a===90?'right':a<180?'obtuse':a===180?'straight':'reflex';
+
+/* --- pictures --- */
+function angleFig(a,rot){
+  const c=[110,72],t1=rot,t2=rot+a;let mark;
+  if(a===90){const u=pol(c,16,t1),w=pol(c,16,t2);mark=`<polyline class="arc" points="${pts([u,[u[0]+w[0]-c[0],u[1]+w[1]-c[1]],w])}"/>`;}
+  else mark=ARC(c,a>180?18:24,t1,t2);
+  return SV(220,144,mark+LN(c,pol(c,62,t1))+LN(c,pol(c,62,t2))+DOT(c));
+}
+const BOXE=[[0,1],[1,2],[2,3],[3,0],[4,5,1],[5,6],[6,7],[7,4,1],[0,4,1],[1,5],[2,6],[3,7]],BOXF=[[0,1,2,3],[3,2,6,7],[1,5,6,2]];
+const proj=V=>V.map(([x,y,z])=>[x+z*.55,-y-z*.42]);
+const boxV=(w,h,d)=>[[0,0,0],[w,0,0],[w,h,0],[0,h,0],[0,0,d],[w,0,d],[w,h,d],[0,h,d]];
+const drawSolid=(Q,E,F)=>F.map((f,i)=>PG(f.map(j=>Q[j]),'sh f'+i)).join('')+E.map(([a,b,h])=>LN(Q[a],Q[b],h?'ln hid':'ln')).join('');
+function solid(n){
+  let V,E,F;
+  if(n==='cube'||n==='cuboid'){const d=n==='cube'?[70,70,70]:[110,52,62];return SV(200,130,drawSolid(fit(proj(boxV(...d)),200,130,10),BOXE,BOXF));}
+  if(n==='prism'){const w=90,h=72,d=80;V=[[0,0,0],[w,0,0],[w/2,h,0],[0,0,d],[w,0,d],[w/2,h,d]];E=[[0,1],[1,2],[2,0],[3,4,1],[4,5],[5,3,1],[0,3,1],[1,4],[2,5]];F=[[0,1,2],[1,4,5,2]];}
+  else if(n==='pyramid'){const w=100,d=70,h=95;V=[[0,0,0],[w,0,0],[w,0,d],[0,0,d],[w/2,h,d/2]];E=[[0,1],[1,2],[2,3,1],[3,0,1],[0,4],[1,4],[2,4],[3,4,1]];F=[[0,1,4],[1,2,4]];}
+  else if(n==='tetra'){V=[[0,0,0],[110,0,0],[100,0,60],[50,88,25]];E=[[0,1],[1,2],[2,0,1],[0,3],[1,3],[2,3]];F=[[0,1,3],[1,2,3]];}
+  else if(n==='cylinder')return SV(200,130,'<path class="sh f0" d="M60 25V105A40 12 0 0 0 140 105V25Z"/><ellipse class="sh f1" cx="100" cy="25" rx="40" ry="12"/><path class="ln hid" d="M60 105A40 12 0 0 1 140 105"/>');
+  else if(n==='cone')return SV(200,130,'<path class="sh f0" d="M100 10L145 105A45 13 0 0 1 55 105Z"/><path class="ln hid" d="M55 105A45 13 0 0 1 145 105"/>');
+  else return SV(200,130,'<circle class="sh f0" cx="100" cy="65" r="56"/><path class="ln" d="M44 65A56 16 0 0 0 156 65"/><path class="ln hid" d="M44 65A56 16 0 0 1 156 65"/><circle cx="80" cy="44" r="14" fill="rgba(255,255,255,.18)"/>');
+  return SV(200,130,drawSolid(fit(proj(V),200,130,10),E,F));
+}
+function triFig(A,B){
+  const C=180-A-B,L=160,b=L*Math.sin(B*D2R)/Math.sin(C*D2R);
+  const P=fit([[0,0],[L,0],[b*Math.cos(A*D2R),-b*Math.sin(A*D2R)]],220,140,14);
+  return SV(220,140,PG(P)+TX(bis(P,0),A+'°')+TX(bis(P,1),B+'°')+TX(bis(P,2),'?','qm'));
+}
+function rectFig(w,h){
+  const u=Math.min(140/w,92/h),W=w*u,H=h*u,x=(180-W)/2+4,y=(118-H)/2+2;
+  return SV(220,140,`<rect class="sh" x="${f1(x)}" y="${f1(y)}" width="${f1(W)}" height="${f1(H)}"/>`+TX([x+W/2,y+H+14],w+' cm')+TX([x+W+8,y+H/2],h+' cm','','start'));
+}
+function coordFig(x,y){
+  const O=[30,116],u=18;let b='';
+  for(let i=0;i<=5;i++)b+=LN([O[0]+i*u,O[1]],[O[0]+i*u,O[1]-5*u],'gr')+LN([O[0],O[1]-i*u],[O[0]+5*u,O[1]-i*u],'gr')+TX([O[0]+i*u,O[1]+12],i,'sm')+(i?TX([O[0]-11,O[1]-i*u],i,'sm'):'');
+  b+=LN(O,[O[0]+5*u+8,O[1]],'ax')+LN(O,[O[0],O[1]-5*u-8],'ax')+`<path class="star" d="${starPath([O[0]+x*u,O[1]-y*u],10,4.5)}"/>`;
+  return SV(160,134,b,'tall');
+}
+function linesFig(n,t,g){
+  const c=[110,66],seg=(cx,cy,a,L)=>{const dx=Math.cos(a*D2R)*L/2,dy=-Math.sin(a*D2R)*L/2;return LN([cx-dx,cy-dy],[cx+dx,cy+dy]);};
+  let b;
+  if(n==='parallel'){const px=Math.sin(t*D2R)*24,py=Math.cos(t*D2R)*24;b=seg(c[0]+px,c[1]+py,t,160)+seg(c[0]-px,c[1]-py,t,160);}
+  else b=seg(c[0],c[1],t,150)+seg(c[0]+10,c[1]-4,t+(n==='perpendicular'?90:g),120);
+  return SV(220,132,b);
+}
+function straightFig(a){
+  const c=[110,96];
+  return SV(220,114,LN([12,c[1]],[208,c[1]])+LN(c,pol(c,86,a))+ARC(c,22,0,a)+ARC(c,30,a,180)+TX(pol(c,a<40?62:44,a/2),a+'°')+TX(pol(c,180-a<40?64:50,(a+180)/2),'?','qm')+DOT(c));
+}
+function pointFig(a,b,rot){
+  const c=[110,70],t1=rot+a,t2=rot+a+b,v=360-a-b;
+  return SV(220,140,[rot,t1,t2].map(t=>LN(c,pol(c,64,t))).join('')+ARC(c,18,rot,t1)+ARC(c,24,t1,t2)+ARC(c,30,t2,rot+360)+
+    TX(pol(c,46,rot+a/2),a+'°')+TX(pol(c,46,t1+b/2),b+'°')+TX(pol(c,48,t2+v/2),'?','qm')+DOT(c));
+}
+function makeQuad(){
+  for(let g=0;g<120;g++){
+    const P0=[0,1,2,3].map(i=>{const t=(45+i*90+rnd(-22,22))*D2R,f=.72+Math.random()*.28;return [Math.cos(t)*95*f,-Math.sin(t)*58*f];});
+    const P=fit(P0,220,140,22).map(p=>[Math.round(p[0]),Math.round(p[1])]);
+    const A=P.map((v,i)=>{const a=P[(i+3)%4],b=P[(i+1)%4],x1=a[0]-v[0],y1=a[1]-v[1],x2=b[0]-v[0],y2=b[1]-v[1];return Math.acos((x1*x2+y1*y2)/Math.hypot(x1,y1)/Math.hypot(x2,y2))/D2R;});
+    if(Math.abs(A.reduce((s,x)=>s+x,0)-360)>1||A.some(x=>x<55||x>145))continue;   // not 360 means it isn't convex
+    const R=A.map(x=>Math.round(x/5)*5),i=rnd(0,3);R[i]=360-R.reduce((s,x,j)=>j===i?s:s+x,0);
+    if(R[i]<45||R[i]>155)continue;
+    return {P,A:R,i};
+  }
+  return {P:[[30,20],[190,20],[190,120],[30,120]],A:[90,90,90,90],i:2};
+}
+const quadFig=(P,A,i)=>SV(220,140,PG(P)+P.map((_,j)=>TX(bis(P,j),j===i?'?':A[j]+'°',j===i?'qm':'')).join(''));
+function triTypeFig(sp){
+  const P=sp.n==='equilateral'?reg(3,110,80,66):sp.n==='isosceles'?[[110,10],[110+sp.hw,124],[110-sp.hw,124]]:[[20,124],[200,124],[sp.ax+10,14]];
+  const tk=(a,b)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),n=[-dy/l*8,dx/l*8];return LN([m[0]-n[0],m[1]-n[1]],[m[0]+n[0],m[1]+n[1]],'tick');};
+  const t=sp.n==='equilateral'?tk(P[0],P[1])+tk(P[1],P[2])+tk(P[2],P[0]):sp.n==='isosceles'?tk(P[0],P[1])+tk(P[0],P[2]):'';
+  return SV(220,136,PG(P)+t);
+}
+function circleFig(n,t,label){
+  const c=[110,68],r=56;let b='<circle class="sh" cx="110" cy="68" r="56"/>';
+  if(n==='circumference')b+='<circle class="hl" cx="110" cy="68" r="56"/>';
+  else b+=LN(n==='radius'?c:pol(c,r,t+180),pol(c,r,t),'hl');
+  b+=DOT(c);
+  if(label){const m=pol(c,r/2,t),o=pol([0,0],26,t+90);b+=TX([m[0]+o[0],m[1]+o[1]],label);}
+  return SV(220,136,b);
+}
+function volFig(l,w,h){
+  const Q=fit(proj(boxV(l,h,w)),160,110,4).map(p=>[p[0]+40,p[1]+8]),mid=(a,b)=>[(Q[a][0]+Q[b][0])/2,(Q[a][1]+Q[b][1])/2];
+  const m1=mid(0,1),m2=mid(0,3),m3=mid(1,5);
+  return SV(240,140,drawSolid(Q,BOXE,BOXF)+TX([m1[0],m1[1]+14],l+' cm')+TX([m2[0]-8,m2[1]],h+' cm','','end')+TX([m3[0]+10,m3[1]+6],w+' cm','','start'));
+}
+function netFig(n){
+  const R=(x,y,w,h)=>`<rect class="sh" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}"/>`;let b='';
+  if(n==='cube'){const s=28,x=44,y=23;for(let i=0;i<4;i++)b+=R(x+i*s,y+s,s,s);b+=R(x+s,y,s,s)+R(x+s,y+2*s,s,s);}
+  else if(n==='cuboid'){const a=44,c=24,h=34,x=(200-2*a-2*c)/2,y=(130-h-2*c)/2;let X=x;[a,c,a,c].forEach(w=>{b+=R(X,y+c,w,h);X+=w;});b+=R(x,y,a,c)+R(x,y+c+h,a,c);}
+  else if(n==='pyramid'){const s=44,cx=100,cy=65,h=36,x0=cx-s/2,y0=cy-s/2;
+    b+=R(x0,y0,s,s)+PG([[x0,y0],[x0+s,y0],[cx,y0-h]])+PG([[x0+s,y0],[x0+s,y0+s],[x0+s+h,cy]])+PG([[x0,y0+s],[x0+s,y0+s],[cx,y0+s+h]])+PG([[x0,y0],[x0,y0+s],[x0-h,cy]]);}
+  else if(n==='prism'){const w=36,h=46,x0=100-1.5*w,y0=65-h/2,th=w*.866;for(let i=0;i<3;i++)b+=R(x0+i*w,y0,w,h);
+    b+=PG([[x0+w,y0],[x0+2*w,y0],[x0+1.5*w,y0-th]])+PG([[x0+w,y0+h],[x0+2*w,y0+h],[x0+1.5*w,y0+h+th]]);}
+  else{const w=104,h=42,r=19,y0=65-h/2;b+=R(100-w/2,y0,w,h)+`<circle class="sh" cx="100" cy="${y0-r}" r="${r}"/><circle class="sh" cx="100" cy="${y0+h+r}" r="${r}"/>`;}
+  return SV(200,130,b);
+}
+function lFig(W,H,cw,ch){
+  const u=Math.min(130/W,92/H),x=48,y=24,p=(a,b)=>[x+a*u,y+b*u];
+  return SV(230,140,PG([p(0,0),p(W-cw,0),p(W-cw,ch),p(W,ch),p(W,H),p(0,H)])+TX([x+W*u/2,y+H*u+13],W+' cm')+TX([x-7,y+H*u/2],H+' cm','','end')+
+    TX([x+(W-cw)*u/2,y-10],(W-cw)+' cm')+TX([x+W*u+7,y+(ch+H)/2*u],(H-ch)+' cm','','start'));
+}
+
+/* --- questions --- */
+const GEO={
+  5:['atype','aest','shape','sides','sym','name3d','fev','tri','rect','coord','lines'],
+  6:['straight','point','quad','tritype','circle','cnum','vol','net','lshape']
+};
+function geoSpec(lv){
+  const s=pick(GEO[lv]),o={k:'geo',s,lv};
+  switch(s){
+    case 'atype':{const t=pick(['acute','acute','right','obtuse','obtuse','straight','reflex']);
+      o.a=t==='acute'?rnd(4,15)*5:t==='right'?90:t==='obtuse'?rnd(20,34)*5:t==='straight'?180:rnd(41,68)*5;o.rot=pick([0,0,15,30,45,60,90,120,150,180,200,270]);break;}
+    case 'aest':o.a=rnd(2,17)*10;break;
+    case 'shape':o.n=pick(Object.keys(SHAPES));break;
+    case 'sides':o.n=pick(Object.keys(SIDES));o.w=pick(['sides','corners']);break;
+    case 'sym':o.n=pick(Object.keys(SYM));break;
+    case 'name3d':o.n=pick(['cube','cuboid','prism','pyramid','cylinder','cone','sphere']);break;
+    case 'fev':o.n=pick(['cube','cuboid','prism','pyramid','tetra']);o.w=pick(['faces','edges','vertices']);break;
+    case 'tri':o.A=rnd(6,20)*5;o.B=rnd(5,Math.min(20,(160-o.A)/5))*5;break;
+    case 'rect':o.w=rnd(3,12);o.h=rnd(2,9);if(o.h===o.w)o.h--;o.m=pick(['area','perimeter']);break;
+    case 'coord':o.x=rnd(1,5);do o.y=rnd(1,5);while(o.y===o.x);break;
+    case 'lines':o.n=pick(['parallel','perpendicular','neither']);o.t=rnd(-3,3)*10;o.g=rnd(7,12)*5;break;
+    case 'straight':do o.a=rnd(5,31)*5;while(o.a===90);break;
+    case 'point':o.a=rnd(12,30)*5;o.b=rnd(12,30)*5;o.rot=rnd(0,7)*45;break;
+    case 'quad':Object.assign(o,makeQuad());break;
+    case 'tritype':o.n=pick(['equilateral','isosceles','scalene']);o.hw=pick([rnd(28,46),rnd(80,92)]);o.ax=rnd(40,70);break;
+    case 'circle':o.n=pick(['radius','diameter','circumference']);o.t=rnd(0,11)*30;break;
+    case 'cnum':o.m=pick(['r2d','d2r']);o.v=o.m==='r2d'?rnd(2,15):rnd(2,12)*2;o.t=rnd(0,5)*30;break;
+    case 'vol':o.l=rnd(2,6);o.w=rnd(2,5);o.h=rnd(2,5);break;
+    case 'net':o.n=pick(['cube','cuboid','pyramid','prism','cylinder']);break;
+    case 'lshape':o.W=rnd(6,10);o.H=rnd(5,9);o.cw=rnd(2,o.W-3);o.ch=rnd(2,o.H-3);break;
+  }
+  return o;
+}
+function makeGeo(sp){
+  let fig='',q,ans,c=[],why,plain;
+  const deg=x=>x+'°',cm=u=>x=>x+' '+u;
+  switch(sp.s){
+    case 'atype':{const a=sp.a;fig=angleFig(a,sp.rot);q='What kind of angle is this?';ans=atypeOf(a);c=Object.keys(ATYPES);why=`It’s ${a}°. ${ATYPES[ans]}`;plain=`Angle type (${a}°)`;break;}
+    case 'aest':{const a=sp.a;fig=angleFig(a,0);q='About how big is this angle?';ans=deg(a);
+      c=[180-a,a+40,a-40,a+60,a-60,a+80].filter(v=>v>=10&&v<=350&&Math.abs(v-a)>=30).map(deg);
+      why=`It’s about ${a}°. `+(a<90?'Smaller than a right angle (90°).':a>90?'Bigger than a right angle (90°).':'A right angle!');plain=`Estimate a ${a}° angle`;break;}
+    case 'shape':{const n=sp.n;fig=SV(200,130,PG(shapePts(n)));q='What is this shape called?';ans=n;c=(QUADS.includes(n)?QUADS:POLYS).filter(x=>x!==n);
+      why=`A ${n} has ${SHAPES[n][1]}.`;plain=`Name the ${n}`;break;}
+    case 'sides':{const n=sp.n,v=SIDES[n][0];q=`How many ${sp.w} does a ${n} have?`;ans=v;c=[v+1,v-1,v+2,v-2].filter(x=>x>=3);
+      why=`${SIDES[n][1]}: a ${n} has ${v} sides and ${v} corners.`;plain=`${sp.w==='sides'?'Sides':'Corners'} of a ${n}`;break;}
+    case 'sym':{const n=sp.n,[v,w]=SYM[n];fig=SV(200,130,PG(shapePts(n)));q='How many lines of symmetry does this shape have?';ans=v;
+      c=[v+1,v-1,v+2,v===2?4:v*2,shapePts(n).length].filter(x=>x>=0);why=`${v}: ${w}.`;plain=`Lines of symmetry: ${symName(n)}`;break;}
+    case 'name3d':{const n=sp.n;fig=solid(n);q='What 3-D shape is this?';ans=n;c=['cube','cuboid','prism','pyramid','cylinder','cone','sphere'];
+      why=`A ${S3[n].full} has ${S3[n].why}.`;plain=`Name the ${S3[n].full}`;break;}
+    case 'fev':{const n=sp.n,o=S3[n],v=o[sp.w[0]];fig=solid(n);q=`How many ${sp.w} does this ${o.full} have?`;ans=v;c=[o.f,o.e,o.v,v+1,v-1,v+2].filter(x=>x>0);
+      why=`A ${o.full} has ${o.f} faces, ${o.e} edges and ${o.v} vertices (corners).`;plain=`${sp.w[0].toUpperCase()+sp.w.slice(1)} of a ${o.full}`;break;}
+    case 'tri':{const {A,B}=sp,C=180-A-B;fig=triFig(A,B);q='What is the missing angle?';ans=deg(C);c=[C+10,C-10,C+20,C-20,360-A-B,A+B].filter(v=>v>0&&v<360).map(deg);
+      why=`The angles in a triangle add up to 180°: 180 − ${A} − ${B} = ${C}°.`;plain=`Triangle: ${A}° + ${B}° + ?`;break;}
+    case 'rect':{const {w,h}=sp,P=2*(w+h),Ar=w*h;fig=rectFig(w,h);
+      if(sp.m==='area'){q='What is the area of this rectangle?';ans=Ar+' cm²';c=[P,w+h,Ar+w,Ar-h].filter(v=>v>0).map(cm('cm²'));why=`Area = length × width: ${w} × ${h} = ${Ar} cm².`;}
+      else{q='What is the perimeter of this rectangle?';ans=P+' cm';c=[w+h,Ar,P+w,P-h].filter(v=>v>0).map(cm('cm'));why=`Perimeter is all the way round: ${w} + ${h} + ${w} + ${h} = ${P} cm.`;}
+      plain=`${sp.m==='area'?'Area':'Perimeter'} of ${w} cm × ${h} cm`;break;}
+    case 'coord':{const {x,y}=sp,f=(a,b)=>`(${a}, ${b})`;fig=coordFig(x,y);q='What are the co-ordinates of the star?';ans=f(x,y);
+      c=[f(y,x),f(x,y+1),f(x+1,y),f(x-1,y),f(x,y-1)].filter(v=>!/-|6/.test(v));why=`Along the corridor, then up the stairs: ${x} across, then ${y} up.`;plain=`Co-ordinates ${ans}`;break;}
+    case 'lines':{const n=sp.n;fig=linesFig(n,sp.t,sp.g);q='These two lines are…';ans=n;c=['parallel','perpendicular','neither'];
+      why={parallel:'Parallel lines never meet, like train tracks.',perpendicular:'Perpendicular lines meet at a right angle (90°).',neither:'They cross, but not at a right angle, so they aren’t perpendicular.'}[n];plain=`Lines: ${n}`;break;}
+    case 'straight':{const a=sp.a,v=180-a;fig=straightFig(a);q='What is the missing angle?';ans=deg(v);c=[360-a,a,v+10,v-10,90-a].filter(x=>x>0).map(deg);
+      why=`Angles on a straight line add up to 180°: 180 − ${a} = ${v}°.`;plain=`Straight line: ${a}° + ?`;break;}
+    case 'point':{const {a,b}=sp,v=360-a-b;fig=pointFig(a,b,sp.rot);q='What is the missing angle?';ans=deg(v);c=[180-a-b,v+10,v-10,v+20,a+b].filter(x=>x>0).map(deg);
+      why=`Angles all the way round a point add up to 360°: 360 − ${a} − ${b} = ${v}°.`;plain=`Round a point: ${a}° + ${b}° + ?`;break;}
+    case 'quad':{const {P,A,i}=sp,v=A[i],g=A.filter((_,j)=>j!==i);fig=quadFig(P,A,i);q='What is the missing angle?';ans=deg(v);
+      c=[v+10,v-10,v+20,v-20,360-g[0]-g[1]].filter(x=>x>0&&x<360).map(deg);
+      why=`The angles in a quadrilateral add up to 360°: 360 − ${g.join(' − ')} = ${v}°.`;plain=`Quadrilateral: ${g.join('° + ')}° + ?`;break;}
+    case 'tritype':{const n=sp.n;fig=triTypeFig(sp);q='What kind of triangle is this?';ans=n;c=['equilateral','isosceles','scalene'];
+      why={equilateral:'All 3 sides are the same length, and every angle is 60°.',isosceles:'2 sides are the same length (look for the marks).',scalene:'All 3 sides are different lengths.'}[n];plain=`Triangle type: ${n}`;break;}
+    case 'circle':{const n=sp.n;fig=circleFig(n,sp.t);q='What is the orange part of the circle called?';ans=n;c=['radius','diameter','circumference'];
+      why={radius:'The radius goes from the centre to the edge.',diameter:'The diameter goes right across, through the centre.',circumference:'The circumference is the distance all the way round.'}[n];plain=`Circle: ${n}`;break;}
+    case 'cnum':{const {m,v}=sp;fig=circleFig(m==='r2d'?'radius':'diameter',sp.t,v+' cm');
+      if(m==='r2d'){q=`The radius is ${v} cm. How long is the diameter?`;ans=2*v+' cm';c=[v,v/2,3*v,2*v+2].filter(x=>Number.isInteger(x)).map(cm('cm'));why=`The diameter is twice the radius: 2 × ${v} = ${2*v} cm.`;}
+      else{q=`The diameter is ${v} cm. How long is the radius?`;ans=v/2+' cm';c=[v,2*v,v/2+1,v/2-1].filter(x=>x>0).map(cm('cm'));why=`The radius is half the diameter: ${v} ÷ 2 = ${v/2} cm.`;}
+      plain=m==='r2d'?`Radius ${v} cm, so diameter?`:`Diameter ${v} cm, so radius?`;break;}
+    case 'vol':{const {l,w,h}=sp,V=l*w*h;fig=volFig(l,w,h);q='What is the volume of this cuboid?';ans=V+' cm³';
+      c=[2*(l*w+l*h+w*h),l+w+h,l*w,V+l*w,V-l*h].filter(x=>x>0).map(cm('cm³'));why=`Volume = length × width × height: ${l} × ${w} × ${h} = ${V} cm³.`;plain=`Volume of a ${l} × ${w} × ${h} cuboid`;break;}
+    case 'net':{const n=sp.n;fig=netFig(n);q='Fold it up! Which 3-D shape does this net make?';ans=n;c=['cube','cuboid','pyramid','prism','cylinder'];
+      why={cube:'6 squares fold up into a cube.',cuboid:'6 rectangles fold up into a cuboid.',pyramid:'A square with 4 triangles folds up into a square-based pyramid.',
+        prism:'2 triangles and 3 rectangles fold up into a triangular prism.',cylinder:'2 circles and a rectangle rolled into a tube make a cylinder.'}[n];plain=`Net of a ${n}`;break;}
+    case 'lshape':{const {W,H,cw,ch}=sp,v=W*H-cw*ch;fig=lFig(W,H,cw,ch);q='What is the area of this shape?';ans=v+' cm²';
+      c=[W*H,2*(W+H),v+cw,v-ch,v+cw*ch].filter(x=>x>0).map(cm('cm²'));
+      why=`Take the missing corner away from the big rectangle: ${W} × ${H} − ${cw} × ${ch} = ${W*H} − ${cw*ch} = ${v} cm².`;plain=`Area of an L-shape (${v} cm²)`;break;}
+  }
+  ans=String(ans);
+  const m=ans.match(/^(\d+)(.*)$/);
+  return {html:fig+`<div class="gq">${q}</div>`,plain,ans,cands:c.map(String).filter(x=>x!==ans),why,
+    fill:m?()=>{const v=+m[1]+rnd(-9,9);return v>0?v+m[2]:ans;}:null};
+}
+
 /* ---------- sound ---------- */
 let actx=null;
 function tone(f,dur,type,vol,delay,f2){
@@ -365,10 +654,12 @@ function starsTxt(n){return '★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;}
 function renderMenu(){
   const tl=trickyList();
   const card=id=>{const M=MISSIONS[id],b=store.best[id],dis=id==='tricky'&&!tl.length;
-    const best=id==='tricky'?(tl.length?`${tl.length} to clear`:'Nothing tricky yet. Nice!'):(b?`Best ${b.score} <span class="st">${starsTxt(b.stars)}</span>`:'Not played yet');
+    let best=id==='tricky'?(tl.length?`${tl.length} to clear`:'Nothing tricky yet. Nice!'):(b?`Best ${b.score} <span class="st">${starsTxt(b.stars)}</span>`:'Not played yet');
+    if(id==='mars'){const b5=store.best.mars5,b6=store.best.mars6;
+      best=`<span>5th class: ${b5?`<span class="st">${starsTxt(b5.stars)}</span>`:'start here'}</span><span>6th class: ${marsUnlocked()?(b6?`<span class="st">${starsTxt(b6.stars)}</span>`:'unlocked!'):'locked'}</span>`;}
     return `<button class="mission" data-m="${id}" style="--x:var(${M.col})"${dis?' disabled':''}>
-      ${id==='tricky'&&tl.length?'<span class="newTag">Practise</span>':''}
-      <div class="sym">${M.sym}</div><h3>${M.name}</h3><p>${M.desc}</p><div class="best">${best}</div></button>`;};
+      ${id==='tricky'&&tl.length?'<span class="newTag">Practise</span>':''}${id==='mars'&&!store.best.mars5?'<span class="newTag">New</span>':''}
+      <div class="sym">${M.sym}</div><h3>${M.name}</h3><p>${M.desc}</p><div class="best${id==='mars'?' two':''}">${best}</div></button>`;};
   const allOn=store.tables.length===ALL_T.length;
   $('#menu').innerHTML=`
   <div class="mtop"><a class="pill" href="./">← Molly’s Maths</a><button class="iconBtn" id="muteM" aria-label="Sound on or off">${store.muted?SPK_OFF:SPK_ON}</button></div>
@@ -385,7 +676,7 @@ function renderMenu(){
     </div>
   </header>
   <div class="secHead"><h2>Pick a mission</h2><p>20 meteors each · 3 shields</p></div>
-  <section class="missions">${['mul','div','fit','frac','tricky'].map(card).join('')}</section>
+  <section class="missions">${['mul','div','fit','frac','mars','tricky'].map(card).join('')}</section>
   <section class="settings">
     <div class="panel"><h3>Times tables to use</h3><p class="sub">For Times tables, Division facts and How many fit.</p>
       <div class="tchips">${ALL_T.map(t=>`<button class="tchip${store.tables.includes(t)?' on':''}" data-t="${t}" aria-pressed="${store.tables.includes(t)}">${t}</button>`).join('')}
@@ -404,7 +695,7 @@ function renderMenu(){
 $('#menu').addEventListener('click',e=>{
   const t=e.target.closest('[data-m],[data-t],[data-speed],[data-act],#muteM');if(!t)return;
   if(t.id==='muteM'){store.muted=!store.muted;save();t.innerHTML=store.muted?SPK_OFF:SPK_ON;return;}
-  if(t.dataset.m)return startMission(t.dataset.m);
+  if(t.dataset.m)return t.dataset.m==='mars'?marsChooser():startMission(t.dataset.m);
   if(t.dataset.t){
     if(t.dataset.t==='all')store.tables=store.tables.length===ALL_T.length?[7,8,9]:ALL_T.slice();
     else{const v=+t.dataset.t,i=store.tables.indexOf(v);if(i>=0){if(store.tables.length>1)store.tables.splice(i,1);}else store.tables.push(v);store.tables.sort((a,b)=>a-b);}
@@ -417,6 +708,19 @@ $('#menu').addEventListener('click',e=>{
   else if(a==='do-clear'){store.best={};store.tricky={};store.played=0;confirmClear=false;save();}
   renderMenu();
 });
+
+const marsUnlocked=()=>!!(store.best.mars5&&store.best.mars5.stars>=1);
+function marsChooser(){
+  const o=$('#over'),un=marsUnlocked(),b5=store.best.mars5,b6=store.best.mars6;
+  overMode='chooser';o.hidden=false;
+  o.innerHTML=`<div class="opanel"><div class="marsArt" aria-hidden="true"></div><h2>Mission to Mars</h2>
+    <p>Geometry from the primary maths curriculum. Start with 5th class. Finish it to unlock 6th class.</p>
+    <div class="obtns">
+      <button class="big stage" data-o="mars5">Stage 1 · 5th class<small>Angles, 2-D and 3-D shapes, symmetry, area, co-ordinates${b5?' · best '+b5.score:''}</small></button>
+      <button class="big stage s6" data-o="mars6"${un?'':' disabled'}>Stage 2 · 6th class${un?'':' (locked)'}<small>${un?'Angle rules, circles, nets, volume, harder areas'+(b6?' · best '+b6.score:''):'Finish Stage 1 to unlock it'}</small></button>
+      <button class="ghost" data-o="close">Back</button></div></div>`;
+  o.querySelector('.big').focus();
+}
 
 /* ---------- game ---------- */
 const arena=$('#arena'),fx=$('#fx'),fctx=fx.getContext('2d');
@@ -451,7 +755,7 @@ function startMission(id){
   if(id==='tricky'&&!tl.length)return;
   G={id,waves:id==='tricky'?Math.min(20,Math.max(8,tl.length*2)):20,wave:-1,score:0,combo:0,bestCombo:0,shields:3,first:0,mets:[],
     state:'count',wait:.8,q:null,missed:false,paused:false,recent:[],trickyQ:[],count:3};
-  $('#menu').hidden=true;$('#game').hidden=false;window.scrollTo(0,0);
+  $('#menu').hidden=true;$('#game').hidden=false;$('#game').classList.toggle('mars',id.startsWith('mars'));window.scrollTo(0,0);
   sizeArena();buildGround();parts=[];beams=[];renderHud();
   $('#q').innerHTML='';$('#q').className='q';feedback('');
   $('#barrel').style.transform='';
@@ -464,14 +768,14 @@ function showCount(){
   sTick();
 }
 function nextSpec(){
-  const k=G.id;let sp=null;
+  const k=G.id,kind=k.startsWith('mars')?'geo':k,lv=k==='mars6'?6:5;let sp=null;
   if(k==='tricky'){
     if(!G.trickyQ.length)G.trickyQ=shuffle(trickyList().map(t=>t.spec));
     sp=G.trickyQ.pop();
     if(sp&&G.recent.includes(keyOf(sp))&&G.trickyQ.length){G.trickyQ.unshift(sp);sp=G.trickyQ.pop();}
     if(!sp)sp=randomSpec(pick(['mul','div','fit']));
   }else{
-    const mine=trickyList().filter(t=>t.spec.k===k&&!G.recent.includes(keyOf(t.spec)));
+    const mine=trickyList().filter(t=>t.spec.k===kind&&(kind!=='geo'||t.spec.lv===lv)&&!G.recent.includes(keyOf(t.spec)));
     if(mine.length&&Math.random()<.25)sp=pick(mine).spec;
     for(let g=0;!sp||(G.recent.includes(keyOf(sp))&&g<30);g++)sp=randomSpec(k);
   }
@@ -482,31 +786,32 @@ function nextWave(){
   G.wave++;
   if(G.wave>=G.waves)return endMission(true);
   G.missed=false;G.state='play';
-  const n=G.wave<5?3:4;
-  G.q=make(nextSpec(),n);
-  const Q=$('#q');Q.className='q'+(G.q.words?' words':'');Q.innerHTML=G.q.html;
+  const sp=nextSpec(),n=sp.k==='geo'?3:G.wave<5?3:4;
+  G.q=make(sp,n);
+  const Q=$('#q');Q.className='q'+(G.q.words?' words':'')+(G.q.geo?' geo':'');Q.innerHTML=G.q.html;
   feedback('');renderHud();
   spawn(G.q.opts);
 }
 function spawn(opts){
   const n=opts.length,pad=Math.max(10,AW*.04),laneW=(AW-2*pad)/n;
   const r=Math.max(32,Math.min(62,laneW*.36,AH*.085));
-  const base=SPEEDS[store.speed].T*(1-.28*G.wave/Math.max(1,G.waves-1));
+  const base=SPEEDS[store.speed].T*(1-.28*G.wave/Math.max(1,G.waves-1))*(G.q.geo?1.4:1);   // pictures need longer to read
   const travel=groundY()+r;
   G.mets=opts.map((v,i)=>{
     const c=COLS[(i+G.wave)%COLS.length],el=document.createElement('button');
     const len=v.replace('.','').length+(v.includes('.')?.4:0);
-    const fs=r*(len<=2?.78:len<=3?.6:len<=4?.48:.4);
+    let fs=r*(len<=2?.78:len<=3?.6:len<=4?.48:.4),w=2*r;
+    if(len>5){fs=Math.max(14,Math.min(r*.44,(laneW*.94-22)/(len*.56)));w=Math.max(2*r,Math.min(laneW*.94,len*fs*.56+26));}   // words: a wider, oval meteor
     el.className='met';el.type='button';el.setAttribute('aria-label','Answer '+v);
-    el.style.cssText=`width:${2*r}px;height:${2*r}px;font-size:${fs}px;--m1:${c[0]};--m2:${c[1]};--m3:${c[2]}`;
+    el.style.cssText=`width:${w}px;height:${2*r}px;font-size:${fs}px;--m1:${c[0]};--m2:${c[1]};--m3:${c[2]}`;
     el.innerHTML=`<i class="cr" style="left:18%;top:58%;width:22%;height:22%"></i><i class="cr" style="left:62%;top:20%;width:16%;height:16%"></i><i class="cr" style="left:66%;top:62%;width:11%;height:11%"></i><span>${v}</span>`;
     arena.appendChild(el);
-    const m={el,v,correct:v===G.q.ans,alive:true,r,x:pad+laneW*(i+.5)+(Math.random()-.5)*.25*laneW,y:-r-Math.random()*AH*.16,vy:0};
+    const m={el,v,correct:v===G.q.ans,alive:true,r,hw:w/2,x:pad+laneW*(i+.5)+(Math.random()-.5)*Math.max(0,Math.min(.25*laneW,laneW*.96-w)),y:-r-Math.random()*AH*.16,vy:0};
     m.vy=(travel-m.y)/(base*(.92+Math.random()*.16));
     place(m);el._m=m;return m;
   });
 }
-function place(m){m.el.style.transform=`translate(${m.x-m.r}px,${m.y-m.r}px)`;}
+function place(m){m.el.style.transform=`translate(${m.x-(m.hw||m.r)}px,${m.y-m.r}px)`;}
 function clearMets(cls){for(const m of G.mets){if(!m.alive&&!cls)continue;m.alive=false;const el=m.el;if(cls){el.classList.add(cls);setTimeout(()=>el.remove(),cls==='reveal'?1500:400);}else el.remove();}}
 
 function burst(x,y,col,n,spd){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(.3+Math.random())*spd;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-spd*.2,life:1,dec:.9+Math.random()*.9,sz:2+Math.random()*4,c:Array.isArray(col)?pick(col):col});}}
@@ -602,12 +907,13 @@ function endMission(done){
   G.state='over';warp=0;
   clearMets();
   const ratio=G.first/G.waves,stars=!done?0:ratio>=.9?3:ratio>=.7?2:1;
-  const prev=store.best[G.id]||{score:0,stars:0},newBest=G.score>prev.score&&G.score>0;
+  const prev=store.best[G.id]||{score:0,stars:0},newBest=G.score>prev.score&&G.score>0,wasLocked=!marsUnlocked(),isMars=G.id.startsWith('mars');
   store.best[G.id]={score:Math.max(prev.score,G.score),stars:Math.max(prev.stars,stars)};
   store.played=(store.played||0)+1;save();
-  const title=!done?'Out of shields!':stars===3?'Superstar!':stars===2?'Mission complete!':'You made it!';
-  const msg=!done?`Planet Molly needs a rest. You zapped ${G.first} meteors first time. Have another go!`
+  const title=!done?'Out of shields!':isMars?(stars===3?'Perfect landing on Mars!':'You reached Mars!'):stars===3?'Superstar!':stars===2?'Mission complete!':'You made it!';
+  let msg=!done?`${isMars?'The rocket':'Planet Molly'} needs a rest. You zapped ${G.first} meteors first time. Have another go!`
     :stars===3?'Hardly a meteor got near the planet.':stars===2?'Great zapping. One more go for 3 stars?':'Every meteor you miss comes back in Tricky ones, so you can practise it.';
+  if(done&&G.id==='mars5'&&wasLocked&&marsUnlocked())msg='Stage 2 (6th class) is now unlocked! '+msg;
   overMode='end';
   const o=$('#over');o.hidden=false;
   o.innerHTML=`<div class="opanel"><h2>${title}</h2>
@@ -631,14 +937,16 @@ arena.addEventListener('click',e=>{const el=e.target.closest('.met');if(el&&el._
 $('#pauseBtn').addEventListener('click',()=>setPause(true));
 $('#muteG').addEventListener('click',()=>{store.muted=!store.muted;save();$('#muteG').innerHTML=store.muted?SPK_OFF:SPK_ON;});
 $('#over').addEventListener('click',e=>{
-  const b=e.target.closest('[data-o]');if(!b)return;
+  const b=e.target.closest('[data-o]'),o0=$('#over');if(!b)return;
   const a=b.dataset.o;
+  if(a==='mars5'||a==='mars6'){if(!b.disabled)startMission(a);return;}
+  if(a==='close'){o0.hidden=true;overMode=null;return;}
   if(a==='resume')setPause(false);
   else if(a==='quit')quit();
   else if(a==='again'){const id=G.id;clearMets();startMission(id);}
 });
 document.addEventListener('keydown',e=>{
-  if(!G)return;
+  if(!G){if(overMode==='chooser'&&e.key==='Escape'){$('#over').hidden=true;overMode=null;}return;}
   if(e.key==='Escape'||e.key===' '){if(G.state==='play'||G.state==='between'){e.preventDefault();setPause(!G.paused);}return;}
   if(/^[1-4]$/.test(e.key)&&G.state==='play'&&!G.paused){
     const live=G.mets.filter(m=>m.alive).sort((a,b)=>a.x-b.x);
@@ -649,7 +957,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&(G.stat
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{sizeSky();if(G)sizeArena();},120);});
 
 // expose a tiny hook for automated checks
-window.__meteors={make,randomSpec,get G(){return G;},store};
+window.__meteors={make,randomSpec,geoSpec,get G(){return G;},store};
 
 renderMenu();
 requestAnimationFrame(frame);

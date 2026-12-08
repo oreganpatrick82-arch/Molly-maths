@@ -1,6 +1,6 @@
 // Offline support for Molly's Maths.
 // Bump VERSION whenever you change any file, so iPads pick up the new copy.
-const VERSION = 'molly-maths-v2';
+const VERSION = 'molly-maths-v3';
 const SHELL = [
   './',
   './index.html',
