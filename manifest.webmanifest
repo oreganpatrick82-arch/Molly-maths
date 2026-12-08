@@ -1,7 +1,7 @@
 {
   "name": "Molly's Maths",
   "short_name": "Molly's Maths",
-  "description": "Long division practice following the Irish primary maths curriculum.",
+  "description": "Long division practice and Meteor Maths, following the Irish primary maths curriculum.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

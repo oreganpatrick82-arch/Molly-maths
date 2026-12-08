@@ -295,6 +295,11 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .wgo:active{transform:translateY(4px);box-shadow:0 1px 0 #4A26C2}
 .wgo:focus-visible{outline:3px solid #FFC531;outline-offset:4px}
 .whint{font-size:.85rem;color:#8F88B8}
+.wchoices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}
+.wchoices .wgo{margin-top:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(300px,100%)}
+.wgo.wmeteor{background:#0A938E;box-shadow:0 5px 0 #06605C,0 18px 40px -12px rgba(54,210,192,.7)}
+.wgo.wmeteor:active{box-shadow:0 1px 0 #06605C}
+.wnew{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;background:#FFC531;color:#16121F;border-radius:99px;padding:3px 8px}
 @media (prefers-reduced-motion: reduce){.floaters,.orbit b,.planet{animation:none!important}.floaters{display:none}}
 </style>
 
@@ -317,7 +322,10 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
     <p class="hello">Hi Molly</p>
     <h1>Maths is the language of the <em>universe</em></h1>
     <p class="wsub" id="wsub"></p>
-    <button class="wgo" id="wgo" type="button">Let’s go →</button>
+    <div class="wchoices">
+      <button class="wgo" id="wgo" type="button">÷ Division Challenge →</button>
+      <a class="wgo wmeteor" href="meteors.html">☄ Meteor Maths <span class="wnew">New</span></a>
+    </div>
   </div>
 </div>
 
@@ -371,7 +379,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
     setTimeout(()=>{running=false;cancelAnimationFrame(raf);W.remove();},600);
   }
   document.getElementById('wgo').addEventListener('click',go);
-  addEventListener('keydown',function k(e){if(e.key==='Enter'&&document.getElementById('welcome')){e.preventDefault();e.stopImmediatePropagation();go();removeEventListener('keydown',k,true);}},true);
+  addEventListener('keydown',function k(e){if(e.key==='Enter'&&!e.target.closest('a')&&document.getElementById('welcome')){e.preventDefault();e.stopImmediatePropagation();go();removeEventListener('keydown',k,true);}},true);
 })();
 </script>
 
@@ -588,6 +596,7 @@ function renderHome(){
       <div class="ctas">
         <button class="big" data-act="go">${goLabel}</button>
         <button class="ghost" data-act="demo">Watch an example</button>
+        <a class="ghost" href="meteors.html" style="text-decoration:none">☄ Play Meteor Maths</a>
       </div>
     </div>
     <figure class="heroSheet">${sheetHTML(demoP,{k:last,phase:'finish'},heroCell,{static:true})}<figcaption>935 ÷ 23 = 40 R15</figcaption></figure>

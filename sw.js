@@ -1,9 +1,10 @@
 // Offline support for Molly's Maths.
 // Bump VERSION whenever you change any file, so iPads pick up the new copy.
-const VERSION = 'molly-maths-v1';
+const VERSION = 'molly-maths-v2';
 const SHELL = [
   './',
   './index.html',
+  './meteors.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -33,7 +34,8 @@ self.addEventListener('fetch', e => {
 
   e.respondWith(
     caches.open(VERSION).then(async cache => {
-      const key = req.mode === 'navigate' ? './index.html' : req;
+      // Pages are cached by path (so ./ and ./meteors.html each get their own copy).
+      const key = req.mode === 'navigate' ? (url.pathname.endsWith('/') ? './index.html' : url.origin + url.pathname) : req;
       const hit = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
       const fresh = fetch(req).then(res => {
         if (res && (res.ok || res.type === 'opaque')) cache.put(key, res.clone());

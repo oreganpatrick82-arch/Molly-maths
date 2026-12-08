@@ -4,6 +4,19 @@ Molly's Division Challenge as an installable iPad app, with a welcome screen
 ("Maths is the language of the universe"), its own icon, full-screen launch and
 offline play.
 
+## The games
+
+- **Division Challenge** (`index.html`): 100 long division questions following the Irish
+  primary maths curriculum, from 4th class revision to 5th class.
+- **Meteor Maths** (`meteors.html`): an arcade game. Meteors with numbers on them fall towards
+  Planet Molly, and she taps the one with the right answer before it lands. Missions:
+  times tables, division facts, "how many 7s fit into 50?" (the Divide step of long division),
+  and fractions, decimals and percentages. Pick which tables to use and how fast the meteors
+  fall. Anything she misses goes into a "Tricky ones" mission and comes up more often until
+  she gets it right twice in a row. The "For grown-ups" panel lists those facts.
+
+The welcome screen lets her pick either game.
+
 ## Put it online (once, about 5 minutes)
 
 1. On a computer, unzip `molly-maths-app.zip`.
