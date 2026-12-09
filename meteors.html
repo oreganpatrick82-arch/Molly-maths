@@ -167,7 +167,7 @@ p{margin:0}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .ground{position:absolute;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:1}
 .ground::before{content:"";position:absolute;left:-30%;right:-30%;top:0;height:900%;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 4%,#9C7BFF 0%,#6C43EE 6%,#3A1E9E 18%,#1B1040 40%);box-shadow:0 0 0 2px rgba(203,185,255,.5),0 -8px 40px rgba(168,139,255,.55)}
+  background:var(--pg,radial-gradient(ellipse at 50% 4%,#9C7BFF 0%,#6C43EE 6%,#3A1E9E 18%,#1B1040 40%));box-shadow:0 0 0 2px rgba(255,255,255,.35),0 -8px 40px color-mix(in srgb,var(--pglow,#6C43EE) 70%,transparent)}
 .ground .crater{position:absolute;border-radius:50%;background:rgba(20,10,60,.35);box-shadow:inset 2px 3px 0 rgba(0,0,0,.25)}
 .dome{position:absolute;left:-10%;right:-10%;bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none;z-index:0;
   border-top:3px solid rgba(127,170,255,.55);background:linear-gradient(rgba(127,170,255,.12),transparent 60%);transition:opacity .4s}
@@ -176,8 +176,8 @@ p{margin:0}
 .cannon{position:absolute;left:50%;width:56px;height:56px;margin-left:-28px;z-index:2;pointer-events:none}
 .cannon .barrel{position:absolute;left:50%;bottom:22px;width:12px;height:38px;margin-left:-6px;border-radius:6px 6px 3px 3px;
   background:linear-gradient(90deg,#CBB9FF,#fff 45%,#A88BFF);transform-origin:50% 100%;transition:transform .12s}
-.cannon .base{position:absolute;left:0;bottom:0;width:56px;height:30px;border-radius:30px 30px 6px 6px;background:radial-gradient(circle at 40% 25%,#fff,#FFC531 40%,#D98200);
-  box-shadow:0 0 18px rgba(255,197,49,.6)}
+.cannon .base{position:absolute;left:0;bottom:0;width:56px;height:30px;border-radius:30px 30px 6px 6px;background:radial-gradient(circle at 40% 25%,var(--c1,#fff),var(--c2,#FFC531) 40%,var(--c3,#D98200));
+  box-shadow:0 0 18px color-mix(in srgb,var(--c2,#FFC531) 60%,transparent)}
 
 .met{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;z-index:2;border:0;padding:0;color:#fff;
   font-family:var(--f-num);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 3px rgba(0,0,0,.45);
@@ -227,6 +227,84 @@ p{margin:0}
 .count{font-family:var(--f-num);font-weight:600;font-size:7rem;line-height:1;color:#fff;text-shadow:0 0 40px rgba(168,139,255,.9);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 .howto{font-size:1.05rem;color:var(--ink);max-width:30ch;text-align:center;margin-top:10px;font-weight:700}
 
+/* ---------- Trophies, unlockables, boss ---------- */
+.medal{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-num);font-weight:600;font-size:1.02rem;color:#2A1600;
+  background:radial-gradient(circle at 35% 30%,#fff 0 8%,color-mix(in srgb,var(--mc) 55%,#fff) 30%,var(--mc) 65%,color-mix(in srgb,var(--mc) 60%,#000));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 40%,transparent),0 6px 14px -6px var(--mc)}
+.medal.off{background:#2A2640;color:#5E587F;box-shadow:inset 0 0 0 2px #3A3558}
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:28px}
+.trophy{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.trophy b{display:block;font-size:.95rem}
+.trophy div span{font-size:.8rem;color:var(--muted);line-height:1.3;display:block}
+.trophy.off b{color:var(--muted)}
+.looks{display:grid;gap:16px;margin-bottom:28px}
+.lrow h3{margin-bottom:8px}
+.sws{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px}
+.sw{flex:none;width:106px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid var(--line);background:rgba(0,0,0,.2);text-align:center}
+.sw b{font-size:.85rem;font-weight:800;line-height:1.15}
+.sw small{font-size:.7rem;color:var(--muted);font-weight:700;line-height:1.2}
+.sw.on{border-color:var(--star);background:rgba(255,197,49,.1)}
+.sw.on small{color:var(--star)}
+.sw.locked{opacity:.55;cursor:default}
+.sw.locked .pv{filter:grayscale(1)}
+.pv{width:56px;height:56px;display:grid;place-items:center;border-radius:14px;position:relative}
+.pvCan{width:52px;height:28px;margin-top:20px;border-radius:28px 28px 6px 6px;background:radial-gradient(circle at 40% 25%,var(--c1),var(--c2) 40%,var(--c3));box-shadow:0 0 14px color-mix(in srgb,var(--c2) 60%,transparent)}
+.pvLas::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--li);box-shadow:0 0 0 4px var(--lo),0 0 14px 4px var(--lo);transform:rotate(-35deg)}
+.pvLas.rainbow::after{background:linear-gradient(90deg,#FF7590,#FFBE3D,#36D2C0,#7FAAFF,#A88BFF);box-shadow:0 0 14px 3px rgba(255,255,255,.4)}
+.pvLas.glitter::before{content:"✦  ✦";position:absolute;top:4px;left:6px;color:#FFF8D6;font-size:.75rem;white-space:pre}
+.pvPlan{display:block;width:50px;height:50px;border-radius:50%}
+.pvSnd{font-size:1.9rem;color:var(--div);background:rgba(168,139,255,.14)}
+.pv .met::before{display:none}
+.hueAnim{animation:hue 8s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.dust{color:var(--star);font-family:var(--f-num);font-weight:600}
+.cannon.rainbow .base,.pvCan.rainbow{background:conic-gradient(from 90deg,#FF7590,#FFBE3D,#FFE66D,#36D2C0,#7FAAFF,#A88BFF,#FF7590);animation:hue 3s linear infinite}
+#game.galaxy .ground::before{animation:hue 10s linear infinite}
+.ms-bubbles .met{background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 7%,transparent 8%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--m1) 25%,transparent) 0 55%,color-mix(in srgb,var(--m1) 80%,transparent) 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 0 18px -2px var(--m2)}
+.ms-bubbles .met::before{opacity:.3}
+.ms-bubbles .met .cr,.ms-candy .met .cr,.ms-disco .met .cr{display:none}
+.ms-candy .met{background:repeating-linear-gradient(45deg,var(--m2) 0 9px,#fff 9px 14px,var(--m1) 14px 23px,#fff 23px 28px);box-shadow:inset -6px -8px 0 rgba(0,0,0,.18),0 0 22px -2px var(--m2)}
+.ms-candy .met span{background:rgba(20,10,40,.6);padding:.06em .28em;border-radius:.45em}
+.ms-disco .met{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),transparent 28%),repeating-linear-gradient(0deg,rgba(40,40,70,.3) 0 1.5px,transparent 1.5px 9px),
+  repeating-linear-gradient(90deg,rgba(40,40,70,.3) 0 1.5px,transparent 1.5px 9px),radial-gradient(circle at 40% 35%,#D9DEF0,#8790B4 45%,#3A4062);box-shadow:0 0 24px 2px var(--m2)}
+.ms-disco .met:not(.wrong){animation:disco 1s steps(2) infinite}
+@keyframes disco{50%{filter:brightness(1.2) hue-rotate(35deg)}}
+.ms-disco .met span{background:rgba(20,16,44,.6);padding:.06em .28em;border-radius:.45em;text-shadow:0 2px 3px rgba(0,0,0,.8)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 112px);z-index:20;transform:translate(-50%,30px);opacity:0;display:flex;align-items:center;gap:10px;
+  background:#1F1C2E;border:1.5px solid var(--star);border-radius:16px;padding:8px 16px 8px 8px;font-weight:700;box-shadow:0 14px 30px -10px rgba(0,0,0,.8);
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast b{color:var(--star)}
+.boss{position:absolute;left:0;top:0;z-index:1;border-radius:50%;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle at 34% 28%,#FF9A7A,#C2261B 50%,#3E0505);box-shadow:inset -16px -20px 0 rgba(0,0,0,.28),0 0 60px 10px rgba(255,70,40,.5)}
+.boss::before{content:"";position:absolute;left:14%;right:14%;bottom:55%;height:150%;z-index:-1;border-radius:50% 50% 45% 45%;background:linear-gradient(to top,rgba(255,110,50,.8),transparent);filter:blur(10px)}
+.boss .eye{position:absolute;top:34%;width:19%;height:14%;background:#fff;border-radius:50% 50% 45% 45%}
+.boss .eye::after{content:"";position:absolute;left:36%;top:28%;width:36%;height:56%;border-radius:50%;background:#2A0505}
+.boss .eye::before{content:"";position:absolute;left:-12%;right:-12%;top:-40%;height:24%;background:#2A0505;border-radius:4px}
+.boss .eye.l{left:25%;transform:rotate(14deg)}
+.boss .eye.r{right:25%;transform:rotate(-14deg)}
+.boss .mouth{position:absolute;left:37%;right:37%;top:60%;height:8%;border-radius:50% 50% 0 0/100% 100% 0 0;background:#2A0505}
+.boss .crk{position:absolute;opacity:0;transition:opacity .3s;background:#2A0505;height:4px;border-radius:2px}
+.boss .c1{left:10%;top:24%;width:30%;transform:rotate(35deg)}
+.boss .c2{right:8%;top:72%;width:34%;transform:rotate(-25deg)}
+.boss.d1 .c1,.boss.d2 .c1,.boss.d2 .c2{opacity:.85}
+.boss .bhp{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);display:flex;gap:6px}
+.boss .bhp i{width:24px;height:9px;border-radius:5px;background:#FFC531;box-shadow:0 0 10px #FFC531;transition:all .3s}
+.boss .bhp i.off{background:rgba(0,0,0,.35);box-shadow:none}
+.boss.hit{animation:bhit .45s}
+@keyframes bhit{0%{filter:brightness(2.4)}30%{margin-left:-10px}60%{margin-left:10px}100%{filter:none;margin-left:0}}
+.bossBanner{position:absolute;left:50%;top:42%;z-index:6;transform:translate(-50%,-50%);font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,8vw,4.5rem);color:#FF5A4A;
+  text-shadow:0 0 30px rgba(255,90,74,.8),0 4px 0 #3E0505;white-space:nowrap;pointer-events:none;animation:banner 2.4s ease both}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+.opanel{max-height:calc(100dvh - 32px);overflow:auto}
+.newStuff{width:100%;text-align:left;background:rgba(255,255,255,.05);border-radius:14px;padding:10px 12px}
+.newStuff h3{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.newStuff>div{display:flex;flex-wrap:wrap;gap:8px 14px}
+.ns{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem}
+.ns .medal{width:34px;height:34px;font-size:.8rem}
+.newStuff .sm{font-size:.8rem;margin-top:6px}
+.dustLine{font-family:var(--f-num);color:var(--star)!important}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.heroArt .hm{display:none}}
 </style>
 </head>
@@ -253,6 +331,7 @@ p{margin:0}
 </section>
 
 <div id="over" hidden></div>
+<div id="toast" class="toast" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -278,7 +357,7 @@ const MISSIONS={
 
 /* ---------- storage ---------- */
 function load(){
-  const d={tables:ALL_T.slice(),speed:'steady',muted:false,best:{},tricky:{},played:0};
+  const d={tables:ALL_T.slice(),speed:'steady',muted:false,best:{},tricky:{},played:0,trophies:{},stats:null,look:null};
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return Object.assign(d,s);}catch(e){}
   return d;
 }
@@ -286,6 +365,14 @@ const store=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 if(!Array.isArray(store.tables)||!store.tables.length)store.tables=ALL_T.slice();
 if(!SPEEDS[store.speed])store.speed='steady';
+store.trophies=store.trophies||{};
+if(!store.stats){   // first run with trophies: count what she has already scored as stardust
+  store.stats={zaps:0,points:Object.values(store.best).reduce((s,b)=>s+(b.score||0),0),bosses:0,cleared:0,missions:{}};
+  for(const id in store.best)store.stats.missions[id]=1;
+}
+store.look=Object.assign({cannon:'gold',laser:'classic',planet:'purple',meteor:'rocks',sound:'classic'},store.look||{});
+for(const k of ['mul','div','fit','frac'])if((store.best[k]||{}).stars===3)store.trophies[k+'3']=store.trophies[k+'3']||Date.now();
+for(const k of ['mars5','mars6'])if((store.best[k]||{}).stars>=1)store.trophies[k]=store.trophies[k]||Date.now();
 
 /* ---------- helpers ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -626,7 +713,13 @@ function tone(f,dur,type,vol,delay,f2){
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.07,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.05);}catch(e){}
 }
-const sZap=c=>{tone(1500,.16,'sawtooth',.03,0,260);tone(660+Math.min(c,8)*40,.12,'sine',.06,.06);tone(990+Math.min(c,8)*60,.16,'sine',.05,.12);};
+function sZap(c){
+  const s=store.look.sound;
+  if(s==='piano'){const sc=[523,587,659,698,784,880,988,1047,1175,1319,1397,1568],f=sc[Math.max(0,Math.min(c,sc.length)-1)];tone(f,.6,'triangle',.08);tone(f*2,.4,'sine',.02);return;}   // a scale that climbs with her streak
+  if(s==='sparkle'){[1568,2093,2637,3136].forEach((f,i)=>tone(f,.2,'triangle',.03,i*.045));return;}
+  if(s==='synth'){const f=330*Math.pow(2,Math.min(c,12)/12);tone(f,.16,'square',.025);tone(f*1.5,.16,'sawtooth',.02,.06);tone(f*2,.22,'square',.022,.12);return;}
+  tone(1500,.16,'sawtooth',.03,0,260);tone(660+Math.min(c,8)*40,.12,'sine',.06,.06);tone(990+Math.min(c,8)*60,.16,'sine',.05,.12);
+}
 const sBad=()=>tone(210,.22,'triangle',.08);
 const sHit=()=>{tone(140,.5,'sawtooth',.05,0,38);tone(90,.5,'triangle',.08,.02,40);};
 const sTick=()=>tone(700,.08,'sine',.05);
@@ -675,8 +768,10 @@ function renderMenu(){
         `<div class="hm" style="left:${l}%;top:10%;animation-delay:-${dl}s"><div class="met" style="width:${r*2}px;height:${r*2}px;font-size:${r*.75}px;--m1:${a};--m2:${b};--m3:${c}"><span>${t}</span></div></div>`).join('')}
     </div>
   </header>
-  <div class="secHead"><h2>Pick a mission</h2><p>20 meteors each · 3 shields</p></div>
+  <div class="secHead"><h2>Pick a mission</h2><p>20 meteors, then a boss · 3 shields</p></div>
   <section class="missions">${['mul','div','fit','frac','mars','tricky'].map(card).join('')}</section>
+  ${looksHTML()}
+  ${trophyHTML()}
   <section class="settings">
     <div class="panel"><h3>Times tables to use</h3><p class="sub">For Times tables, Division facts and How many fit.</p>
       <div class="tchips">${ALL_T.map(t=>`<button class="tchip${store.tables.includes(t)?' on':''}" data-t="${t}" aria-pressed="${store.tables.includes(t)}">${t}</button>`).join('')}
@@ -693,7 +788,12 @@ function renderMenu(){
   </section>`;
 }
 $('#menu').addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-t],[data-speed],[data-act],#muteM');if(!t)return;
+  const t=e.target.closest('[data-m],[data-t],[data-speed],[data-act],[data-look],#muteM');if(!t)return;
+  if(t.dataset.look){
+    const [cat,id]=t.dataset.look.split(':'),it=LOOKS.find(l=>l[0]===cat)[2].find(x=>x[0]===id);
+    if(!isUnl(it[2]))return;
+    store.look[cat]=id;save();if(cat==='sound')sZap(5);return renderMenu();
+  }
   if(t.id==='muteM'){store.muted=!store.muted;save();t.innerHTML=store.muted?SPK_OFF:SPK_ON;return;}
   if(t.dataset.m)return t.dataset.m==='mars'?marsChooser():startMission(t.dataset.m);
   if(t.dataset.t){
@@ -722,6 +822,151 @@ function marsChooser(){
   o.querySelector('.big').focus();
 }
 
+/* ---------- trophies ---------- */
+const TROPHIES=[
+  ['first','1','First zap','Zap your first meteor','#FFC531'],
+  ['z100','100','Meteor hunter','Zap 100 meteors','#FFC531'],
+  ['z500','500','Meteor master','Zap 500 meteors','#FFC531'],
+  ['z1000','1K','Meteor legend','Zap 1,000 meteors','#FFC531'],
+  ['streak10','10','On fire','Get a streak of 10','#FF7590'],
+  ['streak20','20','Unstoppable','Get a streak of 20','#FF7590'],
+  ['quick','≫','Quick draw','Zap the right meteor near the very top','#7FAAFF'],
+  ['shields','3','Shields up','Finish a mission without losing a shield','#7FAAFF'],
+  ['comeback','!','Comeback kid','Finish a mission with just 1 shield left','#7FAAFF'],
+  ['mul3','×','Table champion','3 stars on Times tables','#36D2C0'],
+  ['div3','÷','Division detective','3 stars on Division facts','#36D2C0'],
+  ['fit3','?','Perfect fit','3 stars on How many fit?','#36D2C0'],
+  ['frac3','%','Percent pro','3 stars on Fractions, decimals & %','#36D2C0'],
+  ['mars5','M','Reached Mars','Finish Mission to Mars, 5th class','#FF8A4C'],
+  ['mars6','M+','Red planet explorer','Finish Mission to Mars, 6th class','#FF8A4C'],
+  ['boss1','B','Boss buster','Defeat a boss meteor','#FF5A4A'],
+  ['boss5','B5','Boss hunter','Defeat 5 boss meteors','#FF5A4A'],
+  ['bossmars','MB','Martian boss','Defeat the boss on Mission to Mars','#FF5A4A'],
+  ['tamer','T','Tricky tamer','Clear 10 tricky ones','#A88BFF'],
+  ['allround','A','All-rounder','Play every mission','#A88BFF'],
+  ['stars15','★','Star collector','Earn 15 stars across the missions','#A88BFF']
+];
+const medal=(t,on)=>`<span class="medal${on?'':' off'}" style="--mc:${t[4]}">${t[1]}</span>`;
+const sTrophy=()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.22,'triangle',.06,i*.08));};
+let toastQ=[],toastOn=false;
+function toast(html){toastQ.push(html);if(!toastOn)nextToast();}
+function nextToast(){
+  const el=$('#toast'),h=toastQ.shift();
+  if(!h){toastOn=false;el.classList.remove('on');return;}
+  toastOn=true;el.innerHTML=h;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+  setTimeout(()=>{el.classList.remove('on');setTimeout(nextToast,350);},2400);
+}
+function award(id){
+  if(store.trophies[id])return;
+  store.trophies[id]=Date.now();save();
+  const t=TROPHIES.find(x=>x[0]===id);if(!t)return;
+  if(G){G.newT.push(id);if(G.state!=='over'){toast(`${medal(t,true)}<div><b>Trophy!</b> ${t[2]}</div>`);sTrophy();}}
+}
+
+/* ---------- unlockables: paid for with stardust (every point ever scored) or won with a trophy ---------- */
+const PLAN={purple:['#9C7BFF','#6C43EE','#3A1E9E','#1B1040'],ocean:['#8FD3FF','#2E8BEA','#1450A8','#081C45'],candy:['#FFC2DC','#FF6FA8','#C2307A','#4A0E2C'],
+  mint:['#B8FFE9','#36D2C0','#0A7F78','#063331'],galaxy:['#FFE1F5','#FF6FD8','#7A52F2','#120A3A']};
+const CAN={gold:['#fff','#FFC531','#D98200'],rose:['#fff','#FF8FB1','#D63A6E'],mint:['#fff','#5EE6C9','#0A938E'],lilac:['#fff','#C9B3FF','#7A52F2'],rainbow:['#fff','#FF7590','#7A52F2']};
+const LAS={classic:['rgba(255,197,49,.55)','#fff'],pink:['rgba(255,110,170,.6)','#FFE3EE'],teal:['rgba(54,210,192,.6)','#E6FFFB'],rainbow:['rgba(255,117,144,.6)','#fff'],glitter:['rgba(255,215,90,.6)','#FFF8D6']};
+const LOOKS=[
+  ['cannon','Cannon',[['gold','Gold',0],['rose','Rose',300],['mint','Mint',1500],['lilac','Lilac',4000],['rainbow','Rainbow','boss1']]],
+  ['laser','Laser',[['classic','Sunbeam',0],['pink','Pink',800],['teal','Teal',2500],['rainbow','Rainbow','streak20'],['glitter','Glitter',9000]]],
+  ['planet','Planet',[['purple','Planet Molly',0],['ocean','Ocean',500],['candy','Candy',2000],['mint','Mint',6000],['galaxy','Galaxy','mars5']]],
+  ['meteor','Meteors',[['rocks','Space rocks',0],['bubbles','Bubbles',1200],['candy','Candy',3500],['disco','Disco balls','streak10']]],
+  ['sound','Zap sound',[['classic','Laser',0],['sparkle','Sparkle',600],['piano','Piano','z100'],['synth','Synth pop',5000]]]
+];
+const isUnl=c=>typeof c==='number'?store.stats.points>=c:!!store.trophies[c];
+const unlockedSet=()=>{const s=[];for(const [cat,,items] of LOOKS)for(const [id,,c] of items)if(isUnl(c))s.push(cat+':'+id);return s;};
+const needTxt=c=>typeof c==='number'?`${c.toLocaleString('en-IE')} stardust`:`Win “${TROPHIES.find(t=>t[0]===c)[2]}”`;
+function lookPv(cat,id){
+  if(cat==='cannon'){const c=CAN[id];return `<span class="pv"><span class="pvCan${id==='rainbow'?' rainbow':''}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"></span></span>`;}
+  if(cat==='laser'){const c=LAS[id];return `<span class="pv pvLas ${id}" style="--lo:${c[0]};--li:${c[1]}"></span>`;}
+  if(cat==='planet'){const p=PLAN[id];return `<span class="pv"><span class="pvPlan${id==='galaxy'?' hueAnim':''}" style="background:radial-gradient(circle at 40% 30%,${p[0]},${p[1]} 35%,${p[2]} 70%,${p[3]})"></span></span>`;}
+  if(cat==='meteor')return `<span class="pv ms-${id}"><span class="met" style="position:relative;width:48px;height:48px;font-size:21px;--m1:#B9A6FF;--m2:#6C43EE;--m3:#2E1A7A"><i class="cr" style="left:18%;top:58%;width:22%;height:22%"></i><span>7</span></span></span>`;
+  return `<span class="pv pvSnd">♪</span>`;
+}
+function looksHTML(){
+  return `<div class="secHead"><h2>Customise your rocket</h2><p><b class="dust">${store.stats.points.toLocaleString('en-IE')}</b> stardust. Every point you score adds to it.</p></div>
+  <section class="panel looks">${LOOKS.map(([cat,label,items])=>`<div class="lrow"><h3>${label}</h3><div class="sws">${items.map(([id,name,c])=>{
+    const u=isUnl(c),on=store.look[cat]===id;
+    return `<button class="sw${on?' on':''}${u?'':' locked'}" data-look="${cat}:${id}" aria-pressed="${on}">${lookPv(cat,id)}<b>${name}</b><small>${u?(on?'Using':cat==='sound'?'Tap to hear':'Tap to use'):needTxt(c)}</small></button>`;}).join('')}</div></div>`).join('')}</section>`;
+}
+function trophyHTML(){
+  const n=TROPHIES.filter(t=>store.trophies[t[0]]).length;
+  return `<div class="secHead"><h2>Trophies</h2><p>${n} of ${TROPHIES.length} won</p></div>
+  <section class="trophies">${TROPHIES.map(t=>{const on=!!store.trophies[t[0]];return `<div class="trophy${on?'':' off'}">${medal(t,on)}<div><b>${t[2]}</b><span>${t[3]}</span></div></div>`;}).join('')}</section>`;
+}
+function applyLook(isMars){
+  const L=store.look,gm=$('#game'),c=CAN[L.cannon]||CAN.gold,p=PLAN[L.planet]||PLAN.purple,cn=$('#cannon');
+  cn.style.setProperty('--c1',c[0]);cn.style.setProperty('--c2',c[1]);cn.style.setProperty('--c3',c[2]);cn.classList.toggle('rainbow',L.cannon==='rainbow');
+  gm.style.setProperty('--pg',`radial-gradient(ellipse at 50% 4%,${p[0]} 0%,${p[1]} 6%,${p[2]} 18%,${p[3]} 40%)`);gm.style.setProperty('--pglow',p[1]);
+  gm.classList.toggle('galaxy',!isMars&&L.planet==='galaxy');
+  for(const x of [...arena.classList])if(x.startsWith('ms-'))arena.classList.remove(x);
+  arena.classList.add('ms-'+(L.meteor||'rocks'));
+}
+function fire(x,y){
+  const cx=AW/2,cy=groundY()-8,ang=Math.atan2(x-cx,cy-y);
+  $('#barrel').style.transform=`rotate(${ang}rad)`;
+  const b={x1:cx+Math.sin(ang)*34,y1:cy-Math.cos(ang)*34,x2:x,y2:y,life:1,k:store.look.laser,h:Math.random()*360};beams.push(b);
+  if(b.k==='glitter')for(let i=0;i<18;i++){const f=Math.random();
+    parts.push({x:b.x1+(x-b.x1)*f,y:b.y1+(y-b.y1)*f,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6-.5,life:1,dec:1.1+Math.random(),sz:1.5+Math.random()*2.5,c:pick(['#FFF8D6','#FFC531','#fff','#FFB3C2'])});}
+}
+
+/* ---------- boss meteor: after the 20th meteor. Its answer meteors always fall at Turbo speed ---------- */
+const sSiren=()=>{for(let i=0;i<3;i++){tone(440,.22,'square',.035,i*.45,660);tone(660,.22,'square',.035,i*.45+.22,440);}};
+const sBossHit=()=>{tone(180,.35,'sawtooth',.06,0,70);tone(90,.4,'triangle',.08,.02,40);};
+const sBossDown=()=>{tone(120,.7,'sawtooth',.06,0,30);[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.06,.25+i*.1));};
+function startBoss(){
+  const S=Math.round(Math.min(AW*.36,AH*.32,240)),el=document.createElement('div');
+  el.className='boss';el.style.width=el.style.height=S+'px';
+  el.innerHTML='<i class="crk c1"></i><i class="crk c2"></i><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i><div class="bhp"><i></i><i></i><i></i></div>';
+  arena.appendChild(el);
+  const y0=S*.5;
+  G.boss={el,s:S,x:AW/2,y:y0,hp:3,push:0,vy:(groundY()-S*.4-y0)/(G.id.startsWith('mars')?50:38)};
+  placeBoss();
+  G.state='between';G.wait=2.6;
+  const Q=$('#q');Q.className='q words';Q.innerHTML='Boss meteor!';
+  feedback('Zap it 3 times before it reaches the planet. Its answers fall at top speed!','ouch');
+  const bn=document.createElement('div');bn.className='bossBanner';bn.textContent='Boss meteor!';arena.appendChild(bn);setTimeout(()=>bn.remove(),2400);
+  sSiren();renderHud();
+}
+function placeBoss(){const B=G.boss;B.el.style.transform=`translate(${B.x-B.s/2}px,${B.y-B.s/2}px)`;}
+function moveBoss(dt,drift){
+  const B=G.boss,mv=Math.min(B.push,AH*1.5*dt);B.push-=mv;B.y+=mv+(drift?B.vy*dt:0);placeBoss();
+  if(B.y+B.s*.4>=groundY())bossLands();
+}
+function bossHit(){
+  const B=G.boss;B.hp--;
+  fire(B.x,B.y+B.s*.1);burst(B.x,B.y,['#FF9A7A','#FFC531','#fff'],40,8);
+  B.el.querySelectorAll('.bhp i').forEach((p,i)=>p.classList.toggle('off',i>=B.hp));B.el.classList.add('d'+(3-B.hp));
+  B.el.classList.remove('hit');void B.el.offsetWidth;B.el.classList.add('hit');sBossHit();
+  if(B.hp<=0)bossDown();
+  else feedback(`Direct hit! ${B.hp} more to go. `+G.q.why,'good');
+}
+function bossDown(){
+  const B=G.boss;
+  for(let i=0;i<3;i++)burst(B.x+(Math.random()-.5)*B.s*.5,B.y+(Math.random()-.5)*B.s*.5,['#FF5A4A','#FFBE3D','#FFC531','#fff','#FF7590'],60,11);
+  B.el.remove();G.boss=null;G.bossDone=true;G.bossWon=true;G.score+=100;popPts(B.x,B.y,'+100');
+  store.stats.bosses++;award('boss1');if(store.stats.bosses>=5)award('boss5');if(G.id.startsWith('mars'))award('bossmars');save();
+  arena.classList.remove('shake');void arena.offsetWidth;arena.classList.add('shake');
+  feedback('Boss defeated! +100 bonus points','good');sBossDown();G.wait=2.8;renderHud();
+}
+function bossLands(){
+  const B=G.boss;burst(B.x,groundY(),['#FF5A4A','#FFBE3D','#fff'],90,10);B.el.remove();G.boss=null;G.bossDone=true;
+  clearMets('fade');G.shields--;G.combo=0;
+  arena.classList.remove('shake');void arena.offsetWidth;arena.classList.add('shake');
+  const dm=$('#dome');dm.classList.remove('flash');void dm.offsetWidth;dm.classList.add('flash');
+  sHit();feedback('The boss meteor crashed through! You lost a shield.','ouch');G.state='between';G.wait=2.6;renderHud();
+}
+function removeBoss(){if(G&&G.boss){G.boss.el.remove();G.boss=null;}}
+function bossRound(){G.missed=false;G.state='play';setupQ(nextSpec(),3);}
+function setupQ(sp,n){
+  G.q=make(sp,n);
+  const Q=$('#q');Q.className='q'+(G.q.words?' words':'')+(G.q.geo?' geo':'');Q.innerHTML=G.q.html;
+  feedback('');renderHud();
+  spawn(G.q.opts);
+}
+
 /* ---------- game ---------- */
 const arena=$('#arena'),fx=$('#fx'),fctx=fx.getContext('2d');
 const COLS=[['#B9A6FF','#6C43EE','#2E1A7A'],['#9FF2E8','#0A938E','#063F3D'],['#FFB3C2','#E3405F','#5E1023'],['#FFD27A','#D98200','#5C3700'],['#BFD3FF','#2766D6','#0E2A63']];
@@ -742,8 +987,8 @@ function buildGround(){
 function renderHud(){
   $('#shields').innerHTML=[0,1,2].map(i=>SHIELD.replace('<svg',`<svg class="${i<G.shields?'':'off'}"`)).join('');
   $('#score').textContent=G.score;
-  $('#mname').textContent=`${MISSIONS[G.id].name} · ${Math.min(G.wave+1,G.waves)} of ${G.waves}`;
-  $('#wbar').style.width=(Math.max(0,G.wave)/G.waves*100)+'%';
+  $('#mname').textContent=`${MISSIONS[G.id].name} · ${G.wave>=G.waves?'Boss meteor':Math.min(G.wave+1,G.waves)+' of '+G.waves}`;
+  $('#wbar').style.width=(Math.max(0,Math.min(G.wave,G.waves))/G.waves*100)+'%';
   $('#muteG').innerHTML=store.muted?SPK_OFF:SPK_ON;
   const st=$('#streak');st.textContent=`Streak ×${G.combo}`;st.classList.toggle('on',G.combo>=3);
   $('#dome').style.opacity=[.15,.45,.75,1][G.shields];
@@ -754,11 +999,12 @@ function startMission(id){
   const tl=trickyList();
   if(id==='tricky'&&!tl.length)return;
   G={id,waves:id==='tricky'?Math.min(20,Math.max(8,tl.length*2)):20,wave:-1,score:0,combo:0,bestCombo:0,shields:3,first:0,mets:[],
-    state:'count',wait:.8,q:null,missed:false,paused:false,recent:[],trickyQ:[],count:3};
+    state:'count',wait:.8,q:null,missed:false,paused:false,recent:[],trickyQ:[],count:3,
+    boss:null,bossDone:false,bossWon:false,newT:[],unl0:unlockedSet()};
   $('#menu').hidden=true;$('#game').hidden=false;$('#game').classList.toggle('mars',id.startsWith('mars'));window.scrollTo(0,0);
   sizeArena();buildGround();parts=[];beams=[];renderHud();
   $('#q').innerHTML='';$('#q').className='q';feedback('');
-  $('#barrel').style.transform='';
+  $('#barrel').style.transform='';applyLook(id.startsWith('mars'));
   warp=30;showCount();
 }
 function showCount(){
@@ -783,19 +1029,18 @@ function nextSpec(){
   return sp;
 }
 function nextWave(){
+  if(G.boss)return bossRound();
+  if(G.bossDone)return endMission(true);
   G.wave++;
-  if(G.wave>=G.waves)return endMission(true);
+  if(G.wave>=G.waves)return G.id==='tricky'?endMission(true):startBoss();
   G.missed=false;G.state='play';
-  const sp=nextSpec(),n=sp.k==='geo'?3:G.wave<5?3:4;
-  G.q=make(sp,n);
-  const Q=$('#q');Q.className='q'+(G.q.words?' words':'')+(G.q.geo?' geo':'');Q.innerHTML=G.q.html;
-  feedback('');renderHud();
-  spawn(G.q.opts);
+  const sp=nextSpec();
+  setupQ(sp,sp.k==='geo'?3:G.wave<5?3:4);
 }
 function spawn(opts){
   const n=opts.length,pad=Math.max(10,AW*.04),laneW=(AW-2*pad)/n;
   const r=Math.max(32,Math.min(62,laneW*.36,AH*.085));
-  const base=SPEEDS[store.speed].T*(1-.28*G.wave/Math.max(1,G.waves-1))*(G.q.geo?1.4:1);   // pictures need longer to read
+  const base=(G.boss?SPEEDS.turbo.T:SPEEDS[store.speed].T*(1-.28*G.wave/Math.max(1,G.waves-1)))*(G.q.geo?1.4:1);   // pictures need longer to read
   const travel=groundY()+r;
   G.mets=opts.map((v,i)=>{
     const c=COLS[(i+G.wave)%COLS.length],el=document.createElement('button');
@@ -820,20 +1065,20 @@ function popPts(x,y,txt){const d=document.createElement('div');d.className='pts'
 function record(ok){
   const k=G.q.key,t=store.tricky[k];
   if(!ok)store.tricky[k]={spec:G.q.spec,m:(t?t.m:0)+1,r:0};
-  else if(t){t.r++;if(t.r>=2)delete store.tricky[k];}
+  else if(t){t.r++;if(t.r>=2){delete store.tricky[k];store.stats.cleared++;if(store.stats.cleared>=10)award('tamer');}}
   save();
 }
 function tap(m){
   if(!m||!m.alive||G.state!=='play'||G.paused)return;
   if(m.correct){
     m.alive=false;
-    const cx=AW/2,cy=groundY()-8,ang=Math.atan2(m.x-cx,cy-m.y);
-    $('#barrel').style.transform=`rotate(${ang}rad)`;
-    beams.push({x1:cx+Math.sin(ang)*34,y1:cy-Math.cos(ang)*34,x2:m.x,y2:m.y,life:1});
+    fire(m.x,m.y);
     burst(m.x,m.y,[getComputedStyle(m.el).getPropertyValue('--m1'),'#FFC531','#fff'],34,7);
     m.el.remove();
     if(!G.missed){G.combo++;G.first++;}else G.combo=0;
     G.bestCombo=Math.max(G.bestCombo,G.combo);
+    store.stats.zaps++;award('first');for(const [n,id] of [[100,'z100'],[500,'z500'],[1000,'z1000']])if(store.stats.zaps>=n)award(id);
+    if(G.combo>=10)award('streak10');if(G.combo>=20)award('streak20');if(!G.missed&&m.y<groundY()*.28)award('quick');
     const pts=G.missed?5:10+Math.round(6*Math.max(0,1-m.y/groundY()))+2*Math.min(G.combo,5);
     G.score+=pts;popPts(m.x,m.y,'+'+pts);
     record(!G.missed);
@@ -841,9 +1086,10 @@ function tap(m){
     feedback((G.missed?'Got it! ':pick(['Zapped! ','Boom! ','Brilliant! ','Yes! ','Spot on! ']))+G.q.why,'good');
     clearMets('fade');
     G.state='between';G.wait=G.missed?2.3:1.5;renderHud();
+    if(G.boss)bossHit();
   }else{
     m.alive=false;m.el.classList.add('wrong');setTimeout(()=>m.el.remove(),460);
-    G.missed=true;G.combo=0;sBad();renderHud();
+    G.missed=true;G.combo=0;sBad();renderHud();if(G.boss)G.boss.push+=AH*.06;
     feedback(`Not ${m.v}. Keep looking!`,'bad');
   }
 }
@@ -852,7 +1098,7 @@ function land(m){
   if(!m.correct){burst(m.x,groundY(),['#A9A3C9','#7A52F2'],10,3);m.el.remove();return;}
   m.el.remove();
   burst(m.x,groundY(),['#FFBE3D','#FF7590','#fff'],46,8);
-  G.shields--;G.combo=0;G.missed=true;
+  G.shields--;G.combo=0;G.missed=true;if(G.boss)G.boss.push+=AH*.08;
   arena.classList.remove('shake');void arena.offsetWidth;arena.classList.add('shake');
   const dm=$('#dome');dm.classList.remove('flash');void dm.offsetWidth;dm.classList.add('flash');
   sHit();record(false);
@@ -873,17 +1119,20 @@ function frame(t){
     }else if(G.state==='play'){
       const gy=groundY();
       for(const m of G.mets){if(!m.alive)continue;m.y+=m.vy*dt;place(m);if(m.y+m.r*.45>=gy)land(m);}
+      if(G.boss)moveBoss(dt,true);
     }else if(G.state==='between'){
+      if(G.boss)moveBoss(dt,false);
       G.wait-=dt;
-      if(G.wait<=0){if(G.shields<=0)endMission(false);else nextWave();}
+      if(G.wait<=0){if(G.shields<=0)endMission(G.wave>=G.waves);else nextWave();}
     }
   }
   if(G&&!$('#game').hidden){
     fctx.clearRect(0,0,AW,AH);
     for(const b of beams){if(!G.paused)b.life-=dt*4.5;if(b.life<=0)continue;
       fctx.globalAlpha=b.life;fctx.lineCap='round';
-      fctx.strokeStyle='rgba(255,197,49,.55)';fctx.lineWidth=12;fctx.beginPath();fctx.moveTo(b.x1,b.y1);fctx.lineTo(b.x2,b.y2);fctx.stroke();
-      fctx.strokeStyle='#fff';fctx.lineWidth=4;fctx.beginPath();fctx.moveTo(b.x1,b.y1);fctx.lineTo(b.x2,b.y2);fctx.stroke();}
+      const lc=b.k==='rainbow'?[`hsla(${(t/3+b.h)%360},100%,65%,.75)`,'#fff']:(LAS[b.k]||LAS.classic);
+      fctx.strokeStyle=lc[0];fctx.lineWidth=12;fctx.beginPath();fctx.moveTo(b.x1,b.y1);fctx.lineTo(b.x2,b.y2);fctx.stroke();
+      fctx.strokeStyle=lc[1];fctx.lineWidth=4;fctx.beginPath();fctx.moveTo(b.x1,b.y1);fctx.lineTo(b.x2,b.y2);fctx.stroke();}
     beams=beams.filter(b=>b.life>0);
     for(const p of parts){if(!G.paused){p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;p.vy+=.18*dt*60;p.vx*=.985;p.life-=dt*p.dec;}
       if(p.life<=0)continue;fctx.globalAlpha=Math.max(0,p.life);fctx.fillStyle=p.c;fctx.beginPath();fctx.arc(p.x,p.y,p.sz*(.4+.6*p.life),0,6.283);fctx.fill();}
@@ -898,18 +1147,26 @@ function setPause(on){
   G.paused=on;
   const o=$('#over');
   if(on){overMode='pause';o.hidden=false;
-    o.innerHTML=`<div class="opanel"><h2>Paused</h2><p>${MISSIONS[G.id].name} · meteor ${G.wave+1} of ${G.waves} · ${G.score} points</p>
+    o.innerHTML=`<div class="opanel"><h2>Paused</h2><p>${MISSIONS[G.id].name} · ${G.wave>=G.waves?'boss meteor':'meteor '+(G.wave+1)+' of '+G.waves} · ${G.score} points</p>
       <div class="obtns"><button class="big" data-o="resume">Keep playing</button><button class="ghost" data-o="quit">Back to missions</button></div></div>`;
     o.querySelector('.big').focus();
   }else{o.hidden=true;overMode=null;}
 }
 function endMission(done){
   G.state='over';warp=0;
-  clearMets();
+  clearMets();removeBoss();
   const ratio=G.first/G.waves,stars=!done?0:ratio>=.9?3:ratio>=.7?2:1;
   const prev=store.best[G.id]||{score:0,stars:0},newBest=G.score>prev.score&&G.score>0,wasLocked=!marsUnlocked(),isMars=G.id.startsWith('mars');
   store.best[G.id]={score:Math.max(prev.score,G.score),stars:Math.max(prev.stars,stars)};
-  store.played=(store.played||0)+1;save();
+  store.played=(store.played||0)+1;store.stats.points+=G.score;store.stats.missions[G.id]=1;save();
+  if(done){
+    if(stars===3&&['mul','div','fit','frac'].includes(G.id))award(G.id+'3');
+    if(G.shields===3)award('shields');if(G.shields===1)award('comeback');
+    if(G.id==='mars5'||G.id==='mars6')award(G.id);
+  }
+  if(['mul','div','fit','frac','mars5'].every(k=>store.stats.missions[k]))award('allround');
+  if(Object.values(store.best).reduce((s,b)=>s+(b.stars||0),0)>=15)award('stars15');
+  const newU=unlockedSet().filter(x=>!G.unl0.includes(x));
   const title=!done?'Out of shields!':isMars?(stars===3?'Perfect landing on Mars!':'You reached Mars!'):stars===3?'Superstar!':stars===2?'Mission complete!':'You made it!';
   let msg=!done?`${isMars?'The rocket':'Planet Molly'} needs a rest. You zapped ${G.first} meteors first time. Have another go!`
     :stars===3?'Hardly a meteor got near the planet.':stars===2?'Great zapping. One more go for 3 stars?':'Every meteor you miss comes back in Tricky ones, so you can practise it.';
@@ -920,13 +1177,17 @@ function endMission(done){
     <div class="ostars" aria-label="${stars} stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':'off'}" style="animation-delay:${.15+i*.15}s">${STAR}</svg>`).join('')}</div>
     ${newBest?'<span class="newBest">New best score!</span>':''}
     <div class="ogrid"><div><b>${G.score}</b><span>Points</span></div><div><b>${G.first}<small style="font-size:.6em;color:var(--muted)">/${G.waves}</small></b><span>First time</span></div><div><b>${G.bestCombo}</b><span>Best streak</span></div></div>
+    ${G.bossWon?'<span class="newBest" style="background:#FF5A4A;color:#fff">Boss defeated! +100</span>':''}
     <p>${msg}</p>
+    ${G.newT.length?`<div class="newStuff"><h3>New trophies</h3><div>${G.newT.map(id=>{const t=TROPHIES.find(x=>x[0]===id);return `<span class="ns">${medal(t,true)}${t[2]}</span>`;}).join('')}</div></div>`:''}
+    ${newU.length?`<div class="newStuff"><h3>New unlocks</h3><div>${newU.map(k=>{const [c,id]=k.split(':'),L=LOOKS.find(l=>l[0]===c);return `<span class="ns">${L[1]}: ${L[2].find(x=>x[0]===id)[1]}</span>`;}).join('')}</div><p class="sm">Pick them in Customise your rocket.</p></div>`:''}
+    <p class="dustLine">+${G.score} stardust · ${store.stats.points.toLocaleString('en-IE')} in total</p>
     <div class="obtns"><button class="big" data-o="again">Play again</button><button class="ghost" data-o="quit">Back to missions</button></div></div>`;
   o.querySelector('.big').focus();
   setTimeout(()=>{sWin(stars);if(stars>=2&&!still)for(let i=0;i<4;i++)burst(AW*(.2+.2*i),AH*.35,['#FFC531','#FF7590','#36D2C0','#A88BFF','#7FAAFF'],40,9);},300);
 }
 function quit(){
-  if(G){clearMets();G=null;}
+  if(G){clearMets();removeBoss();G=null;}
   warp=0;overMode=null;$('#over').hidden=true;$('#game').hidden=true;$('#menu').hidden=false;
   parts=[];beams=[];fctx.clearRect(0,0,AW,AH);
   renderMenu();
@@ -957,7 +1218,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&(G.stat
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{sizeSky();if(G)sizeArena();},120);});
 
 // expose a tiny hook for automated checks
-window.__meteors={make,randomSpec,geoSpec,get G(){return G;},store};
+window.__meteors={make,randomSpec,geoSpec,award,TROPHIES,LOOKS,get G(){return G;},store};
 
 renderMenu();
 requestAnimationFrame(frame);

@@ -24,6 +24,14 @@ offline play.
     point, the angles in a quadrilateral, equilateral/isosceles/scalene triangles, radius,
     diameter and circumference, nets of 3-D shapes, volume of a cuboid, and area of L-shapes.
 
+Extras in Meteor Maths:
+- **Boss meteor** at the end of every mission (not Tricky ones): a giant angry meteor that takes 3
+  hits. Its answer meteors always fall at Turbo speed, whatever speed is chosen. Beating it is
+  worth 100 bonus points.
+- **Trophies**: 21 to win, shown on the menu and announced in the game.
+- **Customise your rocket**: cannon colours, lasers, planets, meteor styles and zap sounds. Each is
+  unlocked with stardust (every point she has ever scored) or by winning a particular trophy.
+
 The welcome screen lets her pick either game.
 
 ## Put it online (once, about 5 minutes)
