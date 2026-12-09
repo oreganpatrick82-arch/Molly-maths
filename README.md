@@ -67,11 +67,30 @@ and after each answer the game shows the whole word with the tricky part highlig
 Irish is only read aloud if the device has an Irish voice (Edge on Windows usually has one), so an
 English voice never teaches the wrong sounds. Reading aloud uses the browser's own voices.
 
+**For grown-ups and teachers** (in the "For grown-ups" panel at the bottom of the menu):
+- **This week's spellings.** Type in the list from school, one word per line, in English or Irish. A
+  sentence (English) or the meaning (Irish) can go after a dash: `because - I stayed in because it rained.`
+- **Spelling test** mission: Look, Say, Cover, Write, Check, with the words typed from memory rather
+  than picked from a meteor, because that's what a spelling test asks for. *Practise* shows the word,
+  then covers it. *Test me* reads it out like Friday's test. Wrong letters are coloured, so the tricky
+  part stands out. Irish words get fada buttons, and a missing fada is pointed out. It works with this
+  week's list or the built-in class lists.
+- **Practice spread over days.** A tricky question that's been got right twice comes back after
+  1 day, 3 days, a week and 3 weeks. It's only learnt for good when it's still right after each gap;
+  a wrong answer sends it back to Tricky ones. Typed spellings work the same way: missed words go
+  into "Words to look at again", and words from this week's list come back for a check tomorrow.
+- **Progress report** (printable, or save as PDF): questions this week, how many were right first
+  time, accuracy by mission, spellings still being learnt, what's booked to come back, and
+  "Mistakes worth a chat". The wrong answers on the meteors are built from common mistakes, such as
+  forgetting to carry, reading the minute hand's number as the minutes, reversing digits, mixing up
+  area and perimeter, b and d, or a missing fada. The report groups them, with an example and an
+  idea to try at home.
+
 Extras in Meteor Maths:
 - **Boss meteor** at the end of every mission (not Tricky ones): a giant angry meteor that takes 3
   hits. Its answer meteors fall at Turbo speed for 5th and 6th class (Quick for younger classes),
   whatever speed is chosen. Beating it is worth 100 bonus points.
-- **Trophies**: each class has its own set (22 or 23), shown on the menu and announced in the game.
+- **Trophies**: each class has its own set (24 or 25), shown on the menu and announced in the game.
 - **Customise your rocket**: cannon colours, lasers, planets, meteor styles and zap sounds. Each is
   unlocked with stardust (every point she has ever scored) or by winning a particular trophy.
 

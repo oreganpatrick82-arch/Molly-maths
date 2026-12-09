@@ -379,6 +379,68 @@ p{margin:0}
 .met .fig .ln{stroke:#fff;stroke-width:6}
 .met .fig .ln.hid{stroke:rgba(255,255,255,.6);stroke-width:3}
 .met .fr{font-size:.9em}
+/* typed spellings */
+.wpanel{gap:12px}
+.wtop{display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:800;color:var(--muted);gap:10px}
+.wtop .link{font-weight:800}
+.lscwc{display:flex;gap:6px;list-style:none;padding:0;margin:0;flex-wrap:wrap;justify-content:center}
+.lscwc li{padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted);font-weight:800;font-size:.82rem}
+.lscwc li.on{background:var(--star);color:var(--on-accent)}
+.wsub{color:var(--muted);font-weight:800}
+.wpic{font-size:2.6rem;line-height:1}
+.wword{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,8vw,3.4rem);letter-spacing:.05em;line-height:1.15;color:var(--ink);word-break:break-word}
+.wword mark{background:none;color:var(--bring);border-bottom:4px solid var(--bring)}
+.wsent,.wclue{color:var(--muted);font-weight:700;font-size:1.05rem}
+.wclue .gap.s{min-width:3em;border-bottom-width:3px}
+.wtip{font-weight:700}
+.wput{font:700 clamp(1.7rem,6vw,2.3rem) var(--f-display);text-align:center;letter-spacing:.06em;padding:12px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);width:100%}
+.wput:focus{outline:none;border-color:var(--star)}
+.fadas{display:flex;gap:8px;justify-content:center}
+.fadas button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 1.35rem var(--f-display)}
+.wres{font-size:2.8rem;font-weight:900;line-height:1}
+.wres.ok{color:var(--good)}.wres.bad{color:var(--bring)}
+.wmine{color:var(--muted);font-weight:700;font-size:1.1rem}
+.wmine b{color:var(--sub);text-decoration:line-through}
+.wlist{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center}
+.wlist span{padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-weight:800}
+.wlist span.ok{color:var(--good)}.wlist span.bad{color:var(--bring)}
+.srcs{display:flex;flex-direction:column;gap:10px;width:100%}
+.src{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid var(--line);text-align:left;color:var(--ink);width:100%}
+.src b{display:block;font-size:1.02rem}.src small{color:var(--muted);font-weight:700;font-size:.84rem}
+.src.add{border-style:dashed;cursor:pointer}
+.src .sb{display:flex;gap:6px;flex:none}
+.src .sb button{padding:10px 14px;border-radius:12px;border:0;font-weight:800;background:#6C43EE;color:#fff}
+.src .sb button.t{background:#E8603C}
+.pcls.lang{width:100%}
+.wta{width:100%;font:600 1.05rem var(--f-body);line-height:1.5;padding:12px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);resize:vertical}
+.wta:focus{outline:none;border-color:var(--div)}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gbtns .ghost{padding:10px 16px}
+/* progress report */
+.opanel.rep{width:min(680px,100%);text-align:left;align-items:stretch}
+.rep h2,.rep .rsub{text-align:center}
+.rep .rsub{color:var(--muted);font-weight:700}
+.rep h3{font-size:1.02rem;margin-top:6px}
+.rep .sm{font-size:.92rem;color:var(--muted)}
+.rep .sm b{color:var(--ink)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(60px,1fr) 40px;gap:10px;align-items:center;font-weight:700;font-size:.9rem}
+.rrow span:nth-child(2),.rrow span:last-child{color:var(--muted);text-align:right}
+.rbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--mul);border-radius:inherit}
+.rmis{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05)}
+.rmis .rn{color:var(--bring)}
+.rmis .ex{color:var(--muted);font-size:.86rem}
+.rmis .tip{font-size:.9rem}
+@media print{
+  body{background:#fff!important}
+  body>*:not(#over){display:none!important}
+  #over{position:static!important;background:none!important;display:block!important;padding:0!important}
+  .rep{max-height:none!important;overflow:visible!important;box-shadow:none!important;background:#fff!important;border:0!important;width:100%!important;max-width:none!important}
+  .rep,.rep *{color:#111!important}
+  .rep .rmis{background:#f3f0fa!important}
+  .rep .rbar{background:#e6e1f2!important}.rep .rbar i{background:#0A938E!important}
+  .noprint{display:none!important}
+}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.heroArt .hm{display:none}}
 </style>
 </head>
@@ -438,6 +500,7 @@ const MISSIONS={
   clock:{name:'Time & money',sym:'€',col:'--mul',desc:'Read the clock, add up euro and cent, and work out change.'},
   spellen:{name:'English spellings',sym:'Aa',col:'--sub',desc:''},
   spellga:{name:'Irish spellings',sym:'Áá',col:'--mul',desc:''},
+  spelltest:{name:'Spelling test',sym:'✎',col:'--star',desc:'Look, Say, Cover, Write, Check. Type the words, including this week’s list from school.'},
   tricky:{name:'Tricky ones',sym:'!',col:'--star',desc:'Only the ones you missed. Get each right twice to clear it.'}
 };
 /* ---------- players: each child has a name, a class and their own saved progress ---------- */
@@ -456,10 +519,10 @@ const curCls=()=>(me()||{}).cls||'5';
 const pname=()=>(me()||{}).name||'you';
 const T3=[2,3,4,5,6,7,8,9,10];
 const CLS={
-  si:{missions:['count','add10','take10','numbers','mars','spellen','spellga','tricky'],waves:10,slow:1.25,boss:'quick',tables:null,def:[]},
-  '3':{missions:['mul','addsub','place','frac3','clock','mars','spellen','spellga','tricky'],waves:15,slow:1.1,boss:'quick',tables:T3,def:[2,3,4,5,10]},
-  '5':{missions:['mul','div','fit','frac','mars','spellen','spellga','tricky'],waves:20,slow:1,boss:'turbo',tables:ALL_T,def:ALL_T},
-  '6':{missions:['mul','div','fit','frac','mars','spellen','spellga','tricky'],waves:20,slow:1,boss:'turbo',tables:ALL_T,def:ALL_T}
+  si:{missions:['count','add10','take10','numbers','mars','spellen','spellga','spelltest','tricky'],waves:10,slow:1.25,boss:'quick',tables:null,def:[]},
+  '3':{missions:['mul','addsub','place','frac3','clock','mars','spellen','spellga','spelltest','tricky'],waves:15,slow:1.1,boss:'quick',tables:T3,def:[2,3,4,5,10]},
+  '5':{missions:['mul','div','fit','frac','mars','spellen','spellga','spelltest','tricky'],waves:20,slow:1,boss:'turbo',tables:ALL_T,def:ALL_T},
+  '6':{missions:['mul','div','fit','frac','mars','spellen','spellga','spelltest','tricky'],waves:20,slow:1,boss:'turbo',tables:ALL_T,def:ALL_T}
 };
 const C=()=>CLS[curCls()]||CLS['5'];
 const tablesAll=()=>C().tables||[];
@@ -485,6 +548,8 @@ function prep(){   // tidy a freshly loaded save
     store.stats={zaps:0,points:Object.values(store.best).reduce((s,b)=>s+(b.score||0),0),bosses:0,cleared:0,missions:{}};
     for(const id in store.best)store.stats.missions[id]=1;
   }
+  store.review=store.review||{};store.mis=store.mis||{};store.days=store.days||{};store.words=store.words||{};if(store.list===undefined)store.list=null;
+  const cut=ymd(Date.now()-120*DAY);for(const d in store.days)if(d<cut)delete store.days[d];
   store.look=Object.assign({cannon:'gold',laser:'classic',planet:'purple',meteor:'rocks',sound:'classic'},store.look||{});
   for(const k in store.best){const b=store.best[k]||{};
     if(k.startsWith('mars')){if(b.stars>=1)store.trophies[k]=store.trophies[k]||Date.now();}
@@ -1245,15 +1310,16 @@ function mDesc(id){
 }
 function renderMenu(){
   const tl=trickyList(),P=me(),nm=esc(pname()),cc=curCls(),cf=C(),TA=tablesAll(),two=cc==='5'||cc==='6';
-  const card=id=>{const M=MISSIONS[id],b=store.best[id],dis=id==='tricky'&&!tl.length;let isNew=(id==='spellen'||id==='spellga')&&!b;
-    let best=id==='tricky'?(tl.length?`${tl.length} to clear`:'Nothing tricky yet. Nice!'):(b?`Best ${b.score} <span class="st">${starsTxt(b.stars)}</span>`:'Not played yet');
+  const pool=practiseList(),dueN=pool.length-tl.length;
+  const card=id=>{const M=MISSIONS[id],b=store.best[id],dis=id==='tricky'&&!pool.length;let isNew=(id==='spellen'||id==='spellga')&&!b||(id==='spelltest'&&!store.stats.missions.spelltest);
+    let best=id==='tricky'?(pool.length?[tl.length?`${tl.length} to clear`:'',dueN?`${dueN} back for review`:''].filter(Boolean).join(' · '):'Nothing tricky yet. Nice!'):id==='spelltest'?(store.list?`This week: ${store.list.items.length} words`:'Add this week’s list')+(wordsDue().length?` · ${wordsDue().length} to look at again`:''):(b?`Best ${b.score} <span class="st">${starsTxt(b.stars)}</span>`:'Not played yet');
     if(id==='mars'){
       if(two){const b5=store.best.mars5,b6=store.best.mars6;isNew=!b5&&!b6;
         best=`<span>5th class: ${b5?`<span class="st">${starsTxt(b5.stars)}</span>`:cc==='6'?'warm-up':'start here'}</span><span>6th class: ${marsUnlocked()?(b6?`<span class="st">${starsTxt(b6.stars)}</span>`:'unlocked!'):'locked'}</span>`;}
       else{const bb=store.best[MARS_FIRST[cc]];isNew=!bb;best=bb?`Best ${bb.score} <span class="st">${starsTxt(bb.stars)}</span>`:'Not played yet';}
     }
     return `<button class="mission" data-m="${id}" style="--x:var(${M.col})"${dis?' disabled':''}>
-      ${id==='tricky'&&tl.length?'<span class="newTag">Practise</span>':''}${isNew?'<span class="newTag">New</span>':''}
+      ${id==='tricky'&&pool.length?'<span class="newTag">Practise</span>':''}${isNew?'<span class="newTag">New</span>':''}
       <div class="sym">${M.sym}</div><h3>${mName(id)}</h3><p>${mDesc(id)}</p><div class="best${id==='mars'&&two?' two':''}">${best}</div></button>`;};
   const allOn=store.tables.length===TA.length;
   $('#menu').innerHTML=`
@@ -1288,8 +1354,10 @@ function renderMenu(){
     <p class="sub" style="margin-bottom:0">${tl.length?`Questions ${nm} missed recently. Each one clears after getting it right twice in a row, and they pop up more often in normal missions until then.`:`Any question ${nm} misses is listed here and comes back more often until it sticks.`}</p>
     ${tl.length?`<div class="tricky">${tl.slice(0,40).map(t=>`<span>${esc(make(t.spec,2).plain)}</span>`).join('')}</div>`:''}
     <p class="sub" style="margin:10px 0 0">${canSpeak?`Questions with a speaker button are read aloud, so keep the sound on. ${hasGa()?'This device has an Irish voice, so Irish words are read aloud too.':'This device has no Irish voice, so Irish words aren’t read aloud. Say them together!'}`:'This browser can’t read questions aloud, so read the spellings together.'}</p>
+    <p class="sub" style="margin:10px 0 0">${(()=>{const r=Object.values(store.review).length+Object.values(store.words).filter(w=>w.box>=0).length;return r?`${r} questions and words are booked to come back over the next few weeks, so they stick.`:'Questions got right after a mistake come back after 1 day, 3 days, a week and 3 weeks, so they stick.';})()}</p>
+    <div class="gbtns"><button class="ghost" data-act="report">Progress report</button><button class="ghost" data-act="list">This week’s spellings</button></div>
     <div class="gfoot"><span>Missions played: ${store.played||0}. Saved on this device for ${nm}.</span><button class="link" data-act="ask-clear">Clear scores</button></div>
-    ${confirmClear?`<div class="confirm"><span>Wipe ${nm}’s best scores and tricky questions?</span><button class="yes" data-act="do-clear">Yes</button><button class="no" data-act="cancel">Cancel</button></div>`:''}
+    ${confirmClear?`<div class="confirm"><span>Wipe ${nm}’s best scores, tricky questions and progress report?</span><button class="yes" data-act="do-clear">Yes</button><button class="no" data-act="cancel">Cancel</button></div>`:''}
   </section>`;
 }
 $('#menu').addEventListener('click',e=>{
@@ -1301,7 +1369,7 @@ $('#menu').addEventListener('click',e=>{
     store.look[cat]=id;save();if(cat==='sound')sZap(5);return renderMenu();
   }
   if(t.id==='muteM'){store.muted=!store.muted;save();t.innerHTML=store.muted?SPK_OFF:SPK_ON;if(store.muted)hush();return;}
-  if(t.dataset.m){const m=t.dataset.m,cc=curCls();if(m!=='mars')return startMission(m);return cc==='5'||cc==='6'?marsChooser():startMission(MARS_FIRST[cc]);}
+  if(t.dataset.m){const m=t.dataset.m,cc=curCls();if(m==='spelltest')return writeChooser();if(m!=='mars')return startMission(m);return cc==='5'||cc==='6'?marsChooser():startMission(MARS_FIRST[cc]);}
   if(t.dataset.t){
     const TA=tablesAll();
     if(t.dataset.t==='all')store.tables=store.tables.length===TA.length?(curCls()==='3'?[2,5,10]:[7,8,9]):TA.slice();
@@ -1310,9 +1378,11 @@ $('#menu').addEventListener('click',e=>{
   }
   if(t.dataset.speed){store.speed=t.dataset.speed;save();return renderMenu();}
   const a=t.dataset.act;
+  if(a==='report')return showReport();
+  if(a==='list')return listEditor('menu');
   if(a==='ask-clear')confirmClear=true;
   else if(a==='cancel')confirmClear=false;
-  else if(a==='do-clear'){store.best={};store.tricky={};store.played=0;confirmClear=false;save();}
+  else if(a==='do-clear'){store.best={};store.tricky={};store.review={};store.mis={};store.days={};store.words={};store.played=0;confirmClear=false;save();}
   renderMenu();
 });
 
@@ -1374,6 +1444,335 @@ function switchTo(id){
 }
 function closeOver(){$('#over').hidden=true;overMode=null;}
 
+
+/* ---------- spaced review ----------
+   A tricky question that's been got right twice comes back after 1 day, then 3 days, then a week, then 3 weeks.
+   Getting it right first time each time it comes back means it's learnt for good. Getting it wrong sends it back to Tricky ones. */
+const DAY=864e5,GAPS=[1,3,7,21];
+const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
+const ymd=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());};
+const dueList=()=>Object.values(store.review).filter(r=>r.due<=Date.now());
+const practiseList=()=>trickyList().concat(dueList());
+const wordsDue=()=>Object.values(store.words).filter(w=>w.due<=Date.now());
+function logDay(mi,ok){const k=ymd(),d=store.days[k]||(store.days[k]={}),e=d[mi]||(d[mi]={q:0,ok:0});e.q++;if(ok)e.ok++;}
+
+/* ---------- mistake report ----------
+   Most wrong answers on the meteors are built from a known mistake (forgetting to carry, reading the minute hand's number as minutes...).
+   When one is tapped, the mistake is logged so a grown-up can see patterns, not just scores. */
+const MIS={
+  rev:['Writes the digits the wrong way round (56 → 65)','Say the answer out loud before tapping: fifty-six is 5 tens and 6 units.'],
+  nexttab:['Lands on the fact next door in the table','Build from a fact they know: 5 × 7 = 35, so 6 × 7 is 35 + 7 = 42.'],
+  tens:['Off by ten','Estimate first: 7 × 8 is a bit less than 7 × 10 = 70.'],
+  divisor:['Answers with the number they divided by','Turn it round: 56 ÷ 7 = ? means ? × 7 = 56.'],
+  fitover:['Says one too many fit','Multiply back to check: 8 × 7 = 56 is more than 50, so only 7 fit.'],
+  fitunder:['Says one too few fit','Try the next one up: does it still fit?'],
+  fitrem:['Gives the remainder instead of how many fit','The answer is how many whole groups fit. The remainder is what is left over.'],
+  fracdigits:['Copies a fraction’s digits to make a decimal or % (¾ → 0.34)','¾ means 3 ÷ 4. Change it to hundredths: ¾ = 75/100 = 0.75 = 75%.'],
+  decplace:['Mixes up decimal places and percentages','Per cent means out of 100: 0.07 is 7 hundredths, so 7%. 0.7 is 70 hundredths, so 70%.'],
+  fofunit:['Finds one part but forgets to multiply (¾ of 20 → 5)','Divide by the bottom number, then multiply by the top number.'],
+  fofrest:['Gives the part that’s left, not the part asked for','Read the question again: which part are we finding?'],
+  pof:['Percentages of amounts','Learn the friendly ones: 50% is a half, 25% a quarter, 10% is divide by 10.'],
+  count1:['Counts one too many or too few','Touch each one as you count, or tick it off.'],
+  addpart:['Gives one of the groups, not the total','Count them all: start at the bigger group and count on.'],
+  takestart:['Gives the number they started with','After taking away, count only the ones that are left.'],
+  takegave:['Gives the number taken away, not the number left','Cover the crossed-out ones with a hand and count what’s left.'],
+  reverse:['Reverses numbers (14 and 41, 6 and 9)','Say it in tens and units: fourteen is 1 ten and 4 units, so 1 then 4.'],
+  beforeafter:['Mixes up before and after','Use a number line: before is to the left, after is to the right.'],
+  carry:['Forgets to carry','When a column adds up to 10 or more, write the units and carry the ten. Tens and units blocks help.'],
+  rename:['Takes the smaller digit from the bigger one instead of renaming','If the top digit is smaller, rename a ten first: “I can’t take 7 from 2, so I rename a ten.”'],
+  colslip:['Off by 10 or 100','Line up hundreds, tens and units, and check with an estimate.'],
+  placeval:['Mixes up what a digit is worth','Use an H T U chart: the 4 in 347 is in the tens column, so it’s worth 40.'],
+  zero:['Leaves out zero as a placeholder (3 hundreds, 0 tens, 7 units → 37)','The zero keeps the tens place empty: 307. Build it with blocks.'],
+  placeorder:['Puts digits in the wrong place','Write the digits under H, T and U before reading the number.'],
+  moreless:['Mixes up more and less','More makes the number bigger, less makes it smaller.'],
+  tenhund:['Mixes up 10 and 100 more or less','10 changes the tens digit, 100 changes the hundreds digit.'],
+  round:['Rounds the wrong way','Find the two tens it sits between on a number line and see which is closer. 5 rounds up.'],
+  fracset:['Fraction of a set','Share the set into equal groups: ¼ of 12 means 12 shared into 4 groups.'],
+  unshaded:['Counts the unshaded parts','The top number is how many parts are shaded, the bottom number is how many parts altogether.'],
+  partpart:['Compares shaded with unshaded parts, not with the whole','The bottom number counts all the parts, shaded or not.'],
+  fracname:['Naming fractions','Count all the equal parts for the bottom number, then the shaded ones for the top.'],
+  minnum:['Reads the number the long hand points to as the minutes (25 past → :05)','Count round in fives from 12: each number on the clock is 5 minutes.'],
+  hourhand:['Reads the hour wrong','The short hand shows the hour it has just passed, not the one it’s heading for.'],
+  hands:['Mixes up the hour hand and the minute hand','Short hand: hours. Long hand: minutes. A toy clock helps.'],
+  fivemin:['Off by five minutes','Count on in fives from the 12, touching each number.'],
+  price:['Gives the price instead of the change','Change is what you get back: count on from the price to what you paid.'],
+  money:['Adding money and working out change','Count on with real coins, or do the cent first and then the euro.'],
+  tri360:['Uses 360° for the angles in a triangle','A triangle’s angles add to 180°. Tear the corners off a paper triangle and line them up.'],
+  line360:['Uses 360° for angles on a straight line','A straight line is a half turn: 180°.'],
+  point180:['Uses 180° for angles round a point','All the way round is a full turn: 360°.'],
+  areaperim:['Mixes up area and perimeter','Perimeter is the fence round the edge (add the sides). Area is the grass inside (multiply).'],
+  perimhalf:['Adds only two sides for the perimeter','Go all the way round: a rectangle has 4 sides, so add all 4.'],
+  coordswap:['Reads co-ordinates the wrong way round','Along the corridor, then up the stairs: across first, then up.'],
+  raddia:['Mixes up radius and diameter','The diameter goes right across. The radius is half of it.'],
+  vol:['Volume of a cuboid','Volume is length × width × height. Build one with cubes and count the layers.'],
+  lshape:['Forgets to take away the missing corner of an L-shape','Split it into two rectangles, or take the missing piece from the big rectangle.'],
+  aest:['Estimating angles','Compare with a right angle (a square corner): smaller, about the same, or bigger?'],
+  fev:['Counting faces, edges and vertices','Hold a real box and mark each face, edge or corner as you count.'],
+  symcount:['Counting lines of symmetry','Cut the shape out of paper and fold it to test each line.'],
+  symline:['Checking lines of symmetry','Fold on the line or use a mirror: do the two halves match?'],
+  bd:['Mixes up b and d','Make a bed with your fists, thumbs up: the left hand is b, the right hand is d.'],
+  fada:['Leaves out the fada (or adds one)','The fada makes the vowel long. Say the word slowly. On an iPad, hold a letter down to get á.'],
+  vocab:['Irish words for everyday things','Use the words at home: point and say “madra”, “bainne”, “bróga”.'],
+  capital:['Forgets capital letters','Names, days, months and places start with a capital letter.']
+};
+function misOf(sp,v,ans){
+  const n=+v,isNum=v!==''&&!isNaN(n);
+  switch(sp.k){
+    case 'mul':{const {a,b}=sp,p=a*b;if(p>=10&&n===+String(p).split('').reverse().join(''))return 'rev';if([(a+1)*b,(a-1)*b,a*(b+1),a*(b-1)].includes(n))return 'nexttab';if(Math.abs(n-p)===10)return 'tens';break;}
+    case 'div':{if(n===sp.a)return 'divisor';if(Math.abs(n-sp.b)<=2)return 'nexttab';break;}
+    case 'fit':{const q=Math.floor(sp.n/sp.d),r=sp.n%sp.d;if(n===q+1)return 'fitover';if(n===q-1)return 'fitunder';if(r>1&&n===r)return 'fitrem';break;}
+    case 'frac':{const {s,d,amt}=sp,fn=sp.n;
+      if(s==='f2d'||s==='f2p')return 'fracdigits';if(s==='d2p'||s==='p2d')return 'decplace';
+      if(s==='fof'){const k=amt/d;if(n===k&&fn>1)return 'fofunit';if(n===amt-fn*k)return 'fofrest';}
+      return 'pof';}
+    case 'young':{
+      if(sp.m==='count')return 'count1';
+      if(sp.m==='add10'){if(n===sp.a||n===sp.b)return 'addpart';return 'count1';}
+      if(sp.m==='take10'){if(n===sp.n)return 'takestart';if(n===sp.t)return 'takegave';return 'count1';}
+      if(sp.s==='find')return Math.abs(n-sp.n)===1?'count1':'reverse';
+      if(sp.s==='after'||sp.s==='before')return Math.abs(n-sp.n)===1||n===sp.n?'beforeafter':'count1';
+      break;}
+    case 'n3':{
+      if(sp.m==='addsub'){const {a,b}=sp,r=sp.s==='add'?a+b:a-b;
+        if(sp.s==='add'&&n===noCarry(a,b))return 'carry';if(sp.s==='sub'&&n===absDig(a,b))return 'rename';
+        if([10,100].includes(Math.abs(n-r)))return 'colslip';break;}
+      if(sp.m==='place'){
+        if(sp.s==='val')return 'placeval';
+        if(sp.s==='build')return n===sp.h*10+sp.u?'zero':'placeorder';
+        if(sp.s==='more'){const dv=+sp.op;if(n===sp.n-dv)return 'moreless';if(n===sp.n+dv/10||n===sp.n+dv*10)return 'tenhund';break;}
+        return 'round';}
+      if(sp.m==='frac3'){
+        if(sp.s==='set')return 'fracset';
+        const k=sp.sh,d=sp.d;if(v===`${d-k}/${d}`)return 'unshaded';if(v===`${k}/${d-k}`)return 'partpart';return 'fracname';}
+      if(sp.s==='time'){const [hh,mm]=v.split(':').map(Number),h=sp.h,m=sp.mm;
+        if(hh===h&&m>5&&mm===m/5)return 'minnum';if(mm===m)return 'hourhand';if(hh===(m/5||12))return 'hands';if(hh===h)return 'fivemin';break;}
+      if(sp.s==='change'&&v===eu(sp.p))return 'price';
+      return 'money';}
+    case 'geo':{
+      const g=parseInt(v,10),s=sp.s;
+      if(s==='tri'&&g===360-sp.A-sp.B)return 'tri360';
+      if(s==='straight'&&g===360-sp.a)return 'line360';
+      if(s==='point'&&g===180-sp.a-sp.b)return 'point180';
+      if(s==='rect'){const {w,h}=sp;if(g===(sp.m==='area'?2*(w+h):w*h))return 'areaperim';if(g===w+h)return 'perimhalf';}
+      if(s==='coord'&&v===`(${sp.y}, ${sp.x})`)return 'coordswap';
+      if(s==='cnum')return 'raddia';
+      if(s==='vol')return 'vol';
+      if(s==='lshape')return 'lshape';
+      if(s==='aest')return 'aest';
+      if(s==='fev')return 'fev';
+      if(s==='sym')return 'symcount';
+      if(s==='sym3')return 'symline';
+      if(s==='sides'||s==='sides2d')return 'count1';
+      break;}
+    case 'spell':{
+      if(sp.l==='ga'&&sp.lv==='si')return 'vocab';
+      if(sp.l==='ga'&&noFada(v)===noFada(ans))return 'fada';
+      if(sp.lv==='si'&&[v,ans].sort().join('')==='bd')return 'bd';
+      return `sp:${ans}>${v}`;}
+  }
+  if(!isNum&&isNaN(+ans)&&!/\d/.test(ans+v))return 'conf:'+[ans,v].sort().join('|');
+  return 'other';
+}
+function misText(c){
+  if(MIS[c])return MIS[c];
+  if(c.startsWith('conf:')){const [a,b]=c.slice(5).split('|');return [`Mixes up “${a}” and “${b}”`,'Talk about how the two are different, with real objects or drawings.'];}
+  if(c.startsWith('sp:')){const [a,b]=c.slice(3).split('>');return [`Writes “${b}” where the word needs “${a}”`,'Practise those words with Look, Say, Cover, Write, Check, looking hard at the tricky part.'];}
+  return ['Other slips',''];
+}
+function logMisC(c,ex){
+  const e=store.mis[c]||(store.mis[c]={t:[],ex:[]});
+  e.t.push(Date.now());if(e.t.length>40)e.t.shift();
+  e.ex.unshift(ex);e.ex=e.ex.slice(0,3);save();
+}
+function logMis(q,v){
+  const c=misOf(q.spec,v,q.ans);if(c==='other')return;
+  const nm=x=>q.nm?q.nm(x):x;
+  logMisC(c,{q:q.plain,a:nm(v),r:nm(q.ans)});
+}
+
+/* ---------- progress report for grown-ups (prints nicely too) ---------- */
+function showReport(){
+  overMode='report';const o=$('#over');o.hidden=false;
+  const now=Date.now(),days=Object.keys(store.days).sort(),cc=curCls();
+  const since=n=>{const lim=ymd(now-(n-1)*DAY);return days.filter(d=>d>=lim);};
+  const tot=ds=>ds.reduce((a,d)=>{for(const k in store.days[d]){a.q+=store.days[d][k].q;a.ok+=store.days[d][k].ok;}return a;},{q:0,ok:0});
+  const pc=e=>e.q?Math.round(e.ok/e.q*100):0;
+  const w7=tot(since(7)),per={};
+  for(const d of since(30))for(const k in store.days[d]){const e=per[k]||(per[k]={q:0,ok:0});e.q+=store.days[d][k].q;e.ok+=store.days[d][k].ok;}
+  const lim=now-30*DAY;
+  const mis=Object.entries(store.mis).map(([c,e])=>({c,e,n:e.t.filter(t=>t>=lim).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,6);
+  const W=Object.values(store.words),learn=W.filter(w=>w.box<0),coming=Object.values(store.review).filter(r=>r.due>now).length+W.filter(w=>w.box>=0&&w.due>now).length;
+  const dues=Object.values(store.review).map(r=>r.due).concat(W.map(w=>w.due)).filter(t=>t>now);
+  const nextDay=dues.length?new Date(Math.min(...dues)).toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'}):'';
+  const nm=esc(pname()),today=new Date().toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric'});
+  const mname=k=>k==='spelltest'?'Spelling test (typed)':k==='tricky'?'Tricky ones':esc(MISSIONS[k]?mName(k):k);
+  o.innerHTML=`<div class="opanel rep" id="report">
+    <h2>Progress report</h2><p class="rsub">${nm} · ${CLASSES[cc]} · ${today}</p>
+    <div class="ogrid"><div><b>${w7.q}</b><span>Questions this week</span></div><div><b>${w7.q?pc(w7)+'%':'–'}</b><span>Right first time</span></div><div><b>${since(7).length}</b><span>Days played this week</span></div></div>
+    <h3>Missions in the last 30 days</h3>
+    ${Object.keys(per).length?Object.entries(per).sort((a,b)=>b[1].q-a[1].q).map(([k,e])=>`<div class="rrow"><span>${mname(k)}</span><span>${e.q} q</span><span class="rbar" title="${pc(e)}%"><i style="width:${pc(e)}%"></i></span><span>${pc(e)}%</span></div>`).join(''):'<p class="sm">Nothing played yet.</p>'}
+    <h3>Mistakes worth a chat</h3>
+    ${mis.length?mis.map(({c,e,n})=>{const [l,tip]=misText(c),x=e.ex[0];return `<div class="rmis"><b>${esc(l)} <span class="rn">×${n}</span></b>
+      ${x?`<span class="ex">For example: ${esc(x.q)}. Answered ${esc(x.a)}, the right answer was ${esc(x.r)}.</span>`:''}${tip?`<span class="tip">Try: ${esc(tip)}</span>`:''}</div>`;}).join('')
+      :'<p class="sm">No patterns yet. Mistakes that keep coming up will show here, with an idea to try.</p>'}
+    <h3>Spellings</h3>
+    <p class="sm">${learn.length?`Still learning: <b>${learn.map(w=>esc(w.w)).join(', ')}</b>.`:'No spellings waiting to be learnt.'} ${store.stats.wordsLearnt?`Learnt for good: ${store.stats.wordsLearnt}.`:''}
+      ${store.list?`This week’s list: ${store.list.items.length} ${store.list.l==='ga'?'Irish':'English'} words.`:''}</p>
+    <h3>Coming back for review</h3>
+    <p class="sm">${coming?`${coming} questions and words are booked to come back${nextDay?`, the next on ${nextDay}`:''}. Practice spread over days sticks much better than practice all in one go.`:'Nothing booked yet. Once a tricky question is right twice, it comes back after 1 day, 3 days, a week and 3 weeks.'}
+      ${store.stats.mastered?` Learnt for good after review: ${store.stats.mastered}.`:''}</p>
+    <div class="obtns noprint"><button class="big" data-o="S:print">Print or save as PDF</button><button class="ghost" data-o="close">Close</button></div></div>`;
+  o.querySelector('.big').focus();
+}
+
+/* ---------- typed spellings: Look, Say, Cover, Write, Check ----------
+   Picking letters off a meteor is recognition. A spelling test asks for the whole word from memory, so this mode asks for that too.
+   Words come from this week's list from school, the class word lists, or words due for another look. */
+let W=null,lLang='en',listFrom='menu';
+const normW=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').replace(/[‘’`´]/g,"'");
+const noFada=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC').toLowerCase();
+const wKey=it=>it.l+':'+normW(it.w).toLowerCase();
+const wSay=it=>it.l==='ga'?(hasGa()?it.w:null):(it.s?`${it.w}. ${it.s} ${it.w}.`:`${it.w}.`);
+function wItems(src){
+  if(src==='list'){const L=store.list;return L?L.items.map(x=>({w:x.w,s:L.l==='en'?x.s:'',m:L.l==='ga'?x.s:'',l:L.l,pic:''})):[];}
+  if(src==='due')return wordsDue().map(x=>({w:x.w,s:x.s||'',m:x.m||'',l:x.l,pic:x.pic||''}));
+  const l=src,seen=new Set(),out=[];
+  for(const it of SPELL[l][SPLV[curCls()]].map(parseSp)){if(it.pv)continue;
+    const x=it.sent?{w:it.ans,s:it.word,m:'',l,pic:it.pic}:{w:it.word,s:l==='en'?it.ctx:'',m:l==='ga'?it.ctx:'',l,pic:it.pic};
+    if(!seen.has(x.w.toLowerCase())){seen.add(x.w.toLowerCase());out.push(x);}}
+  return shuffle(out).slice(0,10);
+}
+function writeChooser(){
+  overMode='wchoose';const o=$('#over');o.hidden=false;
+  const cc=curCls(),L=store.list,n=L?L.items.length:0,due=wordsDue().length;
+  const row=(t,sub,src,test)=>`<div class="src"><div><b>${t}</b><small>${sub}</small></div><div class="sb"><button data-o="S:go:${src}:p">Practise</button>${test?`<button class="t" data-o="S:go:${src}:t">Test me</button>`:''}</div></div>`;
+  o.innerHTML=`<div class="opanel"><h2>Spelling test</h2><p>Look, Say, Cover, Write, Check. Practise first, then test yourself like on Friday.</p><div class="srcs">
+    ${n?row('This week’s words',`${n} ${L.l==='ga'?'Irish':'English'} words from school · <button class="link" data-o="S:edit">Change the list</button>`,'list',true)
+      :'<button class="src add" data-o="S:edit"><div><b>+ Add this week’s spellings</b><small>Type in the list from school</small></div></button>'}
+    ${due?row('Words to look at again',`${due} ready now`,'due',false):''}
+    ${row('English words',`10 words for ${CLASSES[cc]}`,'en',true)}
+    ${cc==='si'?'':row('Irish words',`10 words for ${CLASSES[cc]}`,'ga',true)}
+  </div><button class="ghost" data-o="close">Back</button></div>`;
+  const f=o.querySelector('.src button');if(f)f.focus();
+}
+function listEditor(from){
+  listFrom=from;overMode='list';const o=$('#over');o.hidden=false;const L=store.list||{l:'en',items:[]};lLang=L.l;
+  o.innerHTML=`<div class="opanel"><h2>This week’s spellings</h2>
+    <p class="sm">Type the list from school, one word per line. If you like, add a sentence (English) or the meaning (Irish) after a dash.</p>
+    <div class="pcls lang">${[['en','English words'],['ga','Irish words']].map(([k,t])=>`<button type="button" data-o="S:lang:${k}" class="${lLang===k?'on':''}">${t}</button>`).join('')}</div>
+    <textarea id="wta" class="wta" rows="9" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="because - I stayed in because it rained.&#10;friend&#10;people">${esc(L.items.map(x=>x.w+(x.s?' - '+x.s:'')).join('\n'))}</textarea>
+    <p class="perr" id="lerr"></p>
+    <div class="obtns"><button class="big" data-o="S:lsave">Save the list</button><button class="ghost" data-o="S:lcancel">Cancel</button></div></div>`;
+  $('#wta').focus();
+}
+function listSave(){
+  const seen=new Set(),items=[];
+  for(const line of $('#wta').value.split('\n')){
+    const m=line.trim().match(/^(.+?)(?:\s+[-–=:]\s+(.+))?$/);if(!m)continue;
+    const w=normW(m[1]).slice(0,30);if(!w||seen.has(w.toLowerCase()))continue;
+    seen.add(w.toLowerCase());items.push({w,s:normW(m[2]||'').slice(0,160)});if(items.length>=30)break;
+  }
+  store.list=items.length?{l:lLang,items,t:Date.now()}:null;save();
+  if(listFrom==='menu'){closeOver();renderMenu();}else writeChooser();
+}
+function startWrite(src,mode,items){
+  items=items||wItems(src);if(!items.length)return;
+  if(src!=='en'&&src!=='ga')items=shuffle(items.slice());
+  W={src,mode,items,i:0,tries:0,res:[],stage:mode==='p'?'look':'write',last:null};
+  overMode='write';$('#over').hidden=false;primeSpeech();drawWrite(true);
+}
+function lcs(a,b){   // which letters of a and b line up, so the differences can be coloured
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ma=new Array(n).fill(false),mb=new Array(m).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ma[i]=mb[j]=true;i++;j++;}else if(L[i+1][j]>=L[i][j+1])i++;else j++;}
+  return [ma,mb];
+}
+function drawWrite(talk){
+  const it=W.items[W.i],o=$('#over'),N=W.items.length,st=W.stage,ga=it.l==='ga',say=wSay(it),lg=ga?' lang="ga"':'';
+  const steps=W.mode==='p'?`<ol class="lscwc">${['Look','Say','Cover','Write','Check'].map((s,j)=>`<li class="${(st==='look'&&j<2)||(st==='write'&&(j===2||j===3))||(st==='check'&&j===4)?'on':''}">${s}</li>`).join('')}</ol>`
+    :'<p class="wsub">Spelling test: listen, then write the word.</p>';
+  const pic=it.pic?`<div class="wpic" aria-hidden="true">${it.pic}</div>`:'';
+  let body;
+  if(st==='look')body=`${pic}<div class="wword"${lg}>${esc(it.w)}</div>${it.s?`<p class="wsent">${esc(it.s)}</p>`:''}${it.m?`<p class="wsent">“${esc(it.m)}”</p>`:''}
+    <p class="wtip">Look closely. Say it out loud, then spell it out loud, letter by letter.</p><button class="big" data-o="S:cover">Cover it and write it →</button>`;
+  else if(st==='write'){
+    const clue=(it.s?`<p class="wclue">${blankOut(it.s,it.w)}</p>`:'')+(it.m?`<p class="wclue">“${esc(it.m)}”</p>`:'');
+    body=`${pic}${clue}${!say&&W.mode==='t'?`<p class="wtip">Grown-up: read the word out. <button class="link" data-o="S:peek">Show me the word</button></p>`:''}
+      <input id="wput" class="wput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${lg} aria-label="Type the word">
+      ${ga||/[áéíóú]/i.test(it.w)?`<div class="fadas">${[...'áéíóú'].map(c=>`<button type="button" data-o="S:f${c}" aria-label="${c} with a fada">${c}</button>`).join('')}</div>`:''}
+      <button class="big" data-o="S:check">Check</button>`;
+  }else{
+    const r=W.last,t=normW(it.w),[mt,ma]=lcs([...t.toLowerCase()],[...r.a.toLowerCase()]);
+    const tH=[...t].map((c,j)=>mt[j]?esc(c):`<mark>${esc(c)}</mark>`).join(''),aH=[...r.a].map((c,j)=>ma[j]?esc(c):`<b>${esc(c)}</b>`).join('');
+    const more=!r.ok&&W.mode==='p'&&W.tries<2;
+    body=`<div class="wres ${r.ok?'ok':'bad'}" aria-hidden="true">${r.ok?'✓':'✗'}</div><div class="wword"${lg}>${r.ok?esc(t):tH}</div>
+      ${r.ok?'':`<p class="wmine">You wrote: <span${lg}>${aH}</span></p>`}
+      <p class="wtip">${r.ok?(r.cap?'Right! Remember the capital letter at the start.':pick(['Brilliant!','Spot on!','Perfect!','Super spelling!']))
+        :r.fada?'So close! Check the fada.':'The orange letters are the tricky part.'+(more?' Have another look.':' It will come back so you can practise it.')}</p>
+      <button class="big" data-o="S:next">${more?'Look again':W.i+1<N?'Next word →':'Finish'}</button>`;
+  }
+  o.innerHTML=`<div class="opanel wpanel"><div class="wtop"><button class="link" data-o="S:quit">← Stop</button><span>Word ${W.i+1} of ${N}</span>${say?`<button class="iconBtn" data-o="S:say" aria-label="Hear it again">${SPK_ON}</button>`:'<span></span>'}</div>${steps}${body}</div>`;
+  const inp=$('#wput');if(inp)inp.focus();else{const bb=o.querySelector('.big');if(bb)bb.focus();}
+  if(talk&&say&&!store.muted&&st!=='check')speak(say,it.l);
+}
+function wCheck(){
+  const it=W.items[W.i],inp=$('#wput'),a=normW(inp.value),t=normW(it.w);
+  if(!a){inp.focus();return;}
+  const ok=a.toLowerCase()===t.toLowerCase(),fada=!ok&&noFada(a)===noFada(t),cap=ok&&a[0]!==t[0]&&t[0]!==t[0].toLowerCase();
+  W.last={a,ok,fada,cap};
+  if(fada)logMisC('fada',{q:`Typed spelling of ${t}`,a,r:t});
+  if(cap)logMisC('capital',{q:`Typed spelling of ${t}`,a,r:t});
+  if(W.tries===0)W.res.push({it,first:ok,att:[a]});else W.res[W.res.length-1].att.push(a);
+  if(ok)sZap(3);else sBad();
+  W.stage='check';drawWrite(false);
+}
+function wNext(){
+  if(!W.last.ok&&W.mode==='p'&&W.tries<2){W.tries++;W.stage='look';return drawWrite(true);}
+  W.i++;W.tries=0;
+  if(W.i>=W.items.length)return wEnd();
+  W.stage=W.mode==='p'?'look':'write';drawWrite(true);
+}
+function wEnd(){
+  W.stage='end';hush();
+  const now=Date.now(),N=W.res.length,first=W.res.filter(r=>r.first).length,missed=W.res.filter(r=>!r.first);
+  for(const r of W.res){const k=wKey(r.it),e=store.words[k];
+    if(!r.first)store.words[k]=Object.assign({},r.it,{box:-1,due:now});
+    else if(e){if(e.due<=now){e.box++;if(e.box>=GAPS.length){delete store.words[k];store.stats.wordsLearnt=(store.stats.wordsLearnt||0)+1;}else e.due=sod()+GAPS[e.box]*DAY;}}
+    else if(W.src==='list')store.words[k]=Object.assign({},r.it,{box:0,due:sod()+GAPS[0]*DAY});
+    logDay('spelltest',r.first);
+  }
+  const pts=first*(W.mode==='t'?10:5);store.stats.points+=pts;store.stats.missions.spelltest=1;save();
+  if(W.mode==='t'&&W.src==='list')award('mylist');
+  if(W.mode==='t'&&N>=5&&first===N)award('fullmarks');
+  const o=$('#over'),title=first===N?'Full marks!':first>=N*.7?'Great spelling!':'Good practice!';
+  o.innerHTML=`<div class="opanel"><h2>${title}</h2>
+    <div class="ogrid"><div><b>${first}<small style="font-size:.6em;color:var(--muted)">/${N}</small></b><span>Right first time</span></div></div>
+    <div class="wlist">${W.res.map(r=>`<span class="${r.first?'ok':'bad'}">${r.first?'✓':'✗'} ${esc(r.it.w)}</span>`).join('')}</div>
+    <p>${missed.length?'The ✗ words go into “Words to look at again”, and keep coming back until they stick.':W.src==='list'?'These words will come back for a quick check tomorrow, then in 3 days and in a week, so they stick.':'Every word right!'}</p>
+    <p class="dustLine">+${pts} stardust · ${store.stats.points.toLocaleString('en-IE')} in total</p>
+    <div class="obtns">${missed.length?'<button class="big" data-o="S:again">Practise the ✗ words</button>':''}<button class="${missed.length?'ghost':'big'}" data-o="S:choose">More spellings</button><button class="ghost" data-o="S:quit">Back to missions</button></div></div>`;
+  o.querySelector('.big').focus();
+}
+function studyAct(a,b){
+  if(a.startsWith('go:')){const [,src,mode]=a.split(':');return startWrite(src,mode);}
+  if(a==='edit')return listEditor('chooser');
+  if(a.startsWith('lang:')){lLang=a.slice(5);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return;}
+  if(a==='lsave')return listSave();
+  if(a==='lcancel'){if(listFrom==='menu')return closeOver();return writeChooser();}
+  if(a==='print')return window.print();
+  if(a==='choose')return writeChooser();
+  if(a==='quit'){hush();W=null;closeOver();return renderMenu();}
+  if(!W)return;
+  if(a==='say'){const it=W.items[W.i];return speak(wSay(it),it.l);}
+  if(a==='cover'){W.stage='write';return drawWrite(false);}
+  if(a==='check')return wCheck();
+  if(a==='next')return wNext();
+  if(a==='peek'){b.textContent=W.items[W.i].w;return;}
+  if(a==='again')return startWrite(W.src,'p',W.res.filter(r=>!r.first).map(r=>r.it));
+  if(a[0]==='f'){const i=$('#wput'),c=a.slice(1),s=i.selectionStart??i.value.length,e=i.selectionEnd??s;i.value=i.value.slice(0,s)+c+i.value.slice(e);i.focus();i.setSelectionRange(s+1,s+1);}
+}
+
 /* ---------- trophies ---------- */
 const TROPHIES=[
   ['first','1','First zap','Zap your first meteor','#FFC531'],
@@ -1399,6 +1798,8 @@ const TROPHIES=[
   ['clock3','€','Time & money whizz','3 stars on Time & money','#36D2C0','3'],
   ['spellen3','Aa','Spelling star','3 stars on English spellings','#FF7590'],
   ['spellga3','Áá','Réalta litrithe','3 stars on Irish spellings','#FF7590'],
+  ['mylist','✎','Homework hero','Do a test on your spelling list from school','#FF7590'],
+  ['fullmarks','10','Full marks','Get every word right in a spelling test','#FF7590'],
   ['marsSI','M','Little astronaut','Finish Mission to Mars','#FF8A4C','s'],
   ['mars3','M','Reached Mars','Finish Mission to Mars, 3rd class','#FF8A4C','3'],
   ['mars5','M','Reached Mars','Finish Mission to Mars, 5th class','#FF8A4C','56'],
@@ -1427,6 +1828,7 @@ function award(id){
   store.trophies[id]=Date.now();save();
   const t=TROPHIES.find(x=>x[0]===id);if(!t)return;
   if(G){G.newT.push(id);if(G.state!=='over'){toast(`${medal(t,true)}<div><b>Trophy!</b> ${t[2]}</div>`);sTrophy();}}
+  else{toast(`${medal(t,true)}<div><b>Trophy!</b> ${t[2]}</div>`);sTrophy();}
 }
 
 /* ---------- unlockables: paid for with stardust (every point ever scored) or won with a trophy ---------- */
@@ -1565,7 +1967,7 @@ function renderHud(){
 function feedback(html,cls){const f=$('#fb');f.className='fb'+(cls?' '+cls:'');f.innerHTML=html||'';}
 
 function startMission(id){
-  const tl=trickyList();
+  const tl=practiseList();
   if(id==='tricky'&&!tl.length)return;
   const W=C().waves;primeSpeech();
   G={id,waves:id==='tricky'?Math.min(W,Math.max(8,tl.length*2)):W,wave:-1,score:0,combo:0,bestCombo:0,shields:3,first:0,mets:[],
@@ -1586,13 +1988,13 @@ function showCount(){
 function nextSpec(){
   const k=G.id;let sp=null;
   if(k==='tricky'){
-    if(!G.trickyQ.length)G.trickyQ=shuffle(trickyList().map(t=>t.spec));
+    if(!G.trickyQ.length)G.trickyQ=shuffle(practiseList().map(t=>t.spec));
     sp=G.trickyQ.pop();
     if(sp&&G.recent.includes(keyOf(sp))&&G.trickyQ.length){G.trickyQ.unshift(sp);sp=G.trickyQ.pop();}
-    if(!sp)sp=randomSpec(pick(C().missions.filter(m=>m!=='tricky').map(m=>m==='mars'?MARS_FIRST[curCls()]:m)));
+    if(!sp)sp=randomSpec(pick(C().missions.filter(m=>m!=='tricky'&&m!=='spelltest').map(m=>m==='mars'?MARS_FIRST[curCls()]:m)));
   }else{
-    const mine=trickyList().filter(t=>specMi(t.spec)===k&&!G.recent.includes(keyOf(t.spec)));
-    if(mine.length&&Math.random()<.25)sp=pick(mine).spec;
+    const mine=practiseList().filter(t=>specMi(t.spec)===k&&!G.recent.includes(keyOf(t.spec)));
+    if(mine.length&&Math.random()<.3)sp=pick(mine).spec;
     for(let g=0;!sp||(G.recent.includes(keyOf(sp))&&g<30);g++)sp=randomSpec(k);
   }
   G.recent.push(keyOf(sp));if(G.recent.length>8)G.recent.shift();
@@ -1632,10 +2034,12 @@ function clearMets(cls){for(const m of G.mets){if(!m.alive&&!cls)continue;m.aliv
 function burst(x,y,col,n,spd){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(.3+Math.random())*spd;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-spd*.2,life:1,dec:.9+Math.random()*.9,sz:2+Math.random()*4,c:Array.isArray(col)?pick(col):col});}}
 function popPts(x,y,txt){const d=document.createElement('div');d.className='pts';d.style.left=x+'px';d.style.top=y+'px';d.textContent=txt;arena.appendChild(d);setTimeout(()=>d.remove(),950);}
 
-function record(ok){
-  const k=G.q.key,t=store.tricky[k];
-  if(!ok)store.tricky[k]={spec:G.q.spec,m:(t?t.m:0)+1,r:0};
-  else if(t){t.r++;if(t.r>=2){delete store.tricky[k];store.stats.cleared++;if(store.stats.cleared>=10)award('tamer');}}
+function record(ok){   // once per question: right first time or not
+  const k=G.q.key,t=store.tricky[k],rv=store.review[k];
+  logDay(G.id,ok);
+  if(!ok){store.tricky[k]={spec:G.q.spec,m:(t?t.m:0)+1,r:0};delete store.review[k];}
+  else if(t){t.r++;if(t.r>=2){delete store.tricky[k];store.review[k]={spec:t.spec,box:0,due:sod()+GAPS[0]*DAY};store.stats.cleared++;if(store.stats.cleared>=10)award('tamer');}}
+  else if(rv&&rv.due<=Date.now()){rv.box++;if(rv.box>=GAPS.length){delete store.review[k];store.stats.mastered=(store.stats.mastered||0)+1;}else rv.due=sod()+GAPS[rv.box]*DAY;}
   save();
 }
 function tap(m){
@@ -1659,7 +2063,7 @@ function tap(m){
     if(G.boss)bossHit();
   }else{
     m.alive=false;m.el.classList.add('wrong');setTimeout(()=>m.el.remove(),460);
-    G.missed=true;G.combo=0;sBad();renderHud();if(G.boss)G.boss.push+=AH*.06;
+    G.missed=true;G.combo=0;sBad();logMis(G.q,m.v);renderHud();if(G.boss)G.boss.push+=AH*.06;
     feedback(G.q.nm?`That’s ${esc(G.q.nm(m.v))}. Keep looking!`:`Not ${esc(m.v)}. Keep looking!`,'bad');
   }
 }
@@ -1772,6 +2176,7 @@ $('#over').addEventListener('click',e=>{
   const b=e.target.closest('[data-o]'),o0=$('#over');if(!b)return;
   const a=b.dataset.o;
   if(a==='mars5'||a==='mars6'){if(!b.disabled)startMission(a);return;}
+  if(a.startsWith('S:'))return studyAct(a.slice(2),b);
   if(a==='close')return closeOver();
   if(a.startsWith('pick:'))return switchTo(a.slice(5));
   if(a==='new')return showForm(null);
@@ -1788,7 +2193,9 @@ $('#over').addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(!G){
     if(overMode==='prof'){if(e.key==='Enter'&&!/^pdel/.test(e.target.dataset&&e.target.dataset.o||'')){e.preventDefault();saveForm();}else if(e.key==='Escape'&&profs.list.length)profs.list.length>1?showWho():closeOver();}
-    else if((overMode==='chooser'||overMode==='who')&&e.key==='Escape'&&profs.list.length)closeOver();
+    else if(overMode==='write'&&W){if(e.key==='Escape')studyAct('quit');else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&W.stage!=='end'){e.preventDefault();W.stage==='look'?studyAct('cover'):W.stage==='write'?wCheck():wNext();}}
+    else if(overMode==='list'&&e.key==='Escape')studyAct('lcancel');
+    else if(['chooser','who','wchoose','report'].includes(overMode)&&e.key==='Escape'&&profs.list.length)closeOver();
     return;}
   if(e.key==='Escape'||e.key===' '){if(G.state==='play'||G.state==='between'){e.preventDefault();setPause(!G.paused);}return;}
   if(/^[1-4]$/.test(e.key)&&G.state==='play'&&!G.paused){
@@ -1800,7 +2207,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&(G.stat
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{sizeSky();if(G)sizeArena();},120);});
 
 // expose a tiny hook for automated checks
-window.__meteors={make,randomSpec,geoSpec,award,TROPHIES,LOOKS,SPELL,parseSp,specMi,get G(){return G;},get store(){return store;},get profs(){return profs;},show(sp,n){clearMets();G.missed=false;G.state='play';setupQ(sp,n||3);}};
+window.__meteors={make,randomSpec,geoSpec,award,TROPHIES,LOOKS,SPELL,parseSp,specMi,get G(){return G;},get store(){return store;},get profs(){return profs;},study:{misOf,dueList,wordsDue,showReport,startWrite,writeChooser,get W(){return W;}},show(sp,n){clearMets();G.missed=false;G.state='play';setupQ(sp,n||3);}};
 
 $('#sayBtn').innerHTML=SPK_ON;
 $('#sayBtn').addEventListener('click',()=>{if(G&&G.q&&G.q.say)speak(G.q.say,G.q.lang);});
