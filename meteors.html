@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Fredoka:wght@400..600&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* Meteor Maths: a menu of missions, then a play screen where a question sits at the top and
-   numbered meteors fall towards Planet Molly. Same palette and fonts as the Division Challenge. */
+   numbered meteors fall towards the player's planet. Same palette and fonts as the Division Challenge. */
 :root{
   --bg:#0B0918; --card:rgba(31,28,50,.78); --card-solid:#1F1C2E; --line:rgba(168,139,255,.22); --soft:#2A2640;
   --ink:#F4F1FF; --muted:#A9A3C9; --on-accent:#16121F;
@@ -305,6 +305,80 @@ p{margin:0}
 .ns .medal{width:34px;height:34px;font-size:.8rem}
 .newStuff .sm{font-size:.8rem;margin-top:6px}
 .dustLine{font-family:var(--f-num);color:var(--star)!important}
+/* players */
+.mtopR{display:flex;align-items:center;gap:10px}
+.pchip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px 14px 4px 4px;font-weight:800;color:var(--ink);font-size:.92rem;max-width:62vw}
+.pchip:hover{border-color:var(--div)}
+.pchip .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip small{color:var(--muted);font-weight:700;white-space:nowrap}
+.pav{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;background:var(--pc);color:#1B1040;font-weight:900;font-size:1rem;flex:none}
+.pav.big{width:58px;height:58px;font-size:1.7rem}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;width:100%}
+.pbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;background:rgba(255,255,255,.05);border:2px solid var(--line);color:var(--ink);min-width:0}
+.pbtn:hover,.pbtn.on{border-color:var(--pc)}
+.pbtn b{font-size:1.05rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbtn small{color:var(--muted);font-weight:700;font-size:.8rem}
+.pform{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px}
+.pform label,.pform .plab{font-weight:800;font-size:.85rem;color:var(--muted);margin-top:4px}
+.pform input{font:700 1.25rem var(--f-body);padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);width:100%}
+.pform input:focus{outline:none;border-color:var(--div)}
+.pcls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcls button{padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:1rem}
+.pcls button.on{background:var(--div);border-color:var(--div);color:var(--on-accent)}
+.pform .sm{font-size:.82rem;color:var(--muted)}
+.perr{color:var(--sub);font-weight:800;min-height:1.2em;font-size:.92rem}
+.pdel{background:none;border:0;color:var(--muted);text-decoration:underline;font-weight:700;font-size:.9rem}
+.opanel .confirm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-weight:700}
+.opanel .confirm button{border-radius:12px;padding:8px 14px;font-weight:800;border:0}
+.opanel .confirm .yes{background:var(--sub);color:#fff}
+.opanel .confirm .no{background:rgba(255,255,255,.1);color:var(--ink)}
+/* younger classes: pictures in the question */
+.objs{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(1.45rem,5.4vw,2.2rem);line-height:1.12;margin:2px 0 6px}
+.orow{display:flex;gap:.14em}
+.objs i{font-style:normal;position:relative}
+.objs i.gone{opacity:.4}
+.objs i.gone::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#FF7590;font-weight:900;font-family:var(--f-body);opacity:1}
+.addrow{display:flex;align-items:center;justify-content:center;gap:12px}
+.addrow .objs{font-size:clamp(1.2rem,4.4vw,1.9rem)}
+.plus{font-family:var(--f-num);color:var(--bring);font-size:clamp(1.6rem,5vw,2.4rem)}
+.track{display:flex;justify-content:center;gap:8px;margin:4px 0 8px}
+.track span{min-width:2.1em;padding:.16em .3em;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);font-family:var(--f-num);font-weight:600;font-size:clamp(1.3rem,4.4vw,2rem)}
+.track span.qm{color:var(--sub);border-color:var(--sub)}
+.bigw{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,7vw,3.2rem);color:var(--bring);margin:2px 0 4px}
+.q .pv3{font-family:var(--f-num);font-weight:600}
+.q .pv3 u{text-decoration:none;color:var(--bring);border-bottom:3px solid var(--bring)}
+.fig .fs{fill:#FFBE3D;stroke:#CBB9FF;stroke-width:3;stroke-linejoin:round}
+.fig .sl{stroke:#FF8A4C;stroke-width:3.5;stroke-dasharray:8 6;stroke-linecap:round}
+.fig .sh.clk{fill:rgba(168,139,255,.14)}
+.fig text.cn{fill:#F4F1FF;font-size:14px}
+.fig .tk{stroke:#A9A3C9;stroke-width:1.5}
+.fig .hh{stroke:#FFBE3D;stroke-width:7;stroke-linecap:round}
+.fig .mh{stroke:#F4F1FF;stroke-width:4;stroke-linecap:round}
+/* spellings */
+.sp{display:flex;flex-direction:column;align-items:center;gap:2px}
+.spic{font-size:clamp(1.9rem,6.5vw,2.8rem);line-height:1.1}
+.spw,.spg{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,7vw,3.1rem);letter-spacing:.04em;line-height:1.15}
+.spg{color:var(--bring)}
+.gap{display:inline-block;min-width:1.2em;margin:0 .06em;border-bottom:4px solid var(--bring);color:var(--bring);line-height:1}
+.gap.s{min-width:3em;border-bottom-width:3px}
+.sps{font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,4vw,1.75rem);line-height:1.35}
+.smean{font-size:clamp(.92rem,2.8vw,1.06rem);color:var(--muted);font-weight:700;font-family:var(--f-body)}
+.smean .gap.s{min-width:2.4em;border-bottom-width:2px}
+.fb mark{background:none;color:var(--star);border-bottom:2px solid var(--star)}
+.sayBtn{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.09);color:var(--ink);display:grid;place-items:center;z-index:2}
+.sayBtn[hidden]{display:none}
+.sayBtn:hover{background:rgba(255,255,255,.16)}
+/* meteors that carry pictures */
+.met .lbl{position:absolute;inset:0;display:grid;place-items:center}
+.met .emo{font-size:1.45em;line-height:1}
+.met .ico{width:58%;height:58%;fill:rgba(255,255,255,.92);stroke:#fff;stroke-width:3;stroke-linejoin:round}
+.met .lbl .fig{width:74%;height:auto;overflow:visible}
+.met .fig .sh{fill:rgba(255,255,255,.4);stroke:#fff;stroke-width:6}
+.met .fig .sh.f1{fill:rgba(255,255,255,.6)}
+.met .fig .sh.f2{fill:rgba(255,255,255,.25)}
+.met .fig .ln{stroke:#fff;stroke-width:6}
+.met .fig .ln.hid{stroke:rgba(255,255,255,.6);stroke-width:3}
+.met .fr{font-size:.9em}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.heroArt .hm{display:none}}
 </style>
 </head>
@@ -321,7 +395,7 @@ p{margin:0}
     <div class="score" id="score" aria-label="Score">0</div>
     <button class="iconBtn" id="muteG" aria-label="Sound on or off"></button>
   </header>
-  <div class="qcard" aria-live="polite"><div class="streak" id="streak"></div><div class="q" id="q"></div><div class="fb" id="fb"></div></div>
+  <div class="qcard" aria-live="polite"><button class="sayBtn" id="sayBtn" type="button" hidden aria-label="Hear it again"></button><div class="streak" id="streak"></div><div class="q" id="q"></div><div class="fb" id="fb"></div></div>
   <div id="arena">
     <div class="dome" id="dome"></div>
     <div class="ground" id="ground"></div>
@@ -352,27 +426,70 @@ const MISSIONS={
   mars:{name:'Mission to Mars',sym:'<span class="marsDot"></span>',col:'--bring',desc:'Geometry: angles, shapes, symmetry, 3-D shapes and more. Starts with 5th class, then 6th class.'},
   mars5:{name:'Mission to Mars · 5th class'},
   mars6:{name:'Mission to Mars · 6th class'},
+  marsSI:{name:'Mission to Mars'},
+  mars3:{name:'Mission to Mars · 3rd class'},
+  count:{name:'Counting',sym:'123',col:'--mul',desc:'How many can you see? Count them up to 10.'},
+  add10:{name:'Adding',sym:'+',col:'--div',desc:'3 and 2 make? Put two groups together, up to 10.'},
+  take10:{name:'Taking away',sym:'−',col:'--sub',desc:'Some are crossed out. How many are left?'},
+  numbers:{name:'Numbers to 20',sym:'→',col:'--est',desc:'What comes next? Which is the biggest? Find the number.'},
+  addsub:{name:'Adding & taking away',sym:'±',col:'--div',desc:'345 + 278 = ? Column sums with carrying and renaming.'},
+  place:{name:'Place value',sym:'H',col:'--est',desc:'Hundreds, tens and units, 10 more or less, and rounding to the nearest ten.'},
+  frac3:{name:'Fractions',sym:'½',col:'--sub',desc:'Halves, quarters, eighths and tenths of shapes and sets.'},
+  clock:{name:'Time & money',sym:'€',col:'--mul',desc:'Read the clock, add up euro and cent, and work out change.'},
+  spellen:{name:'English spellings',sym:'Aa',col:'--sub',desc:''},
+  spellga:{name:'Irish spellings',sym:'Áá',col:'--mul',desc:''},
   tricky:{name:'Tricky ones',sym:'!',col:'--star',desc:'Only the ones you missed. Get each right twice to clear it.'}
 };
+/* ---------- players: each child has a name, a class and their own saved progress ---------- */
+const PKEY='mm-profiles-v1',OLDKEY='molly-meteors-v1';
+const CLASSES={si:'Senior Infants','3':'3rd Class','5':'5th Class','6':'6th Class'},CLS_ORDER=['si','3','5','6'];
+const PCOLS=['#A88BFF','#36D2C0','#FF7590','#FFBE3D','#7FAAFF','#FF8A4C'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let profs=(()=>{try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.isArray(p.list))return p;}catch(e){}return {list:[],active:null};})();
+const saveProfs=()=>{try{localStorage.setItem(PKEY,JSON.stringify(profs));}catch(e){}};
+if(!profs.list.length){   // first run since players arrived: Molly's earlier progress becomes her player
+  try{const old=localStorage.getItem(OLDKEY);if(old){localStorage.setItem('mm-p-p1',old);profs={list:[{id:'p1',name:'Molly',cls:'5',c:0}],active:'p1'};saveProfs();}}catch(e){}
+}
+if(profs.list.length&&!profs.list.some(p=>p.id===profs.active)){profs.active=profs.list[0].id;saveProfs();}
+const me=()=>profs.list.find(p=>p.id===profs.active)||null;
+const curCls=()=>(me()||{}).cls||'5';
+const pname=()=>(me()||{}).name||'you';
+const T3=[2,3,4,5,6,7,8,9,10];
+const CLS={
+  si:{missions:['count','add10','take10','numbers','mars','spellen','spellga','tricky'],waves:10,slow:1.25,boss:'quick',tables:null,def:[]},
+  '3':{missions:['mul','addsub','place','frac3','clock','mars','spellen','spellga','tricky'],waves:15,slow:1.1,boss:'quick',tables:T3,def:[2,3,4,5,10]},
+  '5':{missions:['mul','div','fit','frac','mars','spellen','spellga','tricky'],waves:20,slow:1,boss:'turbo',tables:ALL_T,def:ALL_T},
+  '6':{missions:['mul','div','fit','frac','mars','spellen','spellga','tricky'],waves:20,slow:1,boss:'turbo',tables:ALL_T,def:ALL_T}
+};
+const C=()=>CLS[curCls()]||CLS['5'];
+const tablesAll=()=>C().tables||[];
+const MARS_FIRST={si:'marsSI','3':'mars3','5':'mars5','6':'mars5'};
+const pav=(p,big)=>`<span class="pav${big?' big':''}" style="--pc:${PCOLS[(p.c||0)%PCOLS.length]}">${esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`;
 
-/* ---------- storage ---------- */
+
+/* ---------- storage: one save per player ---------- */
 function load(){
-  const d={tables:ALL_T.slice(),speed:'steady',muted:false,best:{},tricky:{},played:0,trophies:{},stats:null,look:null};
-  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return Object.assign(d,s);}catch(e){}
+  const d={tables:(C().def||ALL_T).slice(),speed:'steady',muted:false,best:{},tricky:{},played:0,trophies:{},stats:null,look:null};
+  try{const s=JSON.parse(localStorage.getItem('mm-p-'+profs.active));if(s&&typeof s==='object')return Object.assign(d,s);}catch(e){}
   return d;
 }
-const store=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
-if(!Array.isArray(store.tables)||!store.tables.length)store.tables=ALL_T.slice();
-if(!SPEEDS[store.speed])store.speed='steady';
-store.trophies=store.trophies||{};
-if(!store.stats){   // first run with trophies: count what she has already scored as stardust
-  store.stats={zaps:0,points:Object.values(store.best).reduce((s,b)=>s+(b.score||0),0),bosses:0,cleared:0,missions:{}};
-  for(const id in store.best)store.stats.missions[id]=1;
+let store=null;
+function save(){if(!store||!profs.active)return;try{localStorage.setItem('mm-p-'+profs.active,JSON.stringify(store));}catch(e){}}
+function prep(){   // tidy a freshly loaded save
+  const TA=tablesAll();
+  store.tables=(Array.isArray(store.tables)?store.tables:[]).filter(t=>TA.includes(t));
+  if(!store.tables.length)store.tables=(C().def||[]).slice();
+  if(!SPEEDS[store.speed])store.speed='steady';
+  store.trophies=store.trophies||{};
+  if(!store.stats){   // first run with trophies: count what has already been scored as stardust
+    store.stats={zaps:0,points:Object.values(store.best).reduce((s,b)=>s+(b.score||0),0),bosses:0,cleared:0,missions:{}};
+    for(const id in store.best)store.stats.missions[id]=1;
+  }
+  store.look=Object.assign({cannon:'gold',laser:'classic',planet:'purple',meteor:'rocks',sound:'classic'},store.look||{});
+  for(const k in store.best){const b=store.best[k]||{};
+    if(k.startsWith('mars')){if(b.stars>=1)store.trophies[k]=store.trophies[k]||Date.now();}
+    else if(b.stars===3&&TROPHIES.some(t=>t[0]===k+'3'))store.trophies[k+'3']=store.trophies[k+'3']||Date.now();}
 }
-store.look=Object.assign({cannon:'gold',laser:'classic',planet:'purple',meteor:'rocks',sound:'classic'},store.look||{});
-for(const k of ['mul','div','fit','frac'])if((store.best[k]||{}).stars===3)store.trophies[k+'3']=store.trophies[k+'3']||Date.now();
-for(const k of ['mars5','mars6'])if((store.best[k]||{}).stars>=1)store.trophies[k]=store.trophies[k]||Date.now();
 
 /* ---------- helpers ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -387,10 +504,15 @@ const N=v=>`<span class="n">${v}</span>`;
    make() turns it into the question text, the answer and believable wrong answers. */
 const FRACS=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[1,100]];
 const POF=[10,50,25,20,75,5];
+const MARS_LV={mars5:5,mars6:6,marsSI:'si',mars3:'3'},LV_MARS={5:'mars5',6:'mars6',si:'marsSI','3':'mars3'};
+const specMi=sp=>sp.k==='geo'?LV_MARS[sp.lv]:sp.k==='young'||sp.k==='n3'?sp.m:sp.k==='spell'?'spell'+sp.l:sp.k;   // which mission a question belongs to
 function randomSpec(k){
-  if(k==='mars5'||k==='mars6')return geoSpec(k==='mars6'?6:5);
-  const T=store.tables;
-  if(k==='mul'){const a=pick(T),b=rnd(2,12);return Math.random()<.5?{k,a,b}:{k,a:b,b:a};}
+  if(MARS_LV[k])return geoSpec(MARS_LV[k]);
+  if(['count','add10','take10','numbers'].includes(k))return youngSpec(k);
+  if(['addsub','place','frac3','clock'].includes(k))return n3Spec(k);
+  if(k==='spellen'||k==='spellga')return spellSpec(k);
+  const T=store.tables.length?store.tables:[2,5,10];
+  if(k==='mul'){const a=pick(T),b=rnd(2,curCls()==='3'?10:12);return Math.random()<.5?{k,a,b}:{k,a:b,b:a};}
   if(k==='div')return {k,a:pick(T),b:rnd(2,12)};
   if(k==='fit'){const d=pick(T),q=rnd(1,9),r=Math.random()<.2?0:rnd(1,d-1);return {k,d,n:d*q+r};}
   const s=pick(['f2d','f2p','d2p','p2d','fof','pof']);
@@ -401,19 +523,20 @@ function randomSpec(k){
 }
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function keyOf(sp){
-  if(sp.k==='geo')return 'geo:'+JSON.stringify(sp);
+  if(['geo','young','n3','spell'].includes(sp.k))return sp.k+':'+JSON.stringify(sp);
   if(sp.k==='mul')return `mul:${Math.min(sp.a,sp.b)}x${Math.max(sp.a,sp.b)}`;
   if(sp.k==='div')return `div:${sp.a*sp.b}/${sp.a}`;
   if(sp.k==='fit')return `fit:${sp.n}/${sp.d}`;
   return `frac:${sp.s}:${sp.n||''}/${sp.d||''}:${sp.p||''}:${sp.amt||''}`;
 }
 function make(sp,count){
-  if(sp.k==='geo'){
-    const g=makeGeo(sp),seen=new Set([g.ans]),opts=[];
+  if(['geo','young','n3','spell'].includes(sp.k)){
+    const g=sp.k==='geo'?makeGeo(sp):sp.k==='young'?makeYoung(sp):sp.k==='n3'?makeN3(sp):makeSpell(sp),seen=new Set([g.ans]),opts=[];
     for(const c of shuffle(g.cands.slice()))if(opts.length<count-1&&!seen.has(c)){seen.add(c);opts.push(c);}
     for(let i=0;opts.length<count-1&&g.fill&&i<60;i++){const c=String(g.fill());if(!seen.has(c)){seen.add(c);opts.push(c);}}
     opts.push(g.ans);shuffle(opts);
-    return {spec:sp,key:keyOf(sp),html:g.html,plain:g.plain,ans:g.ans,opts,why:g.why,words:true,geo:true};
+    return {spec:sp,key:keyOf(sp),html:g.html,plain:g.plain,ans:g.ans,opts,why:g.why,words:g.words!==false,geo:g.geo!==false,
+      say:g.say||null,lang:g.lang||'en',disp:g.disp||null,nm:g.nm||null,dlen:g.dlen||2,slow:g.slow||(sp.k==='geo'?1.4:1)};
   }
   let html,plain,ans,cands,why,fill,words=false;
   if(sp.k==='mul'){
@@ -503,6 +626,7 @@ const SYM={square:[4,'across, down and along both diagonals'],rectangle:[2,'acro
   equilateral:[3,'one through each corner'],scalene:[0,'all its sides are different'],pentagon:[5,'one through each corner'],
   hexagon:[6,'through opposite corners and opposite sides'],octagon:[8,'through opposite corners and opposite sides']};
 const symName=n=>['isosceles','equilateral','scalene'].includes(n)?n+' triangle':n;
+const SIDES2={triangle:3,square:4,rectangle:4};
 const SIDES={quadrilateral:[4,'Quad means 4'],pentagon:[5,'Pent means 5'],hexagon:[6,'Hex means 6'],octagon:[8,'Oct means 8, like an octopus']};
 const S3={cube:{f:6,e:12,v:8,full:'cube',why:'6 square faces'},cuboid:{f:6,e:12,v:8,full:'cuboid',why:'6 rectangle faces'},
   prism:{f:5,e:9,v:6,full:'triangular prism',why:'the same triangle at both ends'},pyramid:{f:5,e:8,v:5,full:'square-based pyramid',why:'a square base, with triangles meeting at a point'},
@@ -616,8 +740,11 @@ function lFig(W,H,cw,ch){
 /* --- questions --- */
 const GEO={
   5:['atype','aest','shape','sides','sym','name3d','fev','tri','rect','coord','lines'],
-  6:['straight','point','quad','tritype','circle','cnum','vol','net','lshape']
+  6:['straight','point','quad','tritype','circle','cnum','vol','net','lshape'],
+  si:['find2d','find2d','find3d','roll','sides2d'],
+  '3':['shape3','shape3','name3d','lines3','rangle','sym3']
 };
+const N3D3=['cube','cuboid','cylinder','cone','sphere','pyramid'],SH3=['square','rectangle','triangle','hexagon','pentagon','circle','semi-circle','oval'];
 function geoSpec(lv){
   const s=pick(GEO[lv]),o={k:'geo',s,lv};
   switch(s){
@@ -627,7 +754,15 @@ function geoSpec(lv){
     case 'shape':o.n=pick(Object.keys(SHAPES));break;
     case 'sides':o.n=pick(Object.keys(SIDES));o.w=pick(['sides','corners']);break;
     case 'sym':o.n=pick(Object.keys(SYM));break;
-    case 'name3d':o.n=pick(['cube','cuboid','prism','pyramid','cylinder','cone','sphere']);break;
+    case 'name3d':o.n=pick(lv==='3'?N3D3:['cube','cuboid','prism','pyramid','cylinder','cone','sphere']);break;
+    case 'find2d':o.n=pick(Object.keys(ICO2));break;
+    case 'find3d':o.n=pick(['cube','cuboid','cylinder','sphere']);break;
+    case 'roll':o.n=pick(['sphere','cylinder']);break;
+    case 'sides2d':o.n=pick(['triangle','square','rectangle']);o.w=pick(['sides','corners']);break;
+    case 'shape3':o.n=pick(SH3);break;
+    case 'lines3':o.n=pick(['horizontal','vertical','oblique']);if(o.n==='oblique')o.t=pick([25,35,45,55,-30,-45,-60]);break;
+    case 'rangle':o.a=pick([rnd(4,13)*5,90,rnd(21,34)*5]);o.rot=pick([0,0,30,90,180,270]);break;
+    case 'sym3':o.i=rnd(0,SYM3.length-1);break;
     case 'fev':o.n=pick(['cube','cuboid','prism','pyramid','tetra']);o.w=pick(['faces','edges','vertices']);break;
     case 'tri':o.A=rnd(6,20)*5;o.B=rnd(5,Math.min(20,(160-o.A)/5))*5;break;
     case 'rect':o.w=rnd(3,12);o.h=rnd(2,9);if(o.h===o.w)o.h--;o.m=pick(['area','perimeter']);break;
@@ -646,7 +781,7 @@ function geoSpec(lv){
   return o;
 }
 function makeGeo(sp){
-  let fig='',q,ans,c=[],why,plain;
+  let fig='',q,ans,c=[],why,plain,say=null,disp=null,nm=null;
   const deg=x=>x+'°',cm=u=>x=>x+' '+u;
   switch(sp.s){
     case 'atype':{const a=sp.a;fig=angleFig(a,sp.rot);q='What kind of angle is this?';ans=atypeOf(a);c=Object.keys(ATYPES);why=`It’s ${a}°. ${ATYPES[ans]}`;plain=`Angle type (${a}°)`;break;}
@@ -659,7 +794,7 @@ function makeGeo(sp){
       why=`${SIDES[n][1]}: a ${n} has ${v} sides and ${v} corners.`;plain=`${sp.w==='sides'?'Sides':'Corners'} of a ${n}`;break;}
     case 'sym':{const n=sp.n,[v,w]=SYM[n];fig=SV(200,130,PG(shapePts(n)));q='How many lines of symmetry does this shape have?';ans=v;
       c=[v+1,v-1,v+2,v===2?4:v*2,shapePts(n).length].filter(x=>x>=0);why=`${v}: ${w}.`;plain=`Lines of symmetry: ${symName(n)}`;break;}
-    case 'name3d':{const n=sp.n;fig=solid(n);q='What 3-D shape is this?';ans=n;c=['cube','cuboid','prism','pyramid','cylinder','cone','sphere'];
+    case 'name3d':{const n=sp.n;fig=solid(n);q='What 3-D shape is this?';ans=n;c=sp.lv==='3'?N3D3:['cube','cuboid','prism','pyramid','cylinder','cone','sphere'];
       why=`A ${S3[n].full} has ${S3[n].why}.`;plain=`Name the ${S3[n].full}`;break;}
     case 'fev':{const n=sp.n,o=S3[n],v=o[sp.w[0]];fig=solid(n);q=`How many ${sp.w} does this ${o.full} have?`;ans=v;c=[o.f,o.e,o.v,v+1,v-1,v+2].filter(x=>x>0);
       why=`A ${o.full} has ${o.f} faces, ${o.e} edges and ${o.v} vertices (corners).`;plain=`${sp.w[0].toUpperCase()+sp.w.slice(1)} of a ${o.full}`;break;}
@@ -696,11 +831,365 @@ function makeGeo(sp){
     case 'lshape':{const {W,H,cw,ch}=sp,v=W*H-cw*ch;fig=lFig(W,H,cw,ch);q='What is the area of this shape?';ans=v+' cm²';
       c=[W*H,2*(W+H),v+cw,v-ch,v+cw*ch].filter(x=>x>0).map(cm('cm²'));
       why=`Take the missing corner away from the big rectangle: ${W} × ${H} − ${cw} × ${ch} = ${W*H} − ${cw*ch} = ${v} cm².`;plain=`Area of an L-shape (${v} cm²)`;break;}
+    case 'find2d':{const n=sp.n;q=`Find the ${n}`;say=q+'.';ans=n;c=Object.keys(ICO2);disp=icon2;nm=v=>'a '+v;plain=`Find the ${n}`;
+      why={circle:'A circle is round, with no corners.',square:'A square has 4 sides, all the same length.',triangle:'A triangle has 3 sides and 3 corners.',
+        rectangle:'A rectangle has 4 sides: 2 long and 2 short.','semi-circle':'A semi-circle is half a circle.'}[n];break;}
+    case 'find3d':{const n=sp.n;q=`Find the ${n}`;say=q+'.';ans=n;c=['cube','cuboid','cylinder','sphere'];disp=icon3;nm=v=>'a '+v;plain=`Find the ${n}`;
+      why={cube:'A cube is like a dice: every face is a square.',cuboid:'A cuboid is like a box or a brick.',cylinder:'A cylinder is like a tin of beans.',sphere:'A sphere is round like a ball.'}[n];break;}
+    case 'roll':{const n=sp.n;q='Which shape can roll?';say=q;ans=n;c=['cube','cuboid'];disp=icon3;nm=v=>'a '+v+'. It has flat faces, so it slides';plain=`Rolls: ${n}`;
+      why=n==='sphere'?'A sphere is round all over, so it rolls.':'A cylinder has a curved side, so it rolls. It can stack too!';break;}
+    case 'sides2d':{const n=sp.n;fig=SV(200,130,PG(shapePts(n)));q=`How many ${sp.w}?`;say=`How many ${sp.w} does this ${n} have?`;ans=SIDES2[n];c=[ans+1,ans-1,ans+2];
+      why=`A ${n} has ${ans} sides and ${ans} corners. Count them!`;plain=`${sp.w==='sides'?'Sides':'Corners'} of a ${n}`;break;}
+    case 'shape3':{const n=sp.n;fig=shape3Fig(n);q='What is this shape called?';ans=n;c=SH3;plain=`Name the ${n}`;
+      why=`A ${n}: `+{square:'4 equal sides and 4 square corners.',rectangle:'4 square corners, with 2 long sides and 2 short sides.',triangle:'3 straight sides.',
+        hexagon:'6 straight sides, like a honeycomb cell.',pentagon:'5 straight sides.',circle:'round, with no corners or straight sides.',
+        'semi-circle':'half a circle, with one curved side and one straight side.',oval:'round like an egg, but stretched out.'}[n];break;}
+    case 'lines3':{const n=sp.n;fig=lineFig3(n,sp.t||0);q='This line is…';ans=n;c=['horizontal','vertical','oblique'];plain=`A ${n} line`;
+      why={horizontal:'Horizontal lines go straight across, like the horizon.',vertical:'Vertical lines go straight up and down, like a flagpole.',
+        oblique:'Oblique lines slant. They are not horizontal or vertical.'}[n];break;}
+    case 'rangle':{const a=sp.a;fig=angleFig(a,sp.rot);q='Compared with a right angle, this angle is…';ans=a<90?'smaller':a===90?'a right angle':'bigger';
+      c=['smaller','a right angle','bigger'];plain=`Compare a ${a}° angle with a right angle`;
+      why=a<90?'It’s smaller than a square corner, so it’s less than a right angle.':a===90?'It’s a square corner: a right angle.':'It’s wider than a square corner, so it’s greater than a right angle.';break;}
+    case 'sym3':{const [n,p,r,yes]=SYM3[sp.i%SYM3.length];fig=SV(200,130,PG(shapePts(n))+LN(p,r,'sl'));q='Is the dashed line a line of symmetry?';
+      ans=yes?'yes':'no';c=['yes','no'];plain=`Symmetry line on a ${symName(n)}`;
+      why=yes?'Fold along the line and the two halves match exactly.':'Fold along the line and the two halves don’t match.';break;}
   }
   ans=String(ans);
   const m=ans.match(/^(\d+)(.*)$/);
-  return {html:fig+`<div class="gq">${q}</div>`,plain,ans,cands:c.map(String).filter(x=>x!==ans),why,
-    fill:m?()=>{const v=+m[1]+rnd(-9,9);return v>0?v+m[2]:ans;}:null};
+  return {html:fig+`<div class="gq">${q}</div>`,plain,ans,cands:c.map(String).filter(x=>x!==ans),why,say,disp,nm,slow:sp.lv==='si'?1.5:1.4,
+    fill:m&&!disp&&!['sides2d','sym3'].includes(sp.s)?()=>{const v=+m[1]+rnd(-9,9);return v>0?v+m[2]:ans;}:null};
+}
+
+
+/* ---------- reading aloud ----------
+   Senior Infants questions and English spellings are spoken. Irish is only spoken if the device has an Irish voice:
+   an English voice reading Irish would teach the wrong sounds. */
+const canSpeak='speechSynthesis' in window;
+let VO=[];
+const vlang=v=>(v.lang||'').toLowerCase().replace('_','-');
+function voice(lang){
+  if(lang==='ga')return VO.find(v=>vlang(v).startsWith('ga'));
+  return VO.find(v=>vlang(v)==='en-ie')||VO.find(v=>vlang(v)==='en-gb')||VO.find(v=>vlang(v).startsWith('en'));
+}
+const hasGa=()=>!!voice('ga');
+function loadVO(){
+  const had=hasGa();
+  try{VO=speechSynthesis.getVoices()||[];}catch(e){VO=[];}
+  if(had!==hasGa()&&store&&!G&&!$('#menu').hidden)renderMenu();
+}
+if(canSpeak){loadVO();try{speechSynthesis.addEventListener('voiceschanged',loadVO);}catch(e){}}
+function speak(t,lang){
+  if(!canSpeak||!t)return;
+  try{const v=voice(lang);if(lang==='ga'&&!v)return;
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-IE';
+    u.rate=lang==='ga'?.85:.9;speechSynthesis.speak(u);}catch(e){}
+}
+function hush(){if(canSpeak)try{speechSynthesis.cancel();}catch(e){}}
+function primeSpeech(){if(canSpeak)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}   // phones only allow speech that starts from a tap
+
+/* ---------- Senior Infants maths: counting, adding and taking away within 10, numbers to 20 ----------
+   Pictures in rows of 5 (like a ten-frame) do the counting work, and every question is read aloud. */
+const OBJ=[['🍎','apples'],['⭐','stars'],['🐞','ladybirds'],['🦋','butterflies'],['🐟','fish'],['🚀','rockets'],['🌸','flowers'],['🐥','chicks'],['🍓','strawberries'],['🎈','balloons'],['🐸','frogs'],['🧁','cupcakes']];
+const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+function objs(e,n,gone){
+  let h='';
+  for(let r=0;r<n;r+=5){h+='<span class="orow">';for(let i=r;i<Math.min(n,r+5);i++)h+=`<i${i>=n-(gone||0)?' class="gone"':''}>${e}</i>`;h+='</span>';}
+  return `<div class="objs" aria-hidden="true">${h}</div>`;
+}
+const track=a=>`<div class="track">${a.map(x=>`<span${x==='?'?' class="qm"':''}>${x}</span>`).join('')}</div>`;
+function youngSpec(m){
+  const o={k:'young',m};
+  if(m==='count'){o.n=rnd(2,10);o.o=rnd(0,OBJ.length-1);}
+  else if(m==='add10'){o.a=rnd(1,6);o.b=rnd(1,Math.min(6,10-o.a));o.o=rnd(0,OBJ.length-1);}
+  else if(m==='take10'){o.n=rnd(3,10);o.t=rnd(1,Math.min(5,o.n-1));o.o=rnd(0,OBJ.length-1);}
+  else{
+    o.s=pick(['after','after','before','big','small','find','find']);
+    if(o.s==='after')o.n=rnd(2,19);
+    else if(o.s==='before')o.n=rnd(2,18);
+    else if(o.s==='find')o.n=rnd(1,20);
+    else{const v=new Set();while(v.size<3)v.add(rnd(1,20));o.v=[...v];}
+  }
+  return o;
+}
+function makeYoung(sp){
+  let html='',q,ans,c=[],why,plain,say,fill=()=>rnd(1,10);
+  const [e,nm]=OBJ[sp.o||0]||OBJ[0];
+  switch(sp.m){
+    case 'count':{const n=sp.n;html=objs(e,n);q=`How many ${nm}?`;ans=n;c=[n+1,n-1,n+2,n-2];say=q;plain=`Count ${n} ${nm}`;
+      why=`There are ${n}. `+(n>5?`5 on the top row and ${n-5} more makes ${n}.`:'Touch each one as you count.');break;}
+    case 'add10':{const {a,b}=sp,s=a+b;html=`<div class="addrow">${objs(e,a)}<b class="plus">+</b>${objs(e,b)}</div>`;
+      q=`${a} and ${b} make ?`;ans=s;c=[s+1,s-1,s+2,a===b?s-2:Math.max(a,b)];say=`${a} ${nm} and ${b} more. How many altogether?`;plain=`${a} + ${b}`;
+      why=`${a} and ${b} make ${s}. Start at ${Math.max(a,b)} and count on ${Math.min(a,b)}.`;break;}
+    case 'take10':{const {n,t}=sp,v=n-t;html=objs(e,n,t);q=`${n} take away ${t} leaves ?`;ans=v;c=[v+1,v-1,n,t,v+2].filter(x=>x>0);
+      say=`There are ${n} ${nm}. Take away ${t}. How many are left?`;plain=`${n} − ${t}`;why=`${n} take away ${t} leaves ${v}. Count the ones that aren’t crossed out.`;break;}
+    default:{
+      const s=sp.s;fill=()=>rnd(1,20);
+      if(s==='after'){const n=sp.n;html=track([n-2,n-1,n,'?']);q='What comes next?';ans=n+1;c=[n-1,n+2,n,n+10];say=`What number comes after ${NW[n]}?`;plain=`After ${n}`;why=`After ${n} comes ${n+1}. It’s one more.`;}
+      else if(s==='before'){const n=sp.n;html=track(['?',n,n+1,n+2]);q='What comes before?';ans=n-1;c=[n+1,n-2,n,n+3];say=`What number comes just before ${NW[n]}?`;plain=`Before ${n}`;why=`Just before ${n} comes ${n-1}. It’s one less.`;}
+      else if(s==='find'){const n=sp.n,r=n>9?+String(n).split('').reverse().join(''):0;html=`<div class="bigw">${NW[n]}</div>`;q='Find this number';ans=n;
+        c=[r,n+1,n-1,n+10,n-10,n===6?9:n===9?6:0].filter(x=>x>0&&x<=40&&x!==n);say=`Find the number ${NW[n]}.`;plain=`Find ${n}`;
+        why=n>10?`${NW[n]} is 1 ten and ${n-10}, so we write ${n}.`:`${NW[n]} is written ${n}.`;}
+      else{const big=s==='big',v=big?Math.max(...sp.v):Math.min(...sp.v);q=`Which number is the ${big?'biggest':'smallest'}?`;ans=v;c=sp.v.filter(x=>x!==v);fill=null;
+        say=q;plain=`${big?'Biggest':'Smallest'} of ${sp.v.join(', ')}`;
+        why=`${v} is the ${big?'biggest':'smallest'}. `+(sp.v.some(x=>x>9)&&sp.v.some(x=>x<10)?'Numbers with 2 digits are bigger than numbers with 1 digit.':'Think of where they are on the number line.');}
+    }
+  }
+  return {html:html+`<div class="gq">${q}</div>`,plain,ans:String(ans),cands:c.filter(x=>x>=0&&x<=40).map(String),why,fill,say,words:true,geo:true,slow:1.4};
+}
+
+/* ---------- 3rd class numbers: adding and taking away to 999, place value, fractions, time and money ---------- */
+const pad2=x=>String(x).padStart(2,'0');
+const eu=c=>c<100?c+'c':'€'+(c/100).toFixed(2);        // answers: 65c, €1.35
+const euW=c=>c>=100&&c%100===0?'€'+c/100:eu(c);        // in questions: €2 instead of €2.00
+const euA=c=>'€'+(c/100).toFixed(2);                    // in explanations, all in euro
+const SHOP=[['🍎','apple'],['🧃','juice'],['🍪','biscuit'],['🍦','ice cream'],['📒','copy'],['✏️','pencil'],['🎈','balloon'],['🍫','bar'],['🧸','teddy'],['⚽','ball']];
+const digs=n=>String(n).split('').reverse().map(Number);
+const COLN=['Units','Tens','Hundreds'];
+function noCarry(a,b){const A=digs(a),B=digs(b),L=Math.max(A.length,B.length);let s='';for(let i=0;i<L;i++){const t=(A[i]||0)+(B[i]||0);s=(i===L-1?t:t%10)+s;}return +s;}   // forgot to carry
+function absDig(a,b){const A=digs(a),B=digs(b);let s='';for(let i=0;i<A.length;i++)s=Math.abs(A[i]-(B[i]||0))+s;return +s;}   // took the smaller digit from the bigger one
+function addWhy(a,b){
+  const A=digs(a),B=digs(b),L=Math.max(A.length,B.length),p=[];let c=0,any=false;
+  for(let i=0;i<L;i++){const x=A[i]||0,y=B[i]||0,t=x+y+c;p.push(`${COLN[i]}: ${x} + ${y}${c?' + 1':''} = ${t}${t>9&&i<L-1?', carry 1':''}`);if(t>9)any=true;c=t>9?1:0;}
+  return `${a} + ${b} = ${a+b}. `+(any?p.join('. ')+'.':'Add the units, then the tens, then the hundreds.');
+}
+function subWhy(a,b){
+  const A=digs(a),B=digs(b),p=[];let bor=0,any=false;
+  for(let i=0;i<A.length;i++){let x=A[i]-bor;const y=B[i]||0;bor=0;
+    if(i>=B.length&&!any)continue;
+    if(x<y){p.push(`${COLN[i]}: rename ${i?'a hundred':'a ten'}, ${x+10} − ${y} = ${x+10-y}`);bor=1;any=true;}
+    else p.push(`${COLN[i]}: ${x} − ${y} = ${x-y}`);}
+  return `${a} − ${b} = ${a-b}. `+(any?p.join('. ')+'.':`Check: ${a-b} + ${b} = ${a}.`);
+}
+function n3Spec(m){
+  const o={k:'n3',m};
+  if(m==='addsub'){
+    o.s=pick(['add','sub']);
+    for(let g=0;g<4;g++){
+      if(o.s==='add'){if(Math.random()<.65){o.a=rnd(105,850);o.b=rnd(12,Math.min(899,999-o.a));}else{o.a=rnd(12,88);o.b=rnd(11,99);}
+        if(o.a%10+o.b%10>9||Math.floor(o.a/10)%10+Math.floor(o.b/10)%10>9)break;}
+      else{o.a=Math.random()<.65?rnd(120,999):rnd(30,99);o.b=rnd(11,o.a-10);
+        if(o.a%10<o.b%10||Math.floor(o.a/10)%10<Math.floor(o.b/10)%10)break;}
+    }
+  }else if(m==='place'){
+    o.s=pick(['val','val','build','more','round','round']);
+    if(o.s==='val'){o.n=+shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3).join('');o.i=rnd(0,2);}
+    else if(o.s==='build'){o.h=rnd(1,9);o.t=Math.random()<.2?0:rnd(1,9);o.u=rnd(0,9);}
+    else if(o.s==='more'){o.op=pick(['10','-10','100','-100']);const big=Math.abs(+o.op)===100,up=+o.op>0;
+      do o.n=rnd(110,889);while(big?(up?Math.floor(o.n/100)>8:Math.floor(o.n/100)<2):(up?Math.floor(o.n/10)%10>8:Math.floor(o.n/10)%10<1));}
+    else{do o.n=Math.random()<.6?rnd(11,99):rnd(101,989);while(o.n%10===0);}
+  }else if(m==='frac3'){
+    o.s=pick(['set','set','shade']);
+    if(o.s==='set'){o.d=pick([2,4,8,10]);o.amt=o.d*rnd(2,o.d>=8?6:10);}
+    else{o.d=pick([2,4,4,8,8,10]);o.sh=rnd(1,o.d-1);o.f=o.d===10?'bar':pick(['bar','circle']);}
+  }else{
+    o.s=pick(['time','time','add','change']);
+    if(o.s==='time'){o.h=rnd(1,12);o.mm=rnd(0,11)*5;}
+    else if(o.s==='add'){const it=shuffle(SHOP.map((_,i)=>i));o.it=[it[0],it[1]];o.p=[rnd(2,40)*5,rnd(2,40)*5];}
+    else{o.i=rnd(0,SHOP.length-1);o.p=rnd(3,95)*5;o.pay=[100,200,500,1000].find(x=>x>o.p);}
+  }
+  return o;
+}
+function fracFig(d,k,f){
+  let b='';
+  if(f==='bar'){const x0=10,y0=40,w=180/d;for(let i=0;i<d;i++)b+=`<rect class="${i<k?'fs':'sh'}" x="${f1(x0+i*w)}" y="${y0}" width="${f1(w)}" height="50"/>`;return SV(200,130,b);}
+  const c=[100,65],r=58;
+  for(let i=0;i<d;i++){const s=pol(c,r,90-i*360/d),e=pol(c,r,90-(i+1)*360/d);b+=`<path class="${i<k?'fs':'sh'}" d="M100 65L${f1(s[0])} ${f1(s[1])}A${r} ${r} 0 0 1 ${f1(e[0])} ${f1(e[1])}Z"/>`;}
+  return SV(200,130,b);
+}
+function clockFig(h,m){
+  const c=[70,70],R=64;let b=`<circle class="sh clk" cx="70" cy="70" r="${R}"/>`;
+  for(let i=0;i<60;i++)if(i%5)b+=LN(pol(c,R-2,90-i*6),pol(c,R-6,90-i*6),'tk');
+  for(let i=1;i<=12;i++)b+=TX(pol(c,R-14,90-i*30),i,'cn');
+  b+=LN(c,pol(c,R*.48,90-((h%12)+m/60)*30),'hh')+LN(c,pol(c,R*.76,90-m*6),'mh')+'<circle class="dot" cx="70" cy="70" r="5"/>';
+  return SV(140,140,b,'tall');
+}
+const fracDisp=v=>{const [a,b]=v.split('/');return FR(a,b);};
+function makeN3(sp){
+  let html,ans,c=[],why,plain,words=false,geo=false,fill=null,disp=null,dlen,slow=1;
+  if(sp.m==='addsub'){const {a,b}=sp;
+    if(sp.s==='add'){const v=a+b;ans=v;html=`${a} + ${b} = ?`;plain=`${a} + ${b}`;c=[noCarry(a,b),v+10,v-10,v+1,v-1,v+100,v-100];why=addWhy(a,b);fill=()=>v+rnd(-12,12);}
+    else{const v=a-b;ans=v;html=`${a} − ${b} = ?`;plain=`${a} − ${b}`;c=[absDig(a,b),v+10,v-10,v+1,v-1,v+100];why=subWhy(a,b);fill=()=>v+rnd(-12,12);}
+    c=c.filter(x=>x>0);
+  }else if(sp.m==='place'){words=true;
+    if(sp.s==='val'){const n=sp.n,ds=String(n),i=sp.i,d=+ds[2-i],v=d*10**i;ans=v;
+      html=`What is the ${N(d)} worth in <b class="pv3">${ds.split('').map((x,j)=>j===2-i?`<u>${x}</u>`:x).join('')}</b>?`;
+      c=[d,d*10,d*100,n];plain=`The ${d} in ${n}`;why=`The ${d} is in the ${COLN[i].toLowerCase()} place, so it’s worth ${v}.`;
+      fill=()=>{const j=rnd(0,2);return +ds[2-j]*10**j;};}
+    else if(sp.s==='build'){const {h,t,u}=sp,v=h*100+t*10+u;ans=v;
+      html=`${N(h)} hundreds, ${N(t)} tens and ${N(u)} units = ?`;
+      c=[u*100+t*10+h,h*100+u*10+t,h*10+u,t*100+h*10+u,h+t+u].filter(x=>x>0);plain=`${h} H, ${t} T, ${u} U`;
+      why=`${h} hundreds = ${h*100}, ${t} tens = ${t*10}, ${u} units = ${u}. Together that’s ${v}.`+(t===0?' The 0 keeps the tens place empty.':'');fill=()=>v+rnd(-3,3)*10;}
+    else if(sp.s==='more'){const {n}=sp,dv=+sp.op,v=n+dv;ans=v;
+      html=`${Math.abs(dv)} ${dv>0?'more':'less'} than ${N(n)} = ?`;c=[n-dv,n+dv/10,n+dv*10,v+1,v-1].filter(x=>x>0&&x<1000);plain=`${Math.abs(dv)} ${dv>0?'more':'less'} than ${n}`;
+      why=`Only the ${Math.abs(dv)===10?'tens':'hundreds'} digit changes. It goes ${dv>0?'up':'down'} by 1: ${n} → ${v}.`;}
+    else{const n=sp.n,lo=n-n%10,hi=lo+10,v=n%10>=5?hi:lo;ans=v;
+      html=`Round ${N(n)} to the nearest ten`;c=[v===lo?hi:lo,lo-10,hi+10].filter(x=>x>0);plain=`Round ${n}`;
+      why=`${n} is between ${lo} and ${hi}. `+(n%10===5?'It’s exactly halfway, and halfway rounds up,':`It’s closer to ${v},`)+` so it rounds to ${v}.`;}
+  }else if(sp.m==='frac3'){
+    if(sp.s==='set'){const {d,amt}=sp,v=amt/d;ans=v;html=`${FR(1,d)} of ${amt} = ?`;c=[amt/2,amt-v,v+1,v-1,d,v*2].filter(x=>Number.isInteger(x)&&x>0);
+      why=`Share ${amt} into ${d} equal groups: ${amt} ÷ ${d} = ${v}.`;plain=`1/${d} of ${amt}`;fill=()=>v+rnd(-5,5);}
+    else{const {d}=sp,k=sp.sh;ans=`${k}/${d}`;words=true;geo=true;disp=fracDisp;dlen=3;
+      html=fracFig(d,k,sp.f)+'<div class="gq">What fraction is shaded?</div>';
+      c=[[d-k,d],[k,d-k],[1,d],[k+1,d],[k,d+1],[k,d*2]].filter(([a,b])=>a>0&&a<b).map(([a,b])=>`${a}/${b}`);
+      fill=()=>rnd(1,d-1)+'/'+d;why=`${k} of the ${d} equal parts are shaded, so it’s ${FR(k,d)}.`;plain=`${k}/${d} shaded`;}
+  }else{
+    if(sp.s==='time'){const {h,mm}=sp,f=(a,b)=>`${a}:${pad2(b)}`,nx=h%12+1,pv=(h+10)%12+1;ans=f(h,mm);words=true;geo=true;slow=1.3;
+      html=clockFig(h,mm)+'<div class="gq">What time is it?</div>';
+      c=[mm>5?f(h,mm/5):null,f(nx,mm),f(pv,mm),f(mm/5||12,(h%12)*5),mm<55?f(h,mm+5):null,mm>0?f(h,mm-5):null].filter(Boolean);
+      why=mm===0?`The long hand points to 12 and the short hand points to ${h}: it’s ${h} o’clock.`
+        :`The short hand has gone past ${h}${mm>=30?` but not yet ${nx}`:''}. The long hand points to ${mm/5}, and ${mm/5} × 5 = ${mm} minutes past. So it’s ${ans}`+(mm===15?' (quarter past).':mm===30?' (half past).':mm===45?` (quarter to ${nx}).`:'.');
+      plain=`Clock at ${ans}`;}
+    else if(sp.s==='add'){const [i,j]=sp.it,[p,p2]=sp.p,s=p+p2;ans=eu(s);words=true;
+      html=`${SHOP[i][0]} ${euW(p)} + ${SHOP[j][0]} ${euW(p2)}<small>How much altogether?</small>`;
+      c=[s+10,s-10,s+5,s-5,s+100,s-100,s+50].filter(x=>x>0).map(eu);why=`${euA(p)} + ${euA(p2)} = ${euA(s)}.`;plain=`${eu(p)} + ${eu(p2)}`;}
+    else{const {i,p,pay}=sp,v=pay-p;ans=eu(v);words=true;
+      html=`${SHOP[i][0]} The ${SHOP[i][1]} costs ${euW(p)}. You pay ${euW(pay)}.<small>How much change?</small>`;
+      c=[v+10,v-10,v+5,v-5,p,v+100<pay?v+100:0].filter(x=>x>0).map(eu);
+      why=`Count on from ${euW(p)} to ${euW(pay)}: that’s ${eu(v)}. Check: ${euA(p)} + ${euA(v)} = ${euA(pay)}.`;plain=`Change from ${euW(pay)} for ${eu(p)}`;}
+  }
+  ans=String(ans);
+  return {html,plain,ans,cands:c.map(String).filter(x=>x!==ans),why,fill,words,geo,disp,dlen,slow};
+}
+
+/* ---------- shapes for the younger classes ---------- */
+const ICO2={circle:'<circle cx="50" cy="50" r="40"/>',square:'<rect x="15" y="15" width="70" height="70"/>',triangle:'<polygon points="50,10 92,84 8,84"/>',
+  rectangle:'<rect x="4" y="28" width="92" height="44"/>','semi-circle':'<path d="M6 70A44 44 0 0 1 94 70Z"/>'};
+const icon2=n=>`<svg class="ico" viewBox="0 0 100 100" aria-hidden="true">${ICO2[n]}</svg>`;
+const icon3=n=>solid(n);
+function shape3Fig(n){
+  if(n==='circle')return SV(200,130,'<circle class="sh" cx="100" cy="65" r="56"/>');
+  if(n==='semi-circle')return SV(200,130,'<path class="sh" d="M36 98A64 64 0 0 1 164 98Z"/>');
+  if(n==='oval')return SV(200,130,'<ellipse class="sh" cx="100" cy="65" rx="88" ry="48"/>');
+  return SV(200,130,PG(shapePts(n)));
+}
+function lineFig3(n,t){
+  const c=[100,62];let a,b;
+  if(n==='horizontal'){a=[25,62];b=[175,62];}else if(n==='vertical'){a=[100,6];b=[100,118];}else{a=pol(c,64,t);b=pol(c,64,t+180);}
+  return SV(200,130,'<line class="gr" x1="6" y1="126" x2="194" y2="126"/>'+LN(a,b)+DOT(a)+DOT(b));
+}
+// [shape, one end of the dashed line, the other end, is it a line of symmetry?]
+const SYM3=[['square',[100,2],[100,128],1],['square',[30,67],[170,67],1],['square',[35,2],[165,132],1],
+  ['rectangle',[100,18],[100,120],1],['rectangle',[5,69],[195,69],1],['rectangle',[5,25.4],[195,112.6],0],
+  ['isosceles',[100,0],[100,130],1],['isosceles',[30,80],[170,80],0],['kite',[100,0],[100,130],1],['kite',[35,45],[165,45],0],
+  ['parallelogram',[100,10],[100,122],0],['parallelogram',[0,66.5],[200,66.5],0],['equilateral',[100,6],[100,126],1],
+  ['scalene',[100,6],[100,126],0],['hexagon',[100,2],[100,128],1],['hexagon',[25,65],[175,65],1],['trapezium',[0,66],[200,66],0]];
+
+/* ---------- spellings ----------
+   English: phonics for Senior Infants (one sound missing), spelling patterns and tricky words for 3rd class,
+   spelling rules and homophones for 5th and 6th. Every word is read aloud: word, sentence, word.
+   Irish: hear or read a word and find its picture in Senior Infants (oral language comes first),
+   then fadas and spelling patterns in everyday words, with the meaning shown.
+   Each item is  start[answer/wrong/wrong]end | picture | sentence or meaning | tip.  A leading @ means a sentence with a gap. */
+const BD='b or d? Make a bed with your fists, thumbs up: the left hand is b, the right hand is d.';
+const CK='ck comes straight after a short sound, like in sock and duck.';
+const SPELL={en:{
+  si:['c[a/o/u]t|🐱','[d/b/p]og|🐶||'+BD,'s[u/a/o]n|☀️','h[e/i/a]n|🐔','p[i/e/a]g|🐷','[b/d/p]ed|🛏️||'+BD,'be[d/b/t]|🛏️||'+BD,'b[u/a/i]s|🚌','f[o/a/u]x|🦊',
+    'n[e/a/i]t|🥅','c[u/a/o]p|☕','m[a/u/i]p|🗺️','[b/d/p]at|🦇||'+BD,'l[o/a/u]g|🪵','s[i/e/a]x|6️⃣','t[e/i/a]n|🔟','r[e/a/i]d|🔴','we[b/d/p]|🕸️||'+BD,
+    'l[e/i/a]g|🦵','b[u/a/o]g|🐛','[v/f/w]an|🚐','p[e/i/a]n|🖊️','n[u/o/a]t|🥜','b[o/a/u]x|📦','so[ck/k/c]|🧦||'+CK,'du[ck/k/c]|🦆||'+CK,'[sh/s/ch]ip|🚢',
+    'fi[sh/s/ch]|🐟','[ch/sh/c]ick|🐥','m[oo/o/u]n|🌙','tr[ee/e/i]|🌳','r[ai/a/e]n|🌧️','b[oa/o/ow]t|⛵','b[i/e/a]n|🗑️','fr[o/a/u]g|🐸','cr[a/o/e]b|🦀',
+    '[d/b/p]rum|🥁||'+BD,'h[a/u/i]nd|✋','t[e/a/i]nt|⛺','m[i/e/a]lk|🥛','[j/g/y]am|🍓','qu[ee/e/i]n|👑'],
+  '3':['r[ai/ay/a]n|🌧️|The rain is falling.|ai goes in the middle of a word, ay goes at the end.','pl[ay/ai/a]|⚽|We play in the yard.|ay goes at the end of a word.',
+    'tr[ai/ay/a]n|🚆|The train was late.|ai goes in the middle of a word, ay goes at the end.','Mond[ay/ai/ey]|📅|We have PE on Monday.|All the days of the week end in day.',
+    'sl[ee/ea/e]p|😴|I sleep in a big bed.|This one uses ee, like see and tree.','dr[ea/ee/e]m|💭|I had a funny dream.|This one uses ea, like dream and cream.',
+    'b[oa/ow/o]t|⛵|The boat sailed away.|oa goes in the middle of a word, ow often goes at the end.','sn[ow/oa/o]|❄️|The snow is soft and cold.|ow goes at the end of a word.',
+    'gr[ow/oa/o]|🌱|Plants grow in the spring.|ow goes at the end of a word.','n[igh/i/y]t|🌙|The stars come out at night.|igh says “eye”, like in night, light and bright.',
+    'l[igh/i/ie]t|💡|Turn on the light.|igh says “eye”, like in night, light and bright.','c[a/ai/ay]ke|🎂|We had cake at the party.|Magic e at the end makes the a say its name.',
+    'h[o/oa/ow]me|🏠|We walked home together.|Magic e at the end makes the o say its name.','sm[i/igh/y]le|😊|Give me a big smile.|Magic e at the end makes the i say its name.',
+    'st[o/oa/ow]ne|🪨|I found a smooth stone.|Magic e at the end makes the o say its name.','b[ir/ur/er]d|🐦|A bird sang in the tree.|ir, ur and er sound the same, so learn which one: bird.',
+    'n[ur/ir/er]se|👩‍⚕️|The nurse was very kind.|ir, ur and er sound the same, so learn which one: nurse.','g[ir/ur/er]l|👧|The girl kicked the ball.|ir, ur and er sound the same, so learn which one: girl.',
+    'sh[ar/or/er]k|🦈|A shark has sharp teeth.|ar says “ar”, like in car and star.','h[or/ar/aw]se|🐴|The horse jumped the fence.|or says “or”, like in fork and horse.',
+    'h[ou/ow/o]se|🏠|Our house is on the hill.|ou often goes in the middle of a word.','c[ow/ou/o]|🐄|The cow is in the field.|ow often goes at the end of a word.',
+    'cl[ow/ou/o]n|🤡|The clown made us laugh.|ow can go before n, like in clown and town.','b[oy/oi/o]|👦|The boy ran home.|oy goes at the end of a word, oi in the middle.',
+    'c[oi/oy/o]n|🪙|I found a coin.|oi goes in the middle of a word, oy at the end.','wa[tch/ch/sh]|⌚|My watch is new.|After a short sound, “ch” is often spelled tch.',
+    '[ph/f/ff]one|📱|My phone is ringing.|ph can make an f sound.','happ[y/ee/ie]|😃|I feel happy today.|y at the end of a word can say “ee”.',
+    'jump[ed/t/d]|🦘|The kangaroo jumped high.|The past ending is spelled ed, even when it sounds like t.','s[ai/e/ay]d|🗣️|“Hello,” she said.|Tricky word! Say it the funny way: s-ai-d.',
+    'bec[au/o/aw]se|❓|I stayed in because it rained.|Tricky word: big elephants can always understand small elephants!','fr[ie/e/ee]nd|🤝|My friend lives next door.|Tricky word: a fri-end is there to the end.',
+    'p[eo/e/ee]ple|👪|Lots of people came to the match.|Tricky word: say it the funny way, pe-o-ple.','c[ou/oo/u]ld|🤔|I could see the sea.|could, would and should all have oul.',
+    'w[ou/oo/u]ld|🙋|Would you like a drink?|could, would and should all have oul.','sch[oo/o/u]l|🏫|We walk to school.|ch says k in school.',
+    'Wedn[es/s/is]day|📅|We have art on Wednesday.|Say it the funny way: Wed-nes-day.','th[ey/ay/ei]|👫|They went to the park.|Tricky word: they ends in ey.'],
+  '5':['rec[ei/ie/ee]ve|🎁|I hope to receive a letter.|i before e, except after c.','bel[ie/ei/ee]ve|✨|I believe in you.|i before e, except after c.',
+    'th[ie/ei/ee]f|🦹|The thief ran away.|i before e, except after c.','c[ei/ie/ee]ling|🕷️|There is a spider on the ceiling.|i before e, except after c.',
+    'f[ie/ei/ee]ld|🌾|The cows are in the field.|i before e, except after c.','n[ei/ie/ai]ghbour|🏘️|Our neighbour has a dog.|ei can say “ay”, like in neighbour and eight.',
+    'ho[pp/p/pe]ing|🐇|The rabbit is hopping.|Short vowel: double the last letter before -ing. hop → hopping.','ho[p/pp/pe]ing|🙏|She is hoping for sunshine.|Drop the e before -ing. hope → hoping.',
+    'swi[mm/m/me]ing|🏊|We go swimming on Fridays.|Short vowel: double the last letter before -ing. swim → swimming.','sto[pp/p/pe]ed|🛑|The bus stopped at the corner.|Short vowel: double the last letter before -ed. stop → stopped.',
+    'wri[t/tt/te]ing|✍️|I love writing stories.|Drop the e before -ing. write → writing.','sta[tion/sion/cian]|🚉|We waited at the train station.|-tion is the most common way to spell the “shun” ending.',
+    'televi[sion/tion/cian]|📺|We watched television.|If you hear a “zhun” sound, it’s usually -sion.','musi[cian/tion/sion]|🎻|The musician played the violin.|-cian is for people: musician, magician, optician.',
+    'magi[cian/tion/sion]|🪄|The magician did a card trick.|-cian is for people: musician, magician, optician.','competi[tion/sion/cian]|🏆|Our class won the competition.|-tion is the most common way to spell the “shun” ending.',
+    '[kn/n/gn]ife|🔪|Cut it with a knife.|Silent k! kn says n, like in knee and knock.','[kn/n/gn]ee|🦵|I fell and hurt my knee.|Silent k! kn says n, like in knife and knock.',
+    '[wr/r/rh]ist|⌚|She wears a watch on her wrist.|Silent w! wr says r, like in write and wrong.','thu[mb/m/mm]|👍|I hurt my thumb.|Silent b after m, like in thumb, lamb and climb.',
+    'cli[mb/m/mm]|🧗|We climb the hill.|Silent b after m, like in thumb, lamb and climb.','[is/i/ei]land|🏝️|They sailed to an island.|Silent s! is-land.',
+    'cas[tle/sel/sle]|🏰|The king lived in a castle.|Silent t! castle, listen, whistle.','comfort[able/ible/abel]|🛋️|This sofa is comfortable.|A whole word before it (comfort)? It’s usually -able.',
+    'poss[ible/able/abel]|✅|Anything is possible.|No whole word before it? It’s often -ible.','horr[ible/able/abel]|🤢|What a horrible smell!|No whole word before it? It’s often -ible.',
+    'danger[ous/us/os]|⚠️|The cliff is dangerous.|The “us” ending is spelled -ous: dangerous, famous.','fam[ous/us/os]|🌟|She is a famous singer.|The “us” ending is spelled -ous: dangerous, famous.',
+    'ele[ph/f/ff]ant|🐘|The elephant has a long trunk.|ph makes an f sound, like in phone and alphabet.','[ph/f/ff]otograph|📷|Can I take a photograph?|ph makes an f sound, like in phone and alphabet.',
+    'bab[ies/ys/eys]|👶|The babies are asleep.|Consonant before the y? Change y to i and add es.','monk[eys/ies/is]|🐒|The monkeys swung in the trees.|Vowel before the y? Just add s.',
+    'lea[ves/fs/fes]|🍂|The leaves are falling.|Change f to v and add es: leaf → leaves.',
+    '@They left [their/there/they’re] coats at home.|🧥||their means belonging to them.','@Put the box over [there/their/they’re].|📦||there is a place. It has “here” in it.',
+    '@[They’re/Their/There] going to the beach.|🏖️||they’re is short for they are.','@[Your/You’re/Yore] bag is on the chair.|🎒||your means belonging to you.',
+    '@[You’re/Your/Yore] my best friend.|💛||you’re is short for you are.','@I would like [two/too/to] sweets.|🍬||two is the number 2.',
+    '@That music is [too/to/two] loud!|🔊||too means more than enough, or also.','@[Where/Were/Wear] is my coat?|🧥||where asks about a place. It has “here” in it.',
+    '@We [were/where/wear] late for school.|🏫||were is the past of are.','@I [wear/where/were] a hat in winter.|🧢||wear is what you do with clothes.',
+    '@The dog wagged [its/it’s/its’] tail.|🐶||its means belonging to it. No apostrophe!','@[It’s/Its/Its’] raining again.|🌧️||it’s is short for it is.',
+    '@Can you [hear/here/heer] the band?|🎺||You hear with your ear, and hear has “ear” in it.','@She [knew/new/gnew] the answer.|💡||knew is the past of know. Both have a silent k.',
+    '@I [threw/through/thru] the ball.|⚾||threw is the past of throw.','@The [knight/night/nite] rode a white horse.|🐴||A knight wears armour. Silent k!']},
+ ga:{
+  si:['madra|🐶|a dog','cat|🐱|a cat','bó|🐄|a cow','capall|🐴|a horse','caora|🐑|a sheep','muc|🐷|a pig','éan|🐦|a bird','iasc|🐟|a fish','úll|🍎|an apple',
+    'banana|🍌|a banana','bainne|🥛|milk','arán|🍞|bread','uisce|💧|water','teach|🏠|a house','carr|🚗|a car','bus|🚌|a bus','leabhar|📖|a book','liathróid|⚽|a ball',
+    'bróga|👟|shoes','hata|🎩|a hat','cóta|🧥|a coat','grian|☀️|the sun','báisteach|🌧️|rain','sneachta|❄️|snow','crann|🌳|a tree','bláth|🌸|a flower','cáca|🎂|a cake',
+    'milseáin|🍬|sweets','oráiste|🍊|an orange','leaba|🛏️|a bed','cathaoir|🪑|a chair','doras|🚪|a door','scoil|🏫|a school','babaí|👶|a baby','rothar|🚲|a bike',
+    'eitleán|✈️|a plane','bád|⛵|a boat','traein|🚆|a train','réalta|⭐|a star','gealach|🌙|the moon','lámh|✋|a hand','cos|🦶|a foot','súil|👁️|an eye'],
+  '3':['sc[oi/o/ói]l|🏫|school','m[úi/ui/ú]nteoir|🧑‍🏫|teacher','c[ó/o/oi]ta|🧥|coat','br[ó/o/ou]ga|👟|shoes','b[á/a/ái]isteach|🌧️|rain','gr[ia/ea/í]n|☀️|sun',
+    'sn[ea/a/é]chta|❄️|snow','f[ua/u/úa]r|🥶|cold','ar[á/a/ái]n|🍞|bread','[ú/u/ui]ll|🍎|apple','or[á/a/ái]iste|🍊|orange','c[á/a/ái]ca|🎂|cake','b[ai/a/aí]nne|🥛|milk',
+    'lea[bh/v/b]ar|📖|book|bh can make a v sound, like in leabhar.','p[ea/e/a]nn|🖊️|pen','cath[ao/a/au]ir|🪑|chair','m[a/á/ea]dra|🐶|dog','c[a/á/ea]pall|🐴|horse',
+    'b[ó/o/ú]|🐄|cow','c[ao/a/aoi]ra|🐑|sheep','t[ea/e/é]ach|🏠|house','d[o/ó/oi]ras|🚪|door','fuinne[og/óg/oig]|🪟|window','cist[i/ea/í]n|🍳|kitchen','l[ea/e/a]ba|🛏️|bed',
+    'r[o/ó/oi]thar|🚲|bicycle','eitl[eá/éa/ea]n|✈️|aeroplane','b[á/a/ái]d|⛵|boat','tr[ae/ea/é]in|🚆|train','r[éa/ea/é]lta|⭐|star','geal[ach/ac/ch]|🌙|moon',
+    'l[á/a/ái]mh|✋|hand|Don’t forget the fada on the á. The mh at the end sounds like a v or w.','[éa/ea/é]n|🐦|bird','milse[á/a/ái]n|🍬|a sweet',
+    'uisc[e/a/í]|💧|water|Caol le caol: the i before sc goes with an e after it.','Dé L[ua/u/úa]in|📅|Monday','Dé M[á/a/ái]irt|📅|Tuesday','D[éa/ea/é]rdaoin|📅|Thursday',
+    'Dé h[Ao/A/Aí]ine|📅|Friday','Dé Domhn[ai/a/aí]gh|📅|Sunday'],
+  '5':['ríomh[ai/a/aí]re|💻|computer','leabharl[a/ea/á]nn|📚|library','bricf[ea/e/éa]sta|🥣|breakfast','dinn[éa/ea/é]ar|🍽️|dinner','uacht[a/ea/á]r reoite|🍦|ice cream',
+    'Noll[ai/a/aí]g|🎄|Christmas','C[á/a/ái]isc|🐣|Easter','Oíche Sh[amh/av/am]na|🎃|Halloween|amh can sound like “ow”, as in Samhain and Oíche Shamhna.','iom[á/a/ái]naíocht|🏑|hurling',
+    'p[ei/e/éi]l|⚽|football','sn[á/a/ái]mh|🏊|swimming','c[eo/o/ó]l|🎵|music','amhr[á/a/ái]n|🎤|song','p[á/a/ái]irc|🏟️|pitch or park','siopad[ó/o/oi]ireacht|🛍️|shopping',
+    'comhar[sa/se/sá]|🏘️|neighbour|Leathan le leathan: the a before rs goes with an a after it.','sp[á/a/ái]s|🚀|space','spás[ai/a/aí]re|👩‍🚀|astronaut','pl[á/a/ái]inéad|🪐|planet',
+    'aims[i/ea/í]r|🌦️|weather','fearth[ai/a/aí]nn|🌧️|rain','tintr[ea/e/a]ch|⚡|lightning','t[oi/o/ói]rneach|⛈️|thunder','ospid[éa/ea/é]al|🏥|hospital','f[ia/ea/í]cla|🦷|teeth',
+    'gr[ua/u/úa]ig|💇|hair','sú tal[ú/u/úi]n|🍓|strawberry','seacl[á/a/ái]id|🍫|chocolate','[É/E/Ei]ire|☘️|Ireland','G[ae/ea/a]ilge|💬|Irish (the language)',
+    'teilif[í/i/ea]s|📺|television','d[éa/ea/é]nach|⏰|late']}};
+const SPLV={si:'si','3':'3','5':'5','6':'5'};
+function spellSpec(m){const l=m==='spellga'?'ga':'en',lv=SPLV[curCls()];return {k:'spell',l,lv,i:rnd(0,SPELL[l][lv].length-1)};}
+function parseSp(s){
+  const [w,pic,ctx,tip]=s.split('|'),sent=w[0]==='@',m=w.replace(/^@/,'').match(/^(.*?)\[([^\]]+)\](.*)$/);
+  if(!m)return {word:w,pic,ctx,pv:true};
+  const [ans,...wr]=m[2].split('/');
+  return {pre:m[1],post:m[3],ans,wr,word:m[1]+ans+m[3],pic,ctx:ctx||'',tip,sent};
+}
+function spTip(it,ga,lv){
+  if(it.tip)return it.tip;
+  if(ga){const f=it.ans.match(/[áéíóúÁÉÍÓÚ]/);if(f)return `Don’t forget the fada on the ${f[0]}.`;if(it.wr.some(w=>/[áéíóúÁÉÍÓÚ]/.test(w)))return 'No fada on this one.';return 'Say it slowly and listen to each sound.';}
+  if(lv==='si'){if(it.ans.length>1)return `Two letters make one sound: ${it.ans}.`;return !it.pre?'Listen for the first sound.':!it.post?'Listen for the last sound.':'Say it slowly and listen for the sound in the middle.';}
+  return `Look closely at the tricky part: ${it.ans}.`;
+}
+function blankOut(ctx,w){const i=ctx.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(ctx):esc(ctx.slice(0,i))+'<span class="gap s"> </span>'+esc(ctx.slice(i+w.length));}
+function makeSpell(sp){
+  const L=SPELL[sp.l][sp.lv],it=parseSp(L[sp.i%L.length]),ga=sp.l==='ga';
+  if(it.pv){   // Irish word → its picture
+    const all=L.map(parseSp),name={};all.forEach(x=>name[x.pic]=x.ctx);
+    return {html:`<div class="sp"><div class="spg" lang="ga">${esc(it.word)}</div></div><div class="gq">Which picture is it?</div>`,plain:`${it.word} (${it.ctx})`,
+      ans:it.pic,cands:all.filter(x=>x.pic!==it.pic).map(x=>x.pic),why:`<b lang="ga">${esc(it.word)}</b> is ${esc(it.ctx)}.`,
+      say:hasGa()?it.word:null,lang:'ga',disp:v=>`<span class="emo">${v}</span>`,nm:v=>name[v],dlen:2,words:true,geo:true,slow:1.4};
+  }
+  const hl=`${esc(it.pre)}<mark>${esc(it.ans)}</mark>${esc(it.post)}`;
+  let html=`<div class="sp">${it.pic?`<div class="spic" aria-hidden="true">${it.pic}</div>`:''}`;
+  if(it.sent)html+=`<div class="sps">${esc(it.pre)}<span class="gap s"> </span>${esc(it.post)}</div>`;
+  else{
+    html+=`<div class="spw"${ga?' lang="ga"':''}>${esc(it.pre)}<span class="gap">?</span>${esc(it.post)}</div>`;
+    if(ga)html+=`<div class="smean">“${esc(it.ctx)}”</div>`;
+    else if(it.ctx)html+=`<div class="smean">${blankOut(it.ctx,it.word)}</div>`;
+  }
+  html+=`</div><div class="gq">${it.sent?'Which word fits?':sp.lv==='si'&&!ga?'Which sound is missing?':'Which letters are missing?'}</div>`;
+  const say=ga?(hasGa()?it.word:null):it.sent?it.word:sp.lv==='si'?`${it.word}. ${it.word}.`:`${it.word}. ${it.ctx} ${it.word}.`;
+  return {html,plain:it.sent?it.word:`${it.word}${ga?' ('+it.ctx+')':''}`,ans:it.ans,cands:it.wr,
+    why:`<b class="spf"${ga?' lang="ga"':''}>${hl}</b>${ga?` means “${esc(it.ctx)}”.`:it.sent?'':'.'} ${spTip(it,ga,sp.lv)}`,
+    say,lang:ga?'ga':'en',words:true,geo:true,slow:1.3};
 }
 
 /* ---------- sound ---------- */
@@ -744,23 +1233,38 @@ sizeSky();
 let confirmClear=false;
 function trickyList(){return Object.values(store.tricky);}
 function starsTxt(n){return '★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;}
+function mName(id){return id==='spellga'&&curCls()==='si'?'Irish words':MISSIONS[id].name;}
+function mDesc(id){
+  const c=curCls(),R='Spelling rules: i before e, -tion or -sion, silent letters and homophones.',G6='Litriú: fadas, caol le caol and words like ríomhaire and Nollaig.';
+  const D={mars:{si:'Shapes: find circles, squares, triangles and rectangles, and 3-D shapes that roll.','3':'Shapes and space: 2-D and 3-D shapes, lines, right angles and symmetry.',
+      '6':'Geometry for 6th class, with 5th class as a warm-up. Both stages are open.'},
+    mul:{'3':'4 × 6 = ? Tables from 2 to 10.'},
+    spellen:{si:'Listen to the word and find the missing sound. c_t: is it a, o or u?','3':'Spelling patterns like ai and ay, igh and ow, and tricky words like said.','5':R,'6':R},
+    spellga:{si:'Focail: read the Irish word, then zap its picture.','3':'Litriú: fadas and tricky letters in words like cóta and leabhar.','5':G6,'6':G6}}[id];
+  return (D&&D[c])||MISSIONS[id].desc;
+}
 function renderMenu(){
-  const tl=trickyList();
-  const card=id=>{const M=MISSIONS[id],b=store.best[id],dis=id==='tricky'&&!tl.length;
+  const tl=trickyList(),P=me(),nm=esc(pname()),cc=curCls(),cf=C(),TA=tablesAll(),two=cc==='5'||cc==='6';
+  const card=id=>{const M=MISSIONS[id],b=store.best[id],dis=id==='tricky'&&!tl.length;let isNew=(id==='spellen'||id==='spellga')&&!b;
     let best=id==='tricky'?(tl.length?`${tl.length} to clear`:'Nothing tricky yet. Nice!'):(b?`Best ${b.score} <span class="st">${starsTxt(b.stars)}</span>`:'Not played yet');
-    if(id==='mars'){const b5=store.best.mars5,b6=store.best.mars6;
-      best=`<span>5th class: ${b5?`<span class="st">${starsTxt(b5.stars)}</span>`:'start here'}</span><span>6th class: ${marsUnlocked()?(b6?`<span class="st">${starsTxt(b6.stars)}</span>`:'unlocked!'):'locked'}</span>`;}
+    if(id==='mars'){
+      if(two){const b5=store.best.mars5,b6=store.best.mars6;isNew=!b5&&!b6;
+        best=`<span>5th class: ${b5?`<span class="st">${starsTxt(b5.stars)}</span>`:cc==='6'?'warm-up':'start here'}</span><span>6th class: ${marsUnlocked()?(b6?`<span class="st">${starsTxt(b6.stars)}</span>`:'unlocked!'):'locked'}</span>`;}
+      else{const bb=store.best[MARS_FIRST[cc]];isNew=!bb;best=bb?`Best ${bb.score} <span class="st">${starsTxt(bb.stars)}</span>`:'Not played yet';}
+    }
     return `<button class="mission" data-m="${id}" style="--x:var(${M.col})"${dis?' disabled':''}>
-      ${id==='tricky'&&tl.length?'<span class="newTag">Practise</span>':''}${id==='mars'&&!store.best.mars5?'<span class="newTag">New</span>':''}
-      <div class="sym">${M.sym}</div><h3>${M.name}</h3><p>${M.desc}</p><div class="best${id==='mars'?' two':''}">${best}</div></button>`;};
-  const allOn=store.tables.length===ALL_T.length;
+      ${id==='tricky'&&tl.length?'<span class="newTag">Practise</span>':''}${isNew?'<span class="newTag">New</span>':''}
+      <div class="sym">${M.sym}</div><h3>${mName(id)}</h3><p>${mDesc(id)}</p><div class="best${id==='mars'&&two?' two':''}">${best}</div></button>`;};
+  const allOn=store.tables.length===TA.length;
   $('#menu').innerHTML=`
-  <div class="mtop"><a class="pill" href="./">← Molly’s Maths</a><button class="iconBtn" id="muteM" aria-label="Sound on or off">${store.muted?SPK_OFF:SPK_ON}</button></div>
+  <div class="mtop"><a class="pill" href="./">← Home</a><div class="mtopR">
+    <button class="pchip" id="whoBtn" aria-label="Change player">${P?pav(P):''}<span class="pn">${nm}</span><small>${CLASSES[cc]}</small></button>
+    <button class="iconBtn" id="muteM" aria-label="Sound on or off">${store.muted?SPK_OFF:SPK_ON}</button></div></div>
   <header class="hero">
     <div>
-      <p class="eyebrow">Hi Molly · A new game</p>
+      <p class="eyebrow">Hi ${nm} · ${CLASSES[cc]}</p>
       <h1>Meteor <em>Maths</em></h1>
-      <p class="lede">Meteors are falling towards Planet Molly, and every one carries a number. <b>Tap the meteor with the right answer</b> to zap it. If the right one lands, you lose a shield.</p>
+      <p class="lede">Meteors are falling towards Planet ${nm}, and every one carries an answer. <b>Tap the meteor with the right answer</b> to zap it. If the right one lands, you lose a shield.</p>
     </div>
     <div class="heroArt" aria-hidden="true">
       <div class="hplanet"></div>
@@ -768,36 +1272,39 @@ function renderMenu(){
         `<div class="hm" style="left:${l}%;top:10%;animation-delay:-${dl}s"><div class="met" style="width:${r*2}px;height:${r*2}px;font-size:${r*.75}px;--m1:${a};--m2:${b};--m3:${c}"><span>${t}</span></div></div>`).join('')}
     </div>
   </header>
-  <div class="secHead"><h2>Pick a mission</h2><p>20 meteors, then a boss · 3 shields</p></div>
-  <section class="missions">${['mul','div','fit','frac','mars','tricky'].map(card).join('')}</section>
+  <div class="secHead"><h2>Pick a mission</h2><p>${cf.waves} meteors, then a boss · 3 shields</p></div>
+  <section class="missions">${cf.missions.map(card).join('')}</section>
   ${looksHTML()}
   ${trophyHTML()}
   <section class="settings">
-    <div class="panel"><h3>Times tables to use</h3><p class="sub">For Times tables, Division facts and How many fit.</p>
-      <div class="tchips">${ALL_T.map(t=>`<button class="tchip${store.tables.includes(t)?' on':''}" data-t="${t}" aria-pressed="${store.tables.includes(t)}">${t}</button>`).join('')}
-      <button class="tchip all${allOn?' on':''}" data-t="all">All</button></div></div>
+    ${TA.length?`<div class="panel"><h3>Times tables to use</h3><p class="sub">${cc==='3'?'For Times tables.':'For Times tables, Division facts and How many fit.'}</p>
+      <div class="tchips">${TA.map(t=>`<button class="tchip${store.tables.includes(t)?' on':''}" data-t="${t}" aria-pressed="${store.tables.includes(t)}">${t}</button>`).join('')}
+      <button class="tchip all${allOn?' on':''}" data-t="all">All</button></div></div>`:''}
     <div class="panel"><h3>Meteor speed</h3><p class="sub">They also speed up a little as a mission goes on.</p>
       <div class="seg">${Object.entries(SPEEDS).map(([k,v])=>`<button class="${store.speed===k?'on':''}" data-speed="${k}">${v.name}<small>${v.sub}</small></button>`).join('')}</div></div>
   </section>
   <section class="panel grown">
     <h3>For grown-ups</h3>
-    <p class="sub" style="margin-bottom:0">${tl.length?'Facts Molly missed recently. Each one clears after she gets it right twice in a row, and they pop up more often in normal missions until then.':'Any fact Molly misses is listed here and comes back more often until she has it.'}</p>
-    ${tl.length?`<div class="tricky">${tl.slice(0,40).map(t=>`<span>${make(t.spec,2).plain}</span>`).join('')}</div>`:''}
-    <div class="gfoot"><span>Missions played: ${store.played||0}. Saved on this device.</span><button class="link" data-act="ask-clear">Clear scores</button></div>
-    ${confirmClear?`<div class="confirm"><span>Wipe best scores and tricky facts?</span><button class="yes" data-act="do-clear">Yes</button><button class="no" data-act="cancel">Cancel</button></div>`:''}
+    <p class="sub" style="margin-bottom:0">${tl.length?`Questions ${nm} missed recently. Each one clears after getting it right twice in a row, and they pop up more often in normal missions until then.`:`Any question ${nm} misses is listed here and comes back more often until it sticks.`}</p>
+    ${tl.length?`<div class="tricky">${tl.slice(0,40).map(t=>`<span>${esc(make(t.spec,2).plain)}</span>`).join('')}</div>`:''}
+    <p class="sub" style="margin:10px 0 0">${canSpeak?`Questions with a speaker button are read aloud, so keep the sound on. ${hasGa()?'This device has an Irish voice, so Irish words are read aloud too.':'This device has no Irish voice, so Irish words aren’t read aloud. Say them together!'}`:'This browser can’t read questions aloud, so read the spellings together.'}</p>
+    <div class="gfoot"><span>Missions played: ${store.played||0}. Saved on this device for ${nm}.</span><button class="link" data-act="ask-clear">Clear scores</button></div>
+    ${confirmClear?`<div class="confirm"><span>Wipe ${nm}’s best scores and tricky questions?</span><button class="yes" data-act="do-clear">Yes</button><button class="no" data-act="cancel">Cancel</button></div>`:''}
   </section>`;
 }
 $('#menu').addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-t],[data-speed],[data-act],[data-look],#muteM');if(!t)return;
+  const t=e.target.closest('[data-m],[data-t],[data-speed],[data-act],[data-look],#muteM,#whoBtn');if(!t)return;
+  if(t.id==='whoBtn')return showWho();
   if(t.dataset.look){
     const [cat,id]=t.dataset.look.split(':'),it=LOOKS.find(l=>l[0]===cat)[2].find(x=>x[0]===id);
     if(!isUnl(it[2]))return;
     store.look[cat]=id;save();if(cat==='sound')sZap(5);return renderMenu();
   }
-  if(t.id==='muteM'){store.muted=!store.muted;save();t.innerHTML=store.muted?SPK_OFF:SPK_ON;return;}
-  if(t.dataset.m)return t.dataset.m==='mars'?marsChooser():startMission(t.dataset.m);
+  if(t.id==='muteM'){store.muted=!store.muted;save();t.innerHTML=store.muted?SPK_OFF:SPK_ON;if(store.muted)hush();return;}
+  if(t.dataset.m){const m=t.dataset.m,cc=curCls();if(m!=='mars')return startMission(m);return cc==='5'||cc==='6'?marsChooser():startMission(MARS_FIRST[cc]);}
   if(t.dataset.t){
-    if(t.dataset.t==='all')store.tables=store.tables.length===ALL_T.length?[7,8,9]:ALL_T.slice();
+    const TA=tablesAll();
+    if(t.dataset.t==='all')store.tables=store.tables.length===TA.length?(curCls()==='3'?[2,5,10]:[7,8,9]):TA.slice();
     else{const v=+t.dataset.t,i=store.tables.indexOf(v);if(i>=0){if(store.tables.length>1)store.tables.splice(i,1);}else store.tables.push(v);store.tables.sort((a,b)=>a-b);}
     save();return renderMenu();
   }
@@ -809,18 +1316,63 @@ $('#menu').addEventListener('click',e=>{
   renderMenu();
 });
 
-const marsUnlocked=()=>!!(store.best.mars5&&store.best.mars5.stars>=1);
+const marsUnlocked=()=>curCls()==='6'||!!(store.best.mars5&&store.best.mars5.stars>=1);
 function marsChooser(){
-  const o=$('#over'),un=marsUnlocked(),b5=store.best.mars5,b6=store.best.mars6;
+  const o=$('#over'),un=marsUnlocked(),b5=store.best.mars5,b6=store.best.mars6,six=curCls()==='6';
   overMode='chooser';o.hidden=false;
   o.innerHTML=`<div class="opanel"><div class="marsArt" aria-hidden="true"></div><h2>Mission to Mars</h2>
-    <p>Geometry from the primary maths curriculum. Start with 5th class. Finish it to unlock 6th class.</p>
+    <p>Geometry from the primary maths curriculum. ${six?'Both stages are open. Stage 1 is a good warm-up.':'Start with 5th class. Finish it to unlock 6th class.'}</p>
     <div class="obtns">
       <button class="big stage" data-o="mars5">Stage 1 · 5th class<small>Angles, 2-D and 3-D shapes, symmetry, area, co-ordinates${b5?' · best '+b5.score:''}</small></button>
       <button class="big stage s6" data-o="mars6"${un?'':' disabled'}>Stage 2 · 6th class${un?'':' (locked)'}<small>${un?'Angle rules, circles, nets, volume, harder areas'+(b6?' · best '+b6.score:''):'Finish Stage 1 to unlock it'}</small></button>
       <button class="ghost" data-o="close">Back</button></div></div>`;
-  o.querySelector('.big').focus();
+  o.querySelector(six?'.s6':'.big').focus();
 }
+
+/* ---------- player screens ---------- */
+let pf=null;
+function showWho(){
+  overMode='who';const o=$('#over');o.hidden=false;
+  o.innerHTML=`<div class="opanel"><h2>Who’s playing?</h2>
+    <div class="plist">${profs.list.map(p=>`<button class="pbtn${p.id===profs.active?' on':''}" data-o="pick:${p.id}" style="--pc:${PCOLS[(p.c||0)%PCOLS.length]}">${pav(p,true)}<b>${esc(p.name)}</b><small>${CLASSES[p.cls]}</small></button>`).join('')}</div>
+    <div class="obtns"><button class="ghost" data-o="new">+ New player</button>${me()?`<button class="ghost" data-o="edit">Edit ${esc(me().name)}</button>`:''}</div></div>`;
+  const f=o.querySelector('.pbtn.on')||o.querySelector('.pbtn');if(f)f.focus();
+}
+function showForm(id){
+  const p=id?profs.list.find(x=>x.id===id):null;
+  pf={id:p?p.id:null,cls:p?p.cls:null,del:false};overMode='prof';$('#over').hidden=false;
+  drawForm(p?p.name:'');
+}
+function drawForm(name){
+  const o=$('#over'),first=!profs.list.length;
+  o.innerHTML=`<div class="opanel"><h2>${first?'Welcome! Who’s playing?':pf.id?'Edit player':'New player'}</h2>
+    <div class="pform"><label for="pname">First name</label><input id="pname" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(name)}" placeholder="Type a name">
+      <span class="plab">Class</span><div class="pcls">${CLS_ORDER.map(c=>`<button type="button" data-o="cls:${c}" class="${pf.cls===c?'on':''}" aria-pressed="${pf.cls===c}">${CLASSES[c]}</button>`).join('')}</div>
+      <p class="sm">Missions, shapes and spellings match the class. You can change it later.</p>
+      <p class="perr" id="perr" aria-live="polite"></p></div>
+    <div class="obtns"><button class="big" data-o="psave">${pf.id?'Save':'Start playing'}</button>${first?'':'<button class="ghost" data-o="pback">Cancel</button>'}</div>
+    ${pf.id&&profs.list.length>1?(pf.del?`<div class="confirm"><span>Delete ${esc(name)} and all their scores?</span><button class="yes" data-o="pdel-yes">Delete</button><button class="no" data-o="pdel-no">Keep</button></div>`
+      :'<button class="pdel" data-o="pdel">Delete this player</button>'):''}</div>`;
+  const i=$('#pname');i.focus();i.setSelectionRange(i.value.length,i.value.length);
+}
+function saveForm(){
+  const n=$('#pname').value.trim().replace(/\s+/g,' ');
+  if(!n){$('#perr').textContent='Type a name first.';$('#pname').focus();return;}
+  if(!pf.cls){$('#perr').textContent='Pick a class.';return;}
+  if(pf.id){const p=profs.list.find(x=>x.id===pf.id);p.name=n;p.cls=pf.cls;}
+  else{const used=profs.list.map(p=>p.c),c=PCOLS.findIndex((_,i)=>!used.includes(i));pf.id='p'+Date.now().toString(36)+rnd(10,99);profs.list.push({id:pf.id,name:n,cls:pf.cls,c:c<0?profs.list.length:c});}
+  switchTo(pf.id);
+}
+function deletePlayer(){
+  const id=pf.id;profs.list=profs.list.filter(x=>x.id!==id);
+  try{localStorage.removeItem('mm-p-'+id);}catch(e){}
+  switchTo(profs.active===id?profs.list[0].id:profs.active);showWho();
+}
+function switchTo(id){
+  profs.active=id;saveProfs();store=load();prep();save();confirmClear=false;
+  $('#over').hidden=true;overMode=null;renderMenu();window.scrollTo(0,0);
+}
+function closeOver(){$('#over').hidden=true;overMode=null;}
 
 /* ---------- trophies ---------- */
 const TROPHIES=[
@@ -833,12 +1385,24 @@ const TROPHIES=[
   ['quick','≫','Quick draw','Zap the right meteor near the very top','#7FAAFF'],
   ['shields','3','Shields up','Finish a mission without losing a shield','#7FAAFF'],
   ['comeback','!','Comeback kid','Finish a mission with just 1 shield left','#7FAAFF'],
-  ['mul3','×','Table champion','3 stars on Times tables','#36D2C0'],
-  ['div3','÷','Division detective','3 stars on Division facts','#36D2C0'],
-  ['fit3','?','Perfect fit','3 stars on How many fit?','#36D2C0'],
-  ['frac3','%','Percent pro','3 stars on Fractions, decimals & %','#36D2C0'],
-  ['mars5','M','Reached Mars','Finish Mission to Mars, 5th class','#FF8A4C'],
-  ['mars6','M+','Red planet explorer','Finish Mission to Mars, 6th class','#FF8A4C'],
+  ['mul3','×','Table champion','3 stars on Times tables','#36D2C0','356'],
+  ['div3','÷','Division detective','3 stars on Division facts','#36D2C0','56'],
+  ['fit3','?','Perfect fit','3 stars on How many fit?','#36D2C0','56'],
+  ['frac3','%','Percent pro','3 stars on Fractions, decimals & %','#36D2C0','56'],
+  ['count3','123','Super counter','3 stars on Counting','#36D2C0','s'],
+  ['add103','+','Adding ace','3 stars on Adding','#36D2C0','s'],
+  ['take103','−','Take-away star','3 stars on Taking away','#36D2C0','s'],
+  ['numbers3','20','Number explorer','3 stars on Numbers to 20','#36D2C0','s'],
+  ['addsub3','±','Column captain','3 stars on Adding & taking away','#36D2C0','3'],
+  ['place3','H','Place value pro','3 stars on Place value','#36D2C0','3'],
+  ['frac33','½','Fraction finder','3 stars on Fractions','#36D2C0','3'],
+  ['clock3','€','Time & money whizz','3 stars on Time & money','#36D2C0','3'],
+  ['spellen3','Aa','Spelling star','3 stars on English spellings','#FF7590'],
+  ['spellga3','Áá','Réalta litrithe','3 stars on Irish spellings','#FF7590'],
+  ['marsSI','M','Little astronaut','Finish Mission to Mars','#FF8A4C','s'],
+  ['mars3','M','Reached Mars','Finish Mission to Mars, 3rd class','#FF8A4C','3'],
+  ['mars5','M','Reached Mars','Finish Mission to Mars, 5th class','#FF8A4C','56'],
+  ['mars6','M+','Red planet explorer','Finish Mission to Mars, 6th class','#FF8A4C','56'],
   ['boss1','B','Boss buster','Defeat a boss meteor','#FF5A4A'],
   ['boss5','B5','Boss hunter','Defeat 5 boss meteors','#FF5A4A'],
   ['bossmars','MB','Martian boss','Defeat the boss on Mission to Mars','#FF5A4A'],
@@ -846,6 +1410,8 @@ const TROPHIES=[
   ['allround','A','All-rounder','Play every mission','#A88BFF'],
   ['stars15','★','Star collector','Earn 15 stars across the missions','#A88BFF']
 ];
+const clsCode=()=>curCls()==='si'?'s':curCls();
+const myTrophies=()=>TROPHIES.filter(t=>!t[5]||t[5].includes(clsCode()));
 const medal=(t,on)=>`<span class="medal${on?'':' off'}" style="--mc:${t[4]}">${t[1]}</span>`;
 const sTrophy=()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.22,'triangle',.06,i*.08));};
 let toastQ=[],toastOn=false;
@@ -871,13 +1437,14 @@ const LAS={classic:['rgba(255,197,49,.55)','#fff'],pink:['rgba(255,110,170,.6)',
 const LOOKS=[
   ['cannon','Cannon',[['gold','Gold',0],['rose','Rose',300],['mint','Mint',1500],['lilac','Lilac',4000],['rainbow','Rainbow','boss1']]],
   ['laser','Laser',[['classic','Sunbeam',0],['pink','Pink',800],['teal','Teal',2500],['rainbow','Rainbow','streak20'],['glitter','Glitter',9000]]],
-  ['planet','Planet',[['purple','Planet Molly',0],['ocean','Ocean',500],['candy','Candy',2000],['mint','Mint',6000],['galaxy','Galaxy','mars5']]],
+  ['planet','Planet',[['purple','Planet Molly',0],['ocean','Ocean',500],['candy','Candy',2000],['mint','Mint',6000],['galaxy','Galaxy','anymars']]],
   ['meteor','Meteors',[['rocks','Space rocks',0],['bubbles','Bubbles',1200],['candy','Candy',3500],['disco','Disco balls','streak10']]],
   ['sound','Zap sound',[['classic','Laser',0],['sparkle','Sparkle',600],['piano','Piano','z100'],['synth','Synth pop',5000]]]
 ];
-const isUnl=c=>typeof c==='number'?store.stats.points>=c:!!store.trophies[c];
+const isUnl=c=>typeof c==='number'?store.stats.points>=c:c==='anymars'?['marsSI','mars3','mars5','mars6'].some(k=>store.trophies[k]):!!store.trophies[c];
 const unlockedSet=()=>{const s=[];for(const [cat,,items] of LOOKS)for(const [id,,c] of items)if(isUnl(c))s.push(cat+':'+id);return s;};
-const needTxt=c=>typeof c==='number'?`${c.toLocaleString('en-IE')} stardust`:`Win “${TROPHIES.find(t=>t[0]===c)[2]}”`;
+const needTxt=c=>typeof c==='number'?`${c.toLocaleString('en-IE')} stardust`:c==='anymars'?'Finish Mission to Mars':`Win “${TROPHIES.find(t=>t[0]===c)[2]}”`;
+const lookName=(cat,id,name)=>cat==='planet'&&id==='purple'?'Planet '+esc(pname()):name;
 function lookPv(cat,id){
   if(cat==='cannon'){const c=CAN[id];return `<span class="pv"><span class="pvCan${id==='rainbow'?' rainbow':''}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"></span></span>`;}
   if(cat==='laser'){const c=LAS[id];return `<span class="pv pvLas ${id}" style="--lo:${c[0]};--li:${c[1]}"></span>`;}
@@ -889,12 +1456,12 @@ function looksHTML(){
   return `<div class="secHead"><h2>Customise your rocket</h2><p><b class="dust">${store.stats.points.toLocaleString('en-IE')}</b> stardust. Every point you score adds to it.</p></div>
   <section class="panel looks">${LOOKS.map(([cat,label,items])=>`<div class="lrow"><h3>${label}</h3><div class="sws">${items.map(([id,name,c])=>{
     const u=isUnl(c),on=store.look[cat]===id;
-    return `<button class="sw${on?' on':''}${u?'':' locked'}" data-look="${cat}:${id}" aria-pressed="${on}">${lookPv(cat,id)}<b>${name}</b><small>${u?(on?'Using':cat==='sound'?'Tap to hear':'Tap to use'):needTxt(c)}</small></button>`;}).join('')}</div></div>`).join('')}</section>`;
+    return `<button class="sw${on?' on':''}${u?'':' locked'}" data-look="${cat}:${id}" aria-pressed="${on}">${lookPv(cat,id)}<b>${lookName(cat,id,name)}</b><small>${u?(on?'Using':cat==='sound'?'Tap to hear':'Tap to use'):needTxt(c)}</small></button>`;}).join('')}</div></div>`).join('')}</section>`;
 }
 function trophyHTML(){
-  const n=TROPHIES.filter(t=>store.trophies[t[0]]).length;
-  return `<div class="secHead"><h2>Trophies</h2><p>${n} of ${TROPHIES.length} won</p></div>
-  <section class="trophies">${TROPHIES.map(t=>{const on=!!store.trophies[t[0]];return `<div class="trophy${on?'':' off'}">${medal(t,on)}<div><b>${t[2]}</b><span>${t[3]}</span></div></div>`;}).join('')}</section>`;
+  const T=myTrophies(),n=T.filter(t=>store.trophies[t[0]]).length;
+  return `<div class="secHead"><h2>Trophies</h2><p>${n} of ${T.length} won</p></div>
+  <section class="trophies">${T.map(t=>{const on=!!store.trophies[t[0]];return `<div class="trophy${on?'':' off'}">${medal(t,on)}<div><b>${t[2]}</b><span>${t[3]}</span></div></div>`;}).join('')}</section>`;
 }
 function applyLook(isMars){
   const L=store.look,gm=$('#game'),c=CAN[L.cannon]||CAN.gold,p=PLAN[L.planet]||PLAN.purple,cn=$('#cannon');
@@ -922,11 +1489,11 @@ function startBoss(){
   el.innerHTML='<i class="crk c1"></i><i class="crk c2"></i><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i><div class="bhp"><i></i><i></i><i></i></div>';
   arena.appendChild(el);
   const y0=S*.5;
-  G.boss={el,s:S,x:AW/2,y:y0,hp:3,push:0,vy:(groundY()-S*.4-y0)/(G.id.startsWith('mars')?50:38)};
+  G.boss={el,s:S,x:AW/2,y:y0,hp:3,push:0,vy:(groundY()-S*.4-y0)/((G.id.startsWith('mars')||G.id.startsWith('spell')||curCls()==='si'?50:38)*C().slow)};
   placeBoss();
   G.state='between';G.wait=2.6;
   const Q=$('#q');Q.className='q words';Q.innerHTML='Boss meteor!';
-  feedback('Zap it 3 times before it reaches the planet. Its answers fall at top speed!','ouch');
+  feedback(`Zap it 3 times before it reaches the planet. Its answers fall ${C().boss==='turbo'?'at top speed':'extra fast'}!`,'ouch');hush();
   const bn=document.createElement('div');bn.className='bossBanner';bn.textContent='Boss meteor!';arena.appendChild(bn);setTimeout(()=>bn.remove(),2400);
   sSiren();renderHud();
 }
@@ -963,6 +1530,8 @@ function bossRound(){G.missed=false;G.state='play';setupQ(nextSpec(),3);}
 function setupQ(sp,n){
   G.q=make(sp,n);
   const Q=$('#q');Q.className='q'+(G.q.words?' words':'')+(G.q.geo?' geo':'');Q.innerHTML=G.q.html;
+  const sb=$('#sayBtn');sb.hidden=!G.q.say;
+  if(G.q.say&&!store.muted){const s=G.q.say,l=G.q.lang;setTimeout(()=>{if(G&&G.q&&G.q.say===s&&!G.paused)speak(s,l);},250);}
   feedback('');renderHud();
   spawn(G.q.opts);
 }
@@ -987,7 +1556,7 @@ function buildGround(){
 function renderHud(){
   $('#shields').innerHTML=[0,1,2].map(i=>SHIELD.replace('<svg',`<svg class="${i<G.shields?'':'off'}"`)).join('');
   $('#score').textContent=G.score;
-  $('#mname').textContent=`${MISSIONS[G.id].name} · ${G.wave>=G.waves?'Boss meteor':Math.min(G.wave+1,G.waves)+' of '+G.waves}`;
+  $('#mname').textContent=`${mName(G.id)} · ${G.wave>=G.waves?'Boss meteor':Math.min(G.wave+1,G.waves)+' of '+G.waves}`;
   $('#wbar').style.width=(Math.max(0,Math.min(G.wave,G.waves))/G.waves*100)+'%';
   $('#muteG').innerHTML=store.muted?SPK_OFF:SPK_ON;
   const st=$('#streak');st.textContent=`Streak ×${G.combo}`;st.classList.toggle('on',G.combo>=3);
@@ -998,7 +1567,8 @@ function feedback(html,cls){const f=$('#fb');f.className='fb'+(cls?' '+cls:'');f
 function startMission(id){
   const tl=trickyList();
   if(id==='tricky'&&!tl.length)return;
-  G={id,waves:id==='tricky'?Math.min(20,Math.max(8,tl.length*2)):20,wave:-1,score:0,combo:0,bestCombo:0,shields:3,first:0,mets:[],
+  const W=C().waves;primeSpeech();
+  G={id,waves:id==='tricky'?Math.min(W,Math.max(8,tl.length*2)):W,wave:-1,score:0,combo:0,bestCombo:0,shields:3,first:0,mets:[],
     state:'count',wait:.8,q:null,missed:false,paused:false,recent:[],trickyQ:[],count:3,
     boss:null,bossDone:false,bossWon:false,newT:[],unl0:unlockedSet()};
   $('#menu').hidden=true;$('#game').hidden=false;$('#game').classList.toggle('mars',id.startsWith('mars'));window.scrollTo(0,0);
@@ -1014,14 +1584,14 @@ function showCount(){
   sTick();
 }
 function nextSpec(){
-  const k=G.id,kind=k.startsWith('mars')?'geo':k,lv=k==='mars6'?6:5;let sp=null;
+  const k=G.id;let sp=null;
   if(k==='tricky'){
     if(!G.trickyQ.length)G.trickyQ=shuffle(trickyList().map(t=>t.spec));
     sp=G.trickyQ.pop();
     if(sp&&G.recent.includes(keyOf(sp))&&G.trickyQ.length){G.trickyQ.unshift(sp);sp=G.trickyQ.pop();}
-    if(!sp)sp=randomSpec(pick(['mul','div','fit']));
+    if(!sp)sp=randomSpec(pick(C().missions.filter(m=>m!=='tricky').map(m=>m==='mars'?MARS_FIRST[curCls()]:m)));
   }else{
-    const mine=trickyList().filter(t=>t.spec.k===kind&&(kind!=='geo'||t.spec.lv===lv)&&!G.recent.includes(keyOf(t.spec)));
+    const mine=trickyList().filter(t=>specMi(t.spec)===k&&!G.recent.includes(keyOf(t.spec)));
     if(mine.length&&Math.random()<.25)sp=pick(mine).spec;
     for(let g=0;!sp||(G.recent.includes(keyOf(sp))&&g<30);g++)sp=randomSpec(k);
   }
@@ -1035,21 +1605,21 @@ function nextWave(){
   if(G.wave>=G.waves)return G.id==='tricky'?endMission(true):startBoss();
   G.missed=false;G.state='play';
   const sp=nextSpec();
-  setupQ(sp,sp.k==='geo'?3:G.wave<5?3:4);
+  setupQ(sp,['geo','young','spell'].includes(sp.k)||(sp.k==='n3'&&sp.s==='shade')?3:G.wave<5?3:4);
 }
 function spawn(opts){
   const n=opts.length,pad=Math.max(10,AW*.04),laneW=(AW-2*pad)/n;
   const r=Math.max(32,Math.min(62,laneW*.36,AH*.085));
-  const base=(G.boss?SPEEDS.turbo.T:SPEEDS[store.speed].T*(1-.28*G.wave/Math.max(1,G.waves-1)))*(G.q.geo?1.4:1);   // pictures need longer to read
+  const base=(G.boss?SPEEDS[C().boss].T:SPEEDS[store.speed].T*(1-.28*G.wave/Math.max(1,G.waves-1)))*(G.q.slow||1)*C().slow;   // pictures, words and younger classes get longer
   const travel=groundY()+r;
   G.mets=opts.map((v,i)=>{
     const c=COLS[(i+G.wave)%COLS.length],el=document.createElement('button');
-    const len=v.replace('.','').length+(v.includes('.')?.4:0);
+    const lab=G.q.disp?G.q.disp(v):esc(v),len=G.q.disp?G.q.dlen:[...v.replace('.','')].length+(v.includes('.')?.4:0);
     let fs=r*(len<=2?.78:len<=3?.6:len<=4?.48:.4),w=2*r;
     if(len>5){fs=Math.max(14,Math.min(r*.44,(laneW*.94-22)/(len*.56)));w=Math.max(2*r,Math.min(laneW*.94,len*fs*.56+26));}   // words: a wider, oval meteor
-    el.className='met';el.type='button';el.setAttribute('aria-label','Answer '+v);
+    el.className='met';el.type='button';el.setAttribute('aria-label','Answer '+(G.q.nm?G.q.nm(v):v));
     el.style.cssText=`width:${w}px;height:${2*r}px;font-size:${fs}px;--m1:${c[0]};--m2:${c[1]};--m3:${c[2]}`;
-    el.innerHTML=`<i class="cr" style="left:18%;top:58%;width:22%;height:22%"></i><i class="cr" style="left:62%;top:20%;width:16%;height:16%"></i><i class="cr" style="left:66%;top:62%;width:11%;height:11%"></i><span>${v}</span>`;
+    el.innerHTML=`<i class="cr" style="left:18%;top:58%;width:22%;height:22%"></i><i class="cr" style="left:62%;top:20%;width:16%;height:16%"></i><i class="cr" style="left:66%;top:62%;width:11%;height:11%"></i><span${G.q.disp&&G.q.dlen===2?' class="lbl"':''}>${lab}</span>`;
     arena.appendChild(el);
     const m={el,v,correct:v===G.q.ans,alive:true,r,hw:w/2,x:pad+laneW*(i+.5)+(Math.random()-.5)*Math.max(0,Math.min(.25*laneW,laneW*.96-w)),y:-r-Math.random()*AH*.16,vy:0};
     m.vy=(travel-m.y)/(base*(.92+Math.random()*.16));
@@ -1075,7 +1645,7 @@ function tap(m){
     fire(m.x,m.y);
     burst(m.x,m.y,[getComputedStyle(m.el).getPropertyValue('--m1'),'#FFC531','#fff'],34,7);
     m.el.remove();
-    if(!G.missed){G.combo++;G.first++;}else G.combo=0;
+    if(!G.missed){G.combo++;if(!G.boss)G.first++;}else G.combo=0;   // boss hits don't count towards first-time answers
     G.bestCombo=Math.max(G.bestCombo,G.combo);
     store.stats.zaps++;award('first');for(const [n,id] of [[100,'z100'],[500,'z500'],[1000,'z1000']])if(store.stats.zaps>=n)award(id);
     if(G.combo>=10)award('streak10');if(G.combo>=20)award('streak20');if(!G.missed&&m.y<groundY()*.28)award('quick');
@@ -1090,7 +1660,7 @@ function tap(m){
   }else{
     m.alive=false;m.el.classList.add('wrong');setTimeout(()=>m.el.remove(),460);
     G.missed=true;G.combo=0;sBad();renderHud();if(G.boss)G.boss.push+=AH*.06;
-    feedback(`Not ${m.v}. Keep looking!`,'bad');
+    feedback(G.q.nm?`That’s ${esc(G.q.nm(m.v))}. Keep looking!`:`Not ${esc(m.v)}. Keep looking!`,'bad');
   }
 }
 function land(m){
@@ -1147,30 +1717,30 @@ function setPause(on){
   G.paused=on;
   const o=$('#over');
   if(on){overMode='pause';o.hidden=false;
-    o.innerHTML=`<div class="opanel"><h2>Paused</h2><p>${MISSIONS[G.id].name} · ${G.wave>=G.waves?'boss meteor':'meteor '+(G.wave+1)+' of '+G.waves} · ${G.score} points</p>
+    o.innerHTML=`<div class="opanel"><h2>Paused</h2><p>${mName(G.id)} · ${G.wave>=G.waves?'boss meteor':'meteor '+(G.wave+1)+' of '+G.waves} · ${G.score} points</p>
       <div class="obtns"><button class="big" data-o="resume">Keep playing</button><button class="ghost" data-o="quit">Back to missions</button></div></div>`;
     o.querySelector('.big').focus();
   }else{o.hidden=true;overMode=null;}
 }
 function endMission(done){
-  G.state='over';warp=0;
+  G.state='over';warp=0;hush();
   clearMets();removeBoss();
   const ratio=G.first/G.waves,stars=!done?0:ratio>=.9?3:ratio>=.7?2:1;
   const prev=store.best[G.id]||{score:0,stars:0},newBest=G.score>prev.score&&G.score>0,wasLocked=!marsUnlocked(),isMars=G.id.startsWith('mars');
   store.best[G.id]={score:Math.max(prev.score,G.score),stars:Math.max(prev.stars,stars)};
   store.played=(store.played||0)+1;store.stats.points+=G.score;store.stats.missions[G.id]=1;save();
   if(done){
-    if(stars===3&&['mul','div','fit','frac'].includes(G.id))award(G.id+'3');
+    if(stars===3&&!isMars&&TROPHIES.some(t=>t[0]===G.id+'3'))award(G.id+'3');
     if(G.shields===3)award('shields');if(G.shields===1)award('comeback');
-    if(G.id==='mars5'||G.id==='mars6')award(G.id);
+    if(isMars)award(G.id);
   }
-  if(['mul','div','fit','frac','mars5'].every(k=>store.stats.missions[k]))award('allround');
+  if(C().missions.filter(k=>k!=='tricky').every(k=>k==='mars'?Object.keys(MARS_LV).some(x=>store.stats.missions[x]):store.stats.missions[k]))award('allround');
   if(Object.values(store.best).reduce((s,b)=>s+(b.stars||0),0)>=15)award('stars15');
   const newU=unlockedSet().filter(x=>!G.unl0.includes(x));
   const title=!done?'Out of shields!':isMars?(stars===3?'Perfect landing on Mars!':'You reached Mars!'):stars===3?'Superstar!':stars===2?'Mission complete!':'You made it!';
-  let msg=!done?`${isMars?'The rocket':'Planet Molly'} needs a rest. You zapped ${G.first} meteors first time. Have another go!`
+  let msg=!done?`${isMars?'The rocket':'Planet '+esc(pname())} needs a rest. You zapped ${G.first} meteors first time. Have another go!`
     :stars===3?'Hardly a meteor got near the planet.':stars===2?'Great zapping. One more go for 3 stars?':'Every meteor you miss comes back in Tricky ones, so you can practise it.';
-  if(done&&G.id==='mars5'&&wasLocked&&marsUnlocked())msg='Stage 2 (6th class) is now unlocked! '+msg;
+  if(done&&G.id==='mars5'&&wasLocked&&marsUnlocked()&&curCls()==='5')msg='Stage 2 (6th class) is now unlocked! '+msg;
   overMode='end';
   const o=$('#over');o.hidden=false;
   o.innerHTML=`<div class="opanel"><h2>${title}</h2>
@@ -1180,7 +1750,7 @@ function endMission(done){
     ${G.bossWon?'<span class="newBest" style="background:#FF5A4A;color:#fff">Boss defeated! +100</span>':''}
     <p>${msg}</p>
     ${G.newT.length?`<div class="newStuff"><h3>New trophies</h3><div>${G.newT.map(id=>{const t=TROPHIES.find(x=>x[0]===id);return `<span class="ns">${medal(t,true)}${t[2]}</span>`;}).join('')}</div></div>`:''}
-    ${newU.length?`<div class="newStuff"><h3>New unlocks</h3><div>${newU.map(k=>{const [c,id]=k.split(':'),L=LOOKS.find(l=>l[0]===c);return `<span class="ns">${L[1]}: ${L[2].find(x=>x[0]===id)[1]}</span>`;}).join('')}</div><p class="sm">Pick them in Customise your rocket.</p></div>`:''}
+    ${newU.length?`<div class="newStuff"><h3>New unlocks</h3><div>${newU.map(k=>{const [c,id]=k.split(':'),L=LOOKS.find(l=>l[0]===c);return `<span class="ns">${L[1]}: ${lookName(c,id,L[2].find(x=>x[0]===id)[1])}</span>`;}).join('')}</div><p class="sm">Pick them in Customise your rocket.</p></div>`:''}
     <p class="dustLine">+${G.score} stardust · ${store.stats.points.toLocaleString('en-IE')} in total</p>
     <div class="obtns"><button class="big" data-o="again">Play again</button><button class="ghost" data-o="quit">Back to missions</button></div></div>`;
   o.querySelector('.big').focus();
@@ -1188,6 +1758,7 @@ function endMission(done){
 }
 function quit(){
   if(G){clearMets();removeBoss();G=null;}
+  hush();
   warp=0;overMode=null;$('#over').hidden=true;$('#game').hidden=true;$('#menu').hidden=false;
   parts=[];beams=[];fctx.clearRect(0,0,AW,AH);
   renderMenu();
@@ -1201,13 +1772,24 @@ $('#over').addEventListener('click',e=>{
   const b=e.target.closest('[data-o]'),o0=$('#over');if(!b)return;
   const a=b.dataset.o;
   if(a==='mars5'||a==='mars6'){if(!b.disabled)startMission(a);return;}
-  if(a==='close'){o0.hidden=true;overMode=null;return;}
+  if(a==='close')return closeOver();
+  if(a.startsWith('pick:'))return switchTo(a.slice(5));
+  if(a==='new')return showForm(null);
+  if(a==='edit')return showForm(profs.active);
+  if(a.startsWith('cls:')){pf.cls=a.slice(4);o0.querySelectorAll('.pcls button').forEach(x=>{const on=x.dataset.o===a;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});$('#perr').textContent='';return;}
+  if(a==='psave')return saveForm();
+  if(a==='pback')return profs.list.length>1?showWho():closeOver();
+  if(a==='pdel'||a==='pdel-no'){pf.del=a==='pdel';return drawForm($('#pname').value);}
+  if(a==='pdel-yes')return deletePlayer();
   if(a==='resume')setPause(false);
   else if(a==='quit')quit();
   else if(a==='again'){const id=G.id;clearMets();startMission(id);}
 });
 document.addEventListener('keydown',e=>{
-  if(!G){if(overMode==='chooser'&&e.key==='Escape'){$('#over').hidden=true;overMode=null;}return;}
+  if(!G){
+    if(overMode==='prof'){if(e.key==='Enter'&&!/^pdel/.test(e.target.dataset&&e.target.dataset.o||'')){e.preventDefault();saveForm();}else if(e.key==='Escape'&&profs.list.length)profs.list.length>1?showWho():closeOver();}
+    else if((overMode==='chooser'||overMode==='who')&&e.key==='Escape'&&profs.list.length)closeOver();
+    return;}
   if(e.key==='Escape'||e.key===' '){if(G.state==='play'||G.state==='between'){e.preventDefault();setPause(!G.paused);}return;}
   if(/^[1-4]$/.test(e.key)&&G.state==='play'&&!G.paused){
     const live=G.mets.filter(m=>m.alive).sort((a,b)=>a.x-b.x);
@@ -1218,9 +1800,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&(G.stat
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{sizeSky();if(G)sizeArena();},120);});
 
 // expose a tiny hook for automated checks
-window.__meteors={make,randomSpec,geoSpec,award,TROPHIES,LOOKS,get G(){return G;},store};
+window.__meteors={make,randomSpec,geoSpec,award,TROPHIES,LOOKS,SPELL,parseSp,specMi,get G(){return G;},get store(){return store;},get profs(){return profs;},show(sp,n){clearMets();G.missed=false;G.state='play';setupQ(sp,n||3);}};
 
+$('#sayBtn').innerHTML=SPK_ON;
+$('#sayBtn').addEventListener('click',()=>{if(G&&G.q&&G.q.say)speak(G.q.say,G.q.lang);});
+store=load();prep();
 renderMenu();
+if(!profs.list.length)showForm(null);else if(profs.list.length>1)showWho();
 requestAnimationFrame(frame);
 })();
 </script>

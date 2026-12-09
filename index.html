@@ -339,6 +339,15 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
     :done>=100?'All <b>100</b> done, with <b>'+stars+'</b> stars. Amazing!'
     :'<b>'+done+'</b> of 100 done · <b>'+stars+'</b> stars so far';
 
+  // the player chosen in Meteor Maths: greet them, and send younger classes straight to Meteor Maths
+  let P=null,young=false;
+  try{const ps=JSON.parse(localStorage.getItem('mm-profiles-v1'));if(ps&&Array.isArray(ps.list))P=ps.list.find(x=>x.id===ps.active)||null;}catch(e){}
+  if(P&&P.name)W.querySelector('.hello').textContent='Hi '+P.name;
+  if(P&&(P.cls==='si'||P.cls==='3')){
+    young=true;document.getElementById('wgo').style.display='none';
+    document.getElementById('wsub').textContent=P.cls==='si'?'Counting, shapes and spellings are waiting for you.':'Tables, place value, shapes and spellings are waiting for you.';
+  }
+
   // drifting maths symbols
   const SYM=['÷','×','+','−','=','π','√','∞','%','7','3','9','½','∑','0.5','12'];
   const COLS=['#A88BFF','#36D2C0','#FF7590','#FFBE3D','#7FAAFF','#FFC531'];
@@ -379,7 +388,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
     setTimeout(()=>{running=false;cancelAnimationFrame(raf);W.remove();},600);
   }
   document.getElementById('wgo').addEventListener('click',go);
-  addEventListener('keydown',function k(e){if(e.key==='Enter'&&!e.target.closest('a')&&document.getElementById('welcome')){e.preventDefault();e.stopImmediatePropagation();go();removeEventListener('keydown',k,true);}},true);
+  addEventListener('keydown',function k(e){if(e.key==='Enter'&&!e.target.closest('a')&&document.getElementById('welcome')){e.preventDefault();e.stopImmediatePropagation();if(young){location.href='meteors.html';return;}go();removeEventListener('keydown',k,true);}},true);
 })();
 </script>
 
